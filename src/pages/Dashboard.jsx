@@ -6,6 +6,8 @@ import { MODULES, COLOR_CLASSES } from '../data/modules'
 import { getLatestBands, getStreak } from '../utils/storage'
 import { partialBand, overallBand, bandLabel } from '../utils/scoring'
 import { daysUntil } from '../utils/timer'
+import { grammarModules } from '../data/grammar'
+import { vocabulary } from '../data/vocabulary'
 
 // Library grafik cukup besar, jadi dimuat terpisah.
 const BandChart = lazy(() => import('../components/BandChart'))
@@ -30,47 +32,48 @@ function StatTile({ icon: Icon, label, value, hint }) {
   )
 }
 
-function buildRecommendations(bands, target, lessonsDone) {
+function buildRecommendations(bands, target, lessons, vocab) {
   const recs = []
-  const scored = SKILL_KEYS.filter((k) => bands[k] != null)
-  if (lessonsDone === 0) {
-    recs.push({ to: '/grammar', text: 'Mulai dari fondasi: pelajari Tenses dan Subject-Verb Agreement.' })
+  const nextGrammar = grammarModules.find((m) => !lessons[m.id]?.completed)
+  if (nextGrammar) {
+    recs.push({ to: `/grammar/${nextGrammar.id}`, text: `Grammar ${nextGrammar.id}: ${nextGrammar.title}. Selesaikan modul ini (minimal 13/15 benar).` })
   }
-  if (scored.length === 0) {
-    recs.push({ to: '/listening', text: 'Kerjakan latihan Listening Section 1 untuk mendapatkan band awal.' })
-    recs.push({ to: '/reading', text: 'Coba satu passage Reading untuk mengukur kemampuan membaca.' })
-  } else {
+  const scored = SKILL_KEYS.filter((k) => bands[k] != null)
+  if (scored.length > 0) {
     const weakest = [...scored].sort((a, b) => bands[a] - bands[b])[0]
     const mod = MODULES.find((m) => m.key === weakest)
     if (bands[weakest] < target) {
       recs.push({ to: mod.path, text: `${mod.label} masih ${bands[weakest]}, di bawah target ${target}. Fokuskan latihan di sini.` })
     }
-    SKILL_KEYS.filter((k) => bands[k] == null).forEach((k) => {
-      const m = MODULES.find((x) => x.key === k)
-      recs.push({ to: m.path, text: `${m.label} belum pernah dinilai. Kerjakan satu latihan.` })
-    })
   }
-  recs.push({ to: '/vocabulary', text: 'Tambah 10 kosakata akademik hari ini untuk memperkuat Reading & Writing.' })
+  const unknown = vocabulary.find((w) => !vocab[w.id]?.known)
+  if (unknown) {
+    recs.push({ to: `/vocabulary/${unknown.set}`, text: `Ulas flashcard kosakata hari ini, mulai dari “${unknown.word}”.` })
+  }
+  if (scored.length === 0) {
+    recs.push({ to: '/listening', text: 'Setelah fondasi kuat, kerjakan latihan Listening dan Reading untuk mendapatkan band awal.' })
+  }
   return recs.slice(0, 4)
 }
 
 export default function Dashboard() {
   const state = useAppState()
-  const { profile, attempts, lessons } = state
+  const { profile, attempts, lessons, vocab } = state
   const bands = getLatestBands()
   const overall = overallBand(bands)
   const estimate = overall ?? partialBand(bands)
   const streak = getStreak()
-  const lessonsDone = Object.values(lessons).filter((l) => l.completed).length
+  const grammarDone = grammarModules.filter((m) => lessons[m.id]?.completed).length
+  const wordsKnown = vocabulary.filter((w) => vocab[w.id]?.known).length
   const days = daysUntil(profile.examDate)
-  const recs = buildRecommendations(bands, profile.targetBand, lessonsDone)
+  const recs = buildRecommendations(bands, profile.targetBand, lessons, vocab)
   const skillModules = MODULES.filter((m) => m.group === 'skills')
   const otherModules = MODULES.filter((m) => m.group === 'foundation' || m.group === 'exam')
 
   return (
     <div className="space-y-6">
       {/* Sambutan */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-600 p-6 text-white sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-sky-500 p-6 text-white sm:p-8">
         <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10" aria-hidden="true" />
         <div className="absolute -bottom-16 right-24 h-40 w-40 rounded-full bg-white/5" aria-hidden="true" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -95,6 +98,7 @@ export default function Dashboard() {
           </div>
           <div className="rounded-2xl bg-white/15 p-5 text-center backdrop-blur md:min-w-48">
             <p className="text-xs uppercase tracking-wide text-white/80">Estimasi Overall Band</p>
+            <p className="text-[10px] text-white/70">bukan skor resmi IELTS</p>
             <p className="mt-1 text-5xl font-bold tabular-nums">{estimate ?? '–'}</p>
             <p className="mt-1 text-xs text-white/80">
               {overall != null ? bandLabel(overall) : estimate != null ? 'Sementara (belum 4 skill)' : 'Belum ada data'}
@@ -106,7 +110,7 @@ export default function Dashboard() {
       {/* Ringkasan */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan">
         <StatTile icon={Target} label="Target Band" value={profile.targetBand} hint={`Level: ${profile.currentLevel}`} />
-        <StatTile icon={CheckCircle2} label="Latihan selesai" value={attempts.length} hint="Total semua modul" />
+        <StatTile icon={CheckCircle2} label="Grammar selesai" value={`${grammarDone}/${grammarModules.length}`} hint={`${wordsKnown} dari ${vocabulary.length} kata sudah hafal`} />
         <StatTile icon={Flame} label="Streak belajar" value={`${streak} hari`} hint={`Target harian ${profile.dailyGoalMinutes} menit`} />
         <StatTile icon={CalendarDays} label="Hari menuju ujian" value={days != null && days >= 0 ? days : '–'} hint={profile.examDate || 'Belum diatur'} />
       </section>
@@ -124,7 +128,7 @@ export default function Dashboard() {
                   <span className={`grid h-10 w-10 place-items-center rounded-xl ${COLOR_CLASSES[color]}`}>
                     <Icon size={20} />
                   </span>
-                  <span className="text-2xl font-bold tabular-nums">{band ?? '–'}</span>
+                  <span className="text-right"><span className="block text-2xl font-bold tabular-nums">{band ?? '–'}</span><span className="block text-[10px] text-slate-500 dark:text-slate-400">estimasi band</span></span>
                 </div>
                 <p className="mt-3 font-semibold">{label}</p>
                 <p className="mt-1 line-clamp-2 flex-1 text-xs text-slate-500 dark:text-slate-400">{description}</p>
@@ -150,7 +154,7 @@ export default function Dashboard() {
       <section className="grid gap-4 xl:grid-cols-3">
         <div className="card xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-semibold">Perkembangan Band</h3>
+            <div><h3 className="font-semibold">Perkembangan Band</h3><p className="text-xs text-slate-500 dark:text-slate-400">Estimasi dari latihan, bukan skor resmi IELTS.</p></div>
             <Link to="/progress" className="text-sm font-medium text-brand-600 dark:text-brand-100">Lihat detail</Link>
           </div>
           <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>

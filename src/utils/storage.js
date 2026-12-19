@@ -26,8 +26,11 @@ const defaultState = () => ({
   attempts: [],
   // Tanggal (YYYY-MM-DD) hari-hari pengguna belajar, untuk streak
   studyDays: [],
-  // Progres materi Grammar/Vocabulary: { [lessonId]: { completed, updatedAt } }
+  // Progres materi & latihan Grammar/Vocabulary:
+  // { [id]: { completed, bestScore, lastScore, total, attempts, updatedAt } }
   lessons: {},
+  // Status flashcard kosakata: { [wordId]: { known, reviews, updatedAt } }
+  vocab: {},
 })
 
 const isBrowser = typeof window !== 'undefined' && !!window.localStorage
@@ -44,6 +47,8 @@ function read() {
       ...parsed,
       profile: { ...base.profile, ...parsed.profile },
       settings: { ...base.settings, ...parsed.settings },
+      lessons: parsed.lessons ?? {},
+      vocab: parsed.vocab ?? {},
     }
   } catch (err) {
     console.warn('[storage] Data rusak, memakai data awal.', err)
@@ -66,6 +71,9 @@ export const todayISO = (d = new Date()) => {
   const tz = d.getTimezoneOffset() * 60000
   return new Date(d.getTime() - tz).toISOString().slice(0, 10)
 }
+
+/** Tambahkan hari ini ke daftar hari belajar (untuk streak). */
+const withStudyDay = (s) => (s.studyDays.includes(todayISO()) ? s.studyDays : [...s.studyDays, todayISO()])
 
 /* ---------- State umum ---------- */
 export const getState = () => read()
@@ -98,7 +106,7 @@ export function addAttempt(attempt) {
   updateState((s) => ({
     ...s,
     attempts: [...s.attempts, entry],
-    studyDays: s.studyDays.includes(todayISO()) ? s.studyDays : [...s.studyDays, todayISO()],
+    studyDays: withStudyDay(s),
   }))
   return entry
 }
@@ -119,9 +127,44 @@ export const getLessonProgress = () => read().lessons
 export const markLesson = (lessonId, completed = true) =>
   updateState((s) => ({
     ...s,
-    lessons: { ...s.lessons, [lessonId]: { completed, updatedAt: new Date().toISOString() } },
-    studyDays: s.studyDays.includes(todayISO()) ? s.studyDays : [...s.studyDays, todayISO()],
+    lessons: { ...s.lessons, [lessonId]: { ...s.lessons[lessonId], completed, updatedAt: new Date().toISOString() } },
+    studyDays: withStudyDay(s),
   }))
+
+/** Simpan hasil latihan modul (Grammar Gxx atau latihan set kosakata). passed = mencapai batas lulus. */
+export function saveLessonResult(lessonId, { score, total, passed }, { countAttempt = true } = {}) {
+  return updateState((s) => {
+    const prev = s.lessons[lessonId] || {}
+    return {
+      ...s,
+      lessons: {
+        ...s.lessons,
+        [lessonId]: {
+          completed: Boolean(prev.completed || passed),
+          bestScore: Math.max(prev.bestScore ?? 0, score),
+          lastScore: score,
+          total,
+          attempts: (prev.attempts ?? 0) + (countAttempt ? 1 : 0),
+          updatedAt: new Date().toISOString(),
+        },
+      },
+      studyDays: withStudyDay(s),
+    }
+  }).lessons[lessonId]
+}
+
+/* ---------- Flashcard kosakata ---------- */
+export const getVocabProgress = () => read().vocab
+export function setWordKnown(wordId, known) {
+  return updateState((s) => {
+    const prev = s.vocab[wordId] || {}
+    return {
+      ...s,
+      vocab: { ...s.vocab, [wordId]: { known, reviews: (prev.reviews ?? 0) + 1, updatedAt: new Date().toISOString() } },
+      studyDays: withStudyDay(s),
+    }
+  })
+}
 
 /* ---------- Streak belajar ---------- */
 export function getStreak() {

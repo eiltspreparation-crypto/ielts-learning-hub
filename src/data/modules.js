@@ -34,17 +34,17 @@ export const MENU_GROUPS = [
   { key: 'other', label: 'Lainnya' },
 ]
 
+// Palet biru-putih: semua modul memakai nuansa biru; ikon yang membedakan modul.
 // Kelas Tailwind ditulis lengkap agar tidak terhapus saat build.
+const BLUE = 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-200'
+const SKY = 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-200'
 export const COLOR_CLASSES = {
-  sky: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
-  emerald: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-  amber: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-  rose: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
-  violet: 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
-  teal: 'bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300',
-  indigo: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
-  fuchsia: 'bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-500/15 dark:text-fuchsia-300',
+  sky: BLUE, emerald: BLUE, amber: BLUE, rose: BLUE,
+  violet: SKY, teal: SKY,
+  indigo: BLUE, fuchsia: BLUE,
 }
 
 export const findModule = (pathname) =>
-  MODULES.find((m) => m.path === pathname) ?? MODULES[0]
+  MODULES.find((m) => m.path === pathname) ??
+  MODULES.find((m) => m.path !== '/' && pathname.startsWith(`${m.path}/`)) ??
+  MODULES[0]
