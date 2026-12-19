@@ -1,0 +1,67 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import Sidebar from './components/Sidebar'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Dashboard from './pages/Dashboard'
+import { useAppState } from './hooks/useAppState'
+import { saveSettings, getStreak } from './utils/storage'
+
+// Halaman selain Dashboard dimuat saat dibuka (code splitting).
+const Listening = lazy(() => import('./pages/Listening'))
+const Reading = lazy(() => import('./pages/Reading'))
+const Writing = lazy(() => import('./pages/Writing'))
+const Speaking = lazy(() => import('./pages/Speaking'))
+const Grammar = lazy(() => import('./pages/Grammar'))
+const Vocabulary = lazy(() => import('./pages/Vocabulary'))
+const MockTest = lazy(() => import('./pages/MockTest'))
+const Progress = lazy(() => import('./pages/Progress'))
+const Settings = lazy(() => import('./pages/Settings'))
+
+export default function App() {
+  const { profile, settings } = useAppState()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const theme = settings.theme
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+  }, [theme])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <div className="min-h-full">
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <div className="flex min-h-screen flex-col lg:pl-64">
+        <Navbar
+          onMenu={() => setMenuOpen(true)}
+          theme={theme}
+          onToggleTheme={() => saveSettings({ theme: theme === 'dark' ? 'light' : 'dark' })}
+          profile={profile}
+          streak={getStreak()}
+        />
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+          <Suspense fallback={<p className="text-sm text-slate-500">Memuat…</p>}>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/listening" element={<Listening />} />
+            <Route path="/reading" element={<Reading />} />
+            <Route path="/writing" element={<Writing />} />
+            <Route path="/speaking" element={<Speaking />} />
+            <Route path="/grammar" element={<Grammar />} />
+            <Route path="/vocabulary" element={<Vocabulary />} />
+            <Route path="/mock-test" element={<MockTest />} />
+            <Route path="/progress" element={<Progress />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+    </div>
+  )
+}

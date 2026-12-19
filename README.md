@@ -39,5 +39,19 @@ Catatan untuk Vite: `base` di `vite.config.js` harus `'/ielts-learning-hub/'`.
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173/ielts-learning-hub/
+npm run build    # hasil produksi di dist/
+npm run preview  # cek hasil build
+npm run lint
+```
+
+## Struktur folder
+
+```
+public/            audio/, images/, icons/, manifest.json
+src/components/    Navbar, Sidebar, Footer, Timer, QuestionCard, ComingSoon, BandChart
+src/pages/         Dashboard, Listening, Reading, Writing, Speaking, Grammar, Vocabulary, MockTest, Progress, Settings
+src/data/          bank soal, materi, dan modules.js (daftar menu/modul)
+src/hooks/         useAppState (state LocalStorage yang reaktif)
+src/utils/         scoring.js, storage.js, timer.js
 ```
