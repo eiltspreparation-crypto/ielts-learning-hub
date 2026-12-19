@@ -1,0 +1,64 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Lewati build sampai kode aplikasi (package.json) ditambahkan.
+      - name: Check for app code
+        id: app
+        run: |
+          if [ -f package.json ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v7
+        if: steps.app.outputs.exists == 'true'
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.app.outputs.exists == 'true'
+        run: npm ci
+
+      - name: Build
+        if: steps.app.outputs.exists == 'true'
+        run: npm run build
+
+      # Halaman sementara sebelum aplikasi siap.
+      - name: Placeholder page
+        if: steps.app.outputs.exists != 'true'
+        run: |
+          mkdir -p dist
+          echo '<!doctype html><html lang="id"><meta charset="utf-8"><title>IELTS Learning Hub</title><body style="font-family:sans-serif;text-align:center;padding:4rem"><h1>IELTS Learning Hub</h1><p>Aplikasi sedang dibangun.</p></body></html>' > dist/index.html
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
