@@ -5,6 +5,12 @@
  * Teks passage dipotong (…) di contoh ini; saat migrasi salin teks lengkap.
  */
 
+import readingT2 from './fulltests/reading-t2.js';
+import readingT3 from './fulltests/reading-t3.js';
+import readingT4 from './fulltests/reading-t4.js';
+import readingT5 from './fulltests/reading-t5.js';
+import readingT6 from './fulltests/reading-t6.js';
+
 export const readingTests = [
   {
     id: 'R-T1',
@@ -335,5 +341,7 @@ export const readingTests = [
     ],
   },
 ];
+
+readingTests.push(readingT2, readingT3, readingT4, readingT5, readingT6);
 
 export default readingTests;

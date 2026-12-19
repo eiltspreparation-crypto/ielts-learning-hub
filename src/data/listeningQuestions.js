@@ -5,6 +5,10 @@
  * Audio: salin MP3 dari Drive ke public/audio/listening/ dengan nama di field `audio`.
  */
 
+import listeningT2 from './fulltests/listening-t2.js';
+import listeningT3 from './fulltests/listening-t3.js';
+import listeningT4 from './fulltests/listening-t4.js';
+
 export const listeningTests = [
   {
     id: 'L-T1',
@@ -373,7 +377,7 @@ export const listeningTests = [
             instruction: 'Choose TWO letters, A–E.',
             questions: [
               {
-                id: 'L-PR-MCQM-01-Q1', number: 1, marks: 2,
+                id: 'L-PR-MCQM-01-Q1', number: 1, numbers: [1, 2], marks: 2,
                 prompt: 'Which TWO tasks does the speaker say already have enough people?',
                 options: [{ key: 'A', text: 'directing cars' }, { key: 'B', text: 'cleaning up' }, { key: 'C', text: 'first aid' }, { key: 'D', text: 'selling tickets' }, { key: 'E', text: 'setting up stalls' }],
                 answer: ['B', 'C'],
@@ -386,5 +390,7 @@ export const listeningTests = [
     ],
   },
 ];
+
+listeningTests.push(listeningT2, listeningT3, listeningT4);
 
 export default listeningTests;

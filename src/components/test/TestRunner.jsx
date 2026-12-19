@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, Send, RotateCcw, Target, Clock, FileText, Headphones, BookOpen, Award, ChevronDown, ChevronUp } from 'lucide-react'
 import { QUESTION_TYPES } from '../../data/schema'
 import { listeningTests } from '../../data/listeningQuestions'
-import { checkAnswer, flattenTest, scoreTest, bandLabel } from '../../utils/scoring'
+import { checkAnswer, flattenTest, scoreTest, bandLabel, countQuestions } from '../../utils/scoring'
 import { addAttempt } from '../../utils/storage'
 import QuestionCard from '../QuestionCard'
 import LevelBadge from '../LevelBadge'
@@ -94,6 +94,7 @@ function HotspotImage({ image }) {
 
 function SharedOptions({ group }) {
   if (!group.options || !['matching', 'matching_headings'].includes(group.type)) return null
+  if (group.options.every((o) => o.key === o.text)) return null
   return (
     <ul className="grid gap-1 rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700 sm:grid-cols-2">
       {group.options.map((o) => (
@@ -105,7 +106,8 @@ function SharedOptions({ group }) {
 
 function GroupView({ group, answers, setAnswer, results }) {
   const first = group.questions[0]?.number
-  const last = group.questions.at(-1)?.number
+  const lastQ = group.questions.at(-1)
+  const last = lastQ?.numbers?.at(-1) ?? lastQ?.number
   return (
     <section className="space-y-3">
       <div>
@@ -248,6 +250,8 @@ function ResultSummary({ test, score, onRetry }) {
 export default function TestRunner({ test, skill, backTo }) {
   const blocks = test.sections ?? test.passages
   const items = useMemo(() => flattenTest(test), [test])
+  const totalQuestions = useMemo(() => countQuestions(test), [test])
+  const weight = (question) => question.numbers?.length ?? 1
   const [stage, setStage] = useState('intro') // intro | running | done
   const [runId, setRunId] = useState(0)
   const [active, setActive] = useState(0)
@@ -258,10 +262,11 @@ export default function TestRunner({ test, skill, backTo }) {
   const isFull = test.mode === 'full_test'
 
   const setAnswer = (id, v) => setAnswers((a) => ({ ...a, [id]: v }))
-  const answered = items.filter(({ question }) => {
+  const answered = items.reduce((n, { question }) => {
     const v = answers[question.id]
-    return Array.isArray(v) ? v.length : String(v ?? '').trim()
-  }).length
+    const filled = Array.isArray(v) ? Math.min(v.length, weight(question)) : String(v ?? '').trim() ? weight(question) : 0
+    return n + filled
+  }, 0)
 
   const start = () => {
     submittingRef.current = false
@@ -306,7 +311,7 @@ export default function TestRunner({ test, skill, backTo }) {
             <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">{isFull ? 'Tes penuh' : 'Latihan'}</span>
             <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{MODULE_LABEL[test.module]}</span>
             <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Clock size={12} className="mr-1 inline" />{test.durationMin} menit</span>
-            <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><FileText size={12} className="mr-1 inline" />{items.length} soal</span>
+            <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><FileText size={12} className="mr-1 inline" />{totalQuestions} soal</span>
           </div>
           {test.objectives?.length > 0 && (
             <div>
@@ -340,8 +345,11 @@ export default function TestRunner({ test, skill, backTo }) {
   const tabs = blocks.length > 1 && (
     <div className="flex flex-wrap gap-2" role="tablist">
       {blocks.map((b, i) => {
-        const total = b.groups.reduce((n, g) => n + g.questions.length, 0)
-        const filled = b.groups.reduce((n, g) => n + g.questions.filter((q) => answers[q.id] && String(answers[q.id]).trim()).length, 0)
+        const total = b.groups.reduce((n, g) => n + g.questions.reduce((m, q) => m + weight(q), 0), 0)
+        const filled = b.groups.reduce((n, g) => n + g.questions.reduce((m, q) => {
+          const v = answers[q.id]
+          return m + (Array.isArray(v) ? Math.min(v.length, weight(q)) : String(v ?? '').trim() ? weight(q) : 0)
+        }, 0), 0)
         return (
           <button key={b.id} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}
             className={`rounded-xl border px-3 py-1.5 text-sm font-medium ${i === active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'}`}>
@@ -367,7 +375,7 @@ export default function TestRunner({ test, skill, backTo }) {
           <Timer key={runId} seconds={test.durationMin * 60} autoStart compact allowReset={!isFull} stopped={done}
             onComplete={isFull ? submit : undefined} />
         )}
-        <span className="text-sm text-slate-600 dark:text-slate-300">{done ? `Skor ${score.raw}/${score.max}` : `${answered}/${items.length} terjawab`}</span>
+        <span className="text-sm text-slate-600 dark:text-slate-300">{done ? `Skor ${score.raw}/${score.max}` : `${answered}/${totalQuestions} terjawab`}</span>
         {!done && (
           <button type="button" className="btn-primary ml-auto" onClick={submit}><Send size={16} /> Kirim jawaban</button>
         )}

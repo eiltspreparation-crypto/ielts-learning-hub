@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Clock, FileText, Trophy, Target } from 'lucide-react'
 import { LEVELS } from '../../data/schema'
-import { flattenTest } from '../../utils/scoring'
+import { countQuestions } from '../../utils/scoring'
 import LevelBadge from '../LevelBadge'
 
 const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 'Academic & General' }
@@ -39,7 +39,7 @@ export default function TestList({ tests, basePath, attempts, examType, intro, o
               {t.objectives?.[0] && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.objectives[0]}</p>}
               <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
                 <span className="flex items-center gap-1"><Clock size={14} /> {t.durationMin} menit</span>
-                <span className="flex items-center gap-1"><FileText size={14} /> {flattenTest(t).length} soal</span>
+                <span className="flex items-center gap-1"><FileText size={14} /> {countQuestions(t)} soal</span>
                 {b && (
                   <span className="flex items-center gap-1 font-medium text-brand-700 dark:text-brand-200">
                     <Trophy size={14} /> Terbaik {b.score}/{b.total}{b.band != null && ` · estimasi band ${b.band.toFixed(1)}`}

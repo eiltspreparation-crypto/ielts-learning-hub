@@ -30,7 +30,7 @@ function validateGroup(g, where) {
   // placeholder {{n}} di template harus cocok dengan nomor soal
   if (g.template) {
     const nums = [...JSON.stringify(g.template).matchAll(/\{\{(\d+)\}\}/g)].map((m) => +m[1]).sort((a, b) => a - b);
-    const qn = g.questions.map((q) => q.number).sort((a, b) => a - b);
+    const qn = g.questions.flatMap((q) => q.numbers ?? [q.number]).sort((a, b) => a - b);
     if (JSON.stringify(nums) !== JSON.stringify(qn)) fail(`${g.id}: placeholder ${nums} ≠ nomor soal ${qn}`);
   }
   for (const q of g.questions) {
@@ -45,6 +45,7 @@ function validateGroup(g, where) {
     } else if (g.wordLimit) {
       for (const a of q.answer) if (!withinWordLimit(a, g.wordLimit)) fail(`${q.id}: kunci "${a}" melanggar batas kata`);
     }
+    if (q.numbers && (q.numbers[0] !== q.number || (q.marks ?? q.answer.length) !== q.numbers.length)) fail(`${q.id}: numbers tidak cocok dengan number/marks`);
     if (g.type === 'mcq_multi' && q.answer.length !== g.choose) fail(`${q.id}: jumlah kunci ≠ choose`);
     // kunci sendiri harus dinilai benar oleh scoring.js
     const user = g.type === 'mcq_multi' ? q.answer : q.answer[0];
@@ -62,7 +63,7 @@ function validateTest(t, blockKey) {
     b.groups.forEach((g) => validateGroup(g, b.id));
   }
   if (t.mode === 'full_test' && !t.sampleOnly) {
-    const nums = flattenTest(t).map(({ question }) => question.number).sort((a, b) => a - b);
+    const nums = flattenTest(t).flatMap(({ question }) => question.numbers ?? [question.number]).sort((a, b) => a - b);
     const expected = Array.from({ length: 40 }, (_, i) => i + 1);
     if (JSON.stringify(nums) !== JSON.stringify(expected)) fail(`${t.id}: full test harus berisi soal 1–40`);
   }
