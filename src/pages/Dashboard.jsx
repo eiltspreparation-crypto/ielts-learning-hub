@@ -204,7 +204,7 @@ export default function Dashboard() {
                     <span className="block font-medium capitalize">{a.skill}</span>
                     <span className="block text-xs text-slate-500 dark:text-slate-400">{a.module || 'Latihan'} · {new Date(a.date).toLocaleDateString('id-ID')}</span>
                   </span>
-                  <span className="font-semibold tabular-nums">{a.band ?? '–'}</span>
+                  <span className="text-right font-semibold tabular-nums">{a.band != null ? a.band.toFixed(1) : a.total ? `${a.score}/${a.total}` : '–'}{a.band != null && <span className="block text-[10px] font-normal text-slate-500">estimasi</span>}</span>
                 </li>
               ))}
             </ul>

@@ -1,0 +1,405 @@
+import { useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, Send, RotateCcw, Target, Clock, FileText, Headphones, BookOpen, Award, ChevronDown, ChevronUp } from 'lucide-react'
+import { QUESTION_TYPES } from '../../data/schema'
+import { listeningTests } from '../../data/listeningQuestions'
+import { checkAnswer, flattenTest, scoreTest, bandLabel } from '../../utils/scoring'
+import { addAttempt } from '../../utils/storage'
+import QuestionCard from '../QuestionCard'
+import LevelBadge from '../LevelBadge'
+import Timer from '../Timer'
+import AudioPlayer from './AudioPlayer'
+
+const BASE = import.meta.env.BASE_URL
+const BLANK = /\{\{(\d+)\}\}/g
+const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 'Academic & General' }
+
+/* ---------- Template (form / note / summary) ---------- */
+
+/** Semua baris teks template beserta label (untuk form). */
+function templateLines(t) {
+  if (!t) return []
+  if (t.rows) return t.rows.map(([label, value]) => `${label}: ${value}`)
+  if (t.lines) return t.lines
+  if (t.headings) return t.headings.flatMap((h) => h.lines)
+  if (t.text) return t.text.split(/(?<=[.!?])\s+/)
+  return []
+}
+
+/** Prompt soal isian yang tidak punya prompt: ambil baris template yang memuat {{n}}. */
+function derivePrompt(group, q) {
+  if (q.prompt) return q.prompt
+  const line = templateLines(group.template).find((l) => l.includes(`{{${q.number}}}`))
+  if (!line) return `Isian nomor ${q.number}`
+  return line.replace(BLANK, (_, n) => (Number(n) === q.number ? '_____' : '…'))
+}
+
+function Blanked({ text }) {
+  const parts = String(text).split(BLANK)
+  return parts.map((p, i) =>
+    i % 2 ? (
+      <span key={i} className="mx-0.5 inline-block min-w-12 rounded border-b-2 border-brand-400 bg-brand-50 px-1.5 text-center text-xs font-bold text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">
+        {p}
+      </span>
+    ) : (
+      <span key={i}>{p}</span>
+    ),
+  )
+}
+
+function TemplateView({ template }) {
+  if (!template) return null
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-sm leading-relaxed dark:border-slate-700 dark:bg-slate-800/40">
+      {template.title && <p className="mb-2 font-semibold">{template.title}</p>}
+      {template.rows && (
+        <table className="w-full text-left">
+          <tbody>
+            {template.rows.map(([label, value]) => (
+              <tr key={label} className="border-t border-slate-200 first:border-0 dark:border-slate-700">
+                <th className="w-2/5 py-1.5 pr-3 font-medium text-slate-600 dark:text-slate-300">{label}</th>
+                <td className="py-1.5"><Blanked text={value} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {template.lines && (
+        <ul className="list-disc space-y-1 pl-5">{template.lines.map((l) => <li key={l}><Blanked text={l} /></li>)}</ul>
+      )}
+      {template.headings?.map((h) => (
+        <div key={h.text} className="mt-2 first:mt-0">
+          <p className="font-medium text-brand-700 dark:text-brand-200">{h.text}</p>
+          <ul className="list-disc space-y-1 pl-5">{h.lines.map((l) => <li key={l}><Blanked text={l} /></li>)}</ul>
+        </div>
+      ))}
+      {template.text && <p><Blanked text={template.text} /></p>}
+    </div>
+  )
+}
+
+function HotspotImage({ image }) {
+  return (
+    <figure className="relative mx-auto max-w-md overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700">
+      <img src={BASE + image.src} alt={image.alt ?? ''} className="block w-full" />
+      {image.hotspots?.map((h) => (
+        <span key={h.key} style={{ left: `${h.x}%`, top: `${h.y}%` }}
+          className="absolute grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white shadow ring-2 ring-white">
+          {h.key}
+        </span>
+      ))}
+    </figure>
+  )
+}
+
+function SharedOptions({ group }) {
+  if (!group.options || !['matching', 'matching_headings'].includes(group.type)) return null
+  return (
+    <ul className="grid gap-1 rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700 sm:grid-cols-2">
+      {group.options.map((o) => (
+        <li key={o.key}><span className="mr-2 font-semibold text-brand-700 dark:text-brand-200">{o.key}</span>{o.text}</li>
+      ))}
+    </ul>
+  )
+}
+
+function GroupView({ group, answers, setAnswer, results }) {
+  const first = group.questions[0]?.number
+  const last = group.questions.at(-1)?.number
+  return (
+    <section className="space-y-3">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-300">
+          Questions {first}{last !== first && `–${last}`} · {QUESTION_TYPES[group.type]?.label}
+        </p>
+        <p className="mt-1 text-sm font-medium">{group.instruction}</p>
+      </div>
+      {group.image && <HotspotImage image={group.image} />}
+      <TemplateView template={group.template} />
+      <SharedOptions group={group} />
+      {group.questions.map((q) => (
+        <QuestionCard key={q.id} group={group} question={{ ...q, prompt: derivePrompt(group, q) }}
+          value={answers[q.id]} onChange={(v) => setAnswer(q.id, v)} result={results?.[q.id]} />
+      ))}
+    </section>
+  )
+}
+
+/* ---------- Bagian (passage / part) ---------- */
+
+function PassageView({ passage }) {
+  return (
+    <article className="space-y-3 text-[15px] leading-relaxed">
+      <h3 className="text-lg font-bold">{passage.title}</h3>
+      {passage.paragraphs.map((p, i) => (
+        <p key={i}>
+          {p.label && <span className="mr-2 inline-grid h-6 w-6 place-items-center rounded bg-brand-100 text-xs font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-100">{p.label}</span>}
+          {p.text}
+        </p>
+      ))}
+    </article>
+  )
+}
+
+/** Transkrip: pakai milik bagian, atau milik bagian lain yang memakai audio yang sama. */
+function transcriptOf(section) {
+  if (section.transcript) return section.transcript
+  for (const t of listeningTests) for (const s of t.sections) if (s.audio === section.audio && s.transcript) return s.transcript
+  return []
+}
+
+function Transcript({ lines, highlight }) {
+  return (
+    <div className="max-h-96 space-y-1.5 overflow-auto rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700">
+      {lines.map((l, i) => (
+        <p key={i} className={`rounded px-1 ${i === highlight ? 'bg-brand-100 dark:bg-brand-500/20' : ''}`}>
+          <span className="font-semibold text-brand-700 dark:text-brand-200">{l.speaker}:</span> {l.text}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function ListeningSection({ section, submitted }) {
+  const [showScript, setShowScript] = useState(false)
+  const [line, setLine] = useState(-1)
+  const lines = transcriptOf(section)
+  return (
+    <div className="space-y-3">
+      {section.context && <p className="text-sm text-slate-600 dark:text-slate-300">{section.context}</p>}
+      <AudioPlayer key={section.id} src={section.audio} transcript={lines} onLine={setLine} />
+      {submitted ? (
+        <>
+          <button type="button" className="btn-ghost -ml-2 px-2 py-1 text-sm" onClick={() => setShowScript((v) => !v)}>
+            {showScript ? <ChevronUp size={16} /> : <ChevronDown size={16} />} {showScript ? 'Sembunyikan' : 'Tampilkan'} transkrip
+          </button>
+          {showScript && <Transcript lines={lines} highlight={line} />}
+        </>
+      ) : (
+        <p className="text-xs text-slate-500 dark:text-slate-400">Transkrip dapat dibuka setelah jawaban dikirim. Dengarkan sekali saja seperti ujian sungguhan.</p>
+      )}
+    </div>
+  )
+}
+
+/* ---------- Hasil ---------- */
+
+function ResultSummary({ test, score, onRetry }) {
+  const pct = Math.round((score.raw / score.max) * 100)
+  const types = Object.entries(score.byType)
+  return (
+    <div className="card space-y-4">
+      <div className="flex flex-wrap items-center gap-6">
+        <div>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Skor</p>
+          <p className="text-3xl font-bold tabular-nums">{score.raw}<span className="text-lg text-slate-400">/{score.max}</span></p>
+        </div>
+        {score.band != null ? (
+          <div>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Estimasi band</p>
+            <p className="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-200">{score.band.toFixed(1)}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{bandLabel(score.band)}</p>
+          </div>
+        ) : (
+          <div>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Akurasi</p>
+            <p className="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-200">{pct}%</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Band hanya dihitung untuk tes penuh 40 soal.</p>
+          </div>
+        )}
+        <button type="button" className="btn-ghost ml-auto" onClick={onRetry}><RotateCcw size={16} /> Ulangi tes</button>
+      </div>
+      <p className="rounded-xl bg-brand-50 px-3 py-2 text-xs text-brand-800 dark:bg-brand-500/10 dark:text-brand-100">
+        Band di atas adalah <strong>estimasi</strong> dari tabel konversi umum, <strong>bukan skor resmi IELTS</strong>.
+        {test.module === 'general' && ' Tabel General Training memakai batas yang lebih tinggi.'}
+      </p>
+      <div>
+        <p className="mb-2 text-sm font-semibold">Akurasi per tipe soal</p>
+        <ul className="space-y-2">
+          {types.map(([key, v]) => {
+            const [type, variant] = key.split(':')
+            const p = Math.round((v.correct / v.total) * 100)
+            return (
+              <li key={key} className="text-sm">
+                <div className="flex justify-between gap-2">
+                  <span>{QUESTION_TYPES[type]?.label}{variant && <span className="text-slate-500 dark:text-slate-400"> · {variant.replace('_', ' ')}</span>}</span>
+                  <span className="tabular-nums text-slate-600 dark:text-slate-300">{v.correct}/{v.total}</span>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div className={`h-full rounded-full ${p >= 70 ? 'bg-brand-600' : p >= 50 ? 'bg-sky-400' : 'bg-rose-400'}`} style={{ width: `${p}%` }} />
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+      <p className="text-sm text-slate-600 dark:text-slate-300">Gulir ke bawah untuk pembahasan setiap soal: kunci, penjelasan, bukti di teks dan jebakan.</p>
+    </div>
+  )
+}
+
+/* ---------- Runner ---------- */
+
+/**
+ * Menjalankan satu tes Listening/Reading (skema bank soal).
+ * Reading: teks di kiri, soal di kanan. Listening: audio per part, transkrip setelah kirim.
+ * Kirim dijaga dengan ref sehingga klik ganda / waktu habis hanya menyimpan satu percobaan.
+ */
+export default function TestRunner({ test, skill, backTo }) {
+  const blocks = test.sections ?? test.passages
+  const items = useMemo(() => flattenTest(test), [test])
+  const [stage, setStage] = useState('intro') // intro | running | done
+  const [runId, setRunId] = useState(0)
+  const [active, setActive] = useState(0)
+  const [answers, setAnswers] = useState({})
+  const [score, setScore] = useState(null)
+  const [results, setResults] = useState(null)
+  const submittingRef = useRef(false)
+  const isFull = test.mode === 'full_test'
+
+  const setAnswer = (id, v) => setAnswers((a) => ({ ...a, [id]: v }))
+  const answered = items.filter(({ question }) => {
+    const v = answers[question.id]
+    return Array.isArray(v) ? v.length : String(v ?? '').trim()
+  }).length
+
+  const start = () => {
+    submittingRef.current = false
+    setAnswers({})
+    setScore(null)
+    setResults(null)
+    setActive(0)
+    setRunId((n) => n + 1)
+    setStage('running')
+    window.scrollTo(0, 0)
+  }
+
+  const submit = () => {
+    if (submittingRef.current) return
+    submittingRef.current = true
+    const s = scoreTest(test, answers, skill)
+    const r = {}
+    for (const { group, question } of items) r[question.id] = checkAnswer(group, question, answers[question.id])
+    addAttempt({ skill, module: test.title, testId: test.id, mode: test.mode, score: s.raw, total: s.max, band: s.band, byType: s.byType })
+    setScore(s)
+    setResults(r)
+    setStage('done')
+    setActive(0)
+    window.scrollTo(0, 0)
+  }
+
+  const Icon = skill === 'listening' ? Headphones : BookOpen
+  const header = (
+    <div className="flex flex-wrap items-center gap-3">
+      <Link to={backTo} className="btn-ghost -ml-2 px-2 py-1 text-sm"><ArrowLeft size={16} /> Daftar tes</Link>
+      <h2 className="flex items-center gap-2 text-lg font-bold"><Icon size={20} className="text-brand-600" /> {test.title}</h2>
+      <LevelBadge level={test.level} />
+    </div>
+  )
+
+  if (stage === 'intro') {
+    return (
+      <div className="space-y-4">
+        {header}
+        <div className="card space-y-4">
+          <div className="flex flex-wrap gap-2 text-sm">
+            <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">{isFull ? 'Tes penuh' : 'Latihan'}</span>
+            <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{MODULE_LABEL[test.module]}</span>
+            <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Clock size={12} className="mr-1 inline" />{test.durationMin} menit</span>
+            <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><FileText size={12} className="mr-1 inline" />{items.length} soal</span>
+          </div>
+          {test.objectives?.length > 0 && (
+            <div>
+              <p className="mb-2 flex items-center gap-2 font-semibold"><Target size={18} className="text-brand-600" /> Tujuan pembelajaran</p>
+              <ul className="list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">{test.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          )}
+          <ul className="space-y-1 text-sm text-slate-600 dark:text-slate-300">
+            {skill === 'listening' ? (
+              <>
+                <li>• Audio diputar per part. Bila file MP3 belum tersedia, transkrip dibacakan oleh suara browser.</li>
+                <li>• Baca soal sebelum audio diputar dan perhatikan batas kata pada setiap instruksi.</li>
+              </>
+            ) : (
+              <>
+                <li>• Teks bacaan tampil di kiri (di ponsel: di atas) dan soal di kanan.</li>
+                <li>• Untuk soal isian, gunakan kata persis dari teks dan patuhi batas kata.</li>
+              </>
+            )}
+            <li>• {isFull ? 'Jawaban otomatis dikirim saat waktu habis.' : 'Timer hanya sebagai panduan; Anda dapat mengirim kapan saja.'}</li>
+            {isFull && <li>• Hasil tes penuh 40 soal menghasilkan <strong>estimasi band</strong> (bukan skor resmi).</li>}
+          </ul>
+          <button type="button" className="btn-primary" onClick={start}>Mulai tes</button>
+        </div>
+      </div>
+    )
+  }
+
+  const done = stage === 'done'
+  const block = blocks[active]
+  const tabs = blocks.length > 1 && (
+    <div className="flex flex-wrap gap-2" role="tablist">
+      {blocks.map((b, i) => {
+        const total = b.groups.reduce((n, g) => n + g.questions.length, 0)
+        const filled = b.groups.reduce((n, g) => n + g.questions.filter((q) => answers[q.id] && String(answers[q.id]).trim()).length, 0)
+        return (
+          <button key={b.id} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}
+            className={`rounded-xl border px-3 py-1.5 text-sm font-medium ${i === active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'}`}>
+            {skill === 'listening' ? `Part ${b.part}` : `Passage ${b.number}`}
+            <span className={`ml-2 text-xs ${i === active ? 'text-brand-100' : 'text-slate-500'}`}>{filled}/{total}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+
+  const groups = (
+    <div className="space-y-6">
+      {block.groups.map((g) => <GroupView key={g.id} group={g} answers={answers} setAnswer={setAnswer} results={results} />)}
+    </div>
+  )
+
+  return (
+    <div className="space-y-4">
+      {header}
+      <div className="sticky top-16 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+        {!done && (
+          <Timer key={runId} seconds={test.durationMin * 60} autoStart compact allowReset={!isFull} stopped={done}
+            onComplete={isFull ? submit : undefined} />
+        )}
+        <span className="text-sm text-slate-600 dark:text-slate-300">{done ? `Skor ${score.raw}/${score.max}` : `${answered}/${items.length} terjawab`}</span>
+        {!done && (
+          <button type="button" className="btn-primary ml-auto" onClick={submit}><Send size={16} /> Kirim jawaban</button>
+        )}
+        {done && score.band != null && (
+          <span className="ml-auto flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-200"><Award size={16} /> Estimasi band {score.band.toFixed(1)}</span>
+        )}
+      </div>
+
+      {done && <ResultSummary test={test} score={score} onRetry={start} />}
+      {tabs}
+
+      {skill === 'reading' ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="card lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-auto">
+            <PassageView passage={block} />
+          </div>
+          <div className="card">{groups}</div>
+        </div>
+      ) : (
+        <div className="card space-y-6">
+          <ListeningSection key={block.id} section={block} submitted={done} />
+          {groups}
+        </div>
+      )}
+
+      {blocks.length > 1 && active < blocks.length - 1 && (
+        <div className="flex justify-end">
+          <button type="button" className="btn-ghost" onClick={() => { setActive(active + 1); window.scrollTo(0, 0) }}>
+            Lanjut ke {skill === 'listening' ? `Part ${blocks[active + 1].part}` : `Passage ${blocks[active + 1].number}`} →
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}

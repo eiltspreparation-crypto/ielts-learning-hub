@@ -8,9 +8,14 @@
 export const readingTests = [
   {
     id: 'R-T1',
+    objectives: [
+      "Mengerjakan 3 passage Academic (40 soal) dalam 60 menit",
+      "Membedakan TRUE/FALSE/NOT GIVEN dan YES/NO/NOT GIVEN",
+      "Mencocokkan heading dengan ide utama paragraf",
+      "Melengkapi catatan & ringkasan dengan kata persis dari teks",
+    ],
     title: 'Reading Full Test 1',
     mode: 'full_test',
-    sampleOnly: true, // contoh skema memuat sebagian soal; hapus setelah 40 soal lengkap
     module: 'academic',
     level: 'upper_intermediate',
     durationMin: 60,
@@ -25,9 +30,13 @@ export const readingTests = [
         wordCount: 640,
         topicTags: ['history', 'design'],
         paragraphs: [
-          { label: null, text: 'The umbrella is so ordinary today that it is easy to forget how long and unusual its history has been. The earliest umbrellas were not designed to keep people dry at all. …' },
-          { label: null, text: 'It was the Chinese who are generally credited with making the first waterproof umbrella. …' },
-          // …paragraf lainnya
+          { label: null, text: "The umbrella is so ordinary today that it is easy to forget how long and unusual its history has been. The earliest umbrellas were not designed to keep people dry at all. In ancient Egypt, Assyria and China more than 3,000 years ago, large canopies made of palm leaves, feathers or silk were carried over kings and nobles to protect them from the sun. In these societies, shade was a sign of status, and the right to be shaded by a servant holding a parasol was often restricted to members of the royal family and high officials." },
+          { label: null, text: "It was the Chinese who are generally credited with making the first waterproof umbrella. According to one account, around the 4th century AD, they began coating paper parasols with wax and lacquer so that they could be used in the rain. The Chinese also developed a collapsible frame made of bamboo, which allowed the umbrella to be opened and closed – a feature that remains essentially unchanged today." },
+          { label: null, text: "In Europe, the umbrella had a much more uncertain career. The ancient Greeks and Romans used sunshades, but mainly women carried them, and men who used them were sometimes mocked. After the fall of the Roman Empire, the umbrella largely disappeared from European life for many centuries. It returned in the 16th and 17th centuries, first in Italy and then in France, where small, decorative parasols became fashionable among wealthy women." },
+          { label: null, text: "Rain umbrellas took longer to be accepted, particularly in Britain. The traveller and writer Jonas Hanway is often said to have been the first man to carry an umbrella regularly in London, in the 1750s. For around thirty years he was laughed at in the streets. Coach drivers, in particular, insulted him, because they feared that if umbrellas became popular, fewer people would pay for coaches to avoid the rain. By the time Hanway died in 1786, however, the umbrella had become a respectable item for men, and was sometimes even called a “Hanway”." },
+          { label: null, text: "Early European umbrellas were heavy and awkward. Their frames were made of wood or whalebone and covered with oiled canvas, and a large umbrella could weigh several kilograms. The key technical breakthrough came in 1852, when the English engineer Samuel Fox designed a frame made of steel ribs. Fox’s company had a supply of steel originally intended for women’s corsets, and he realised it could be used to produce a much lighter and stronger frame. Within a few years, steel-ribbed umbrellas had replaced almost all older types." },
+          { label: null, text: "The 20th century brought further changes. In 1928, a German inventor, Hans Haupt, developed a compact folding umbrella that could fit into a bag. Nylon began to replace cotton and silk as a covering material after the Second World War, making umbrellas cheaper and quicker to dry. Mass production, largely in China, meant that by the end of the century umbrellas had become so inexpensive that many people treated them as disposable." },
+          { label: null, text: "This has created an environmental problem. Millions of broken umbrellas are thrown away every year, and because they combine metal, plastic and fabric, they are very difficult to recycle. Some designers are now trying to address this by creating umbrellas from a single type of material, or by offering repair services. Others have experimented with umbrella-sharing schemes in cities, similar to bicycle-sharing, although several of these have failed because users did not return the umbrellas." },
         ],
         groups: [
           {
@@ -83,12 +92,12 @@ export const readingTests = [
         suggestedMin: 20,
         topicTags: ['biology', 'science'],
         paragraphs: [
-          { label: 'A', text: 'For a long time, sleep was considered a feature mainly of mammals and birds … even jellyfish, which have no brain at all. …' },
-          { label: 'B', text: 'Defining sleep in animals is not straightforward. … known as sleep rebound …' },
-          { label: 'C', text: 'Using these criteria, Ravi Nath and his colleagues … studied the upside-down jellyfish Cassiopea in 2017. …' },
-          { label: 'D', text: 'The amount of sleep animals need varies enormously. …' },
-          { label: 'E', text: 'Some animals have developed remarkable ways of sleeping without losing awareness … unihemispheric sleep …' },
-          { label: 'F', text: 'Why, then, do animals sleep at all? Several theories exist. …' },
+          { label: 'A', text: "For a long time, sleep was considered a feature mainly of mammals and birds – animals with large, complex brains. Over the past two decades, however, researchers have found sleep-like states in a surprisingly wide range of creatures, including fish, insects and even jellyfish, which have no brain at all. This has led many scientists to conclude that sleep is far older, in evolutionary terms, than previously believed, and that it must serve some very basic biological function." },
+          { label: 'B', text: "Defining sleep in animals is not straightforward. Researchers cannot ask a fish whether it feels tired, and they cannot always record brain activity. Instead, they rely on a set of behavioural signs: a period of reduced movement, a typical resting position, a reduced response to stimuli such as light or touch, and – crucially – the fact that if the animal is prevented from resting, it rests longer afterwards to “catch up”. This last feature, known as sleep rebound, is considered strong evidence that a state is genuinely sleep rather than simple inactivity." },
+          { label: 'C', text: "Using these criteria, Ravi Nath and his colleagues at the California Institute of Technology studied the upside-down jellyfish Cassiopea in 2017. They found that at night the jellyfish pulsed about a third less often, responded more slowly when they were moved, and pulsed less the following day if they had been disturbed during the night. As jellyfish have a simple nerve net rather than a brain, the study suggested that sleep may have evolved before brains did." },
+          { label: 'D', text: "The amount of sleep animals need varies enormously. Brown bats may sleep for up to twenty hours a day, while giraffes in the wild often sleep for less than five hours, usually in very short periods. Large plant-eating animals tend to sleep less than meat-eaters, possibly because they need to spend many hours eating low-energy food and because sleeping makes them vulnerable to predators. However, body size alone does not explain the differences, and some researchers argue that diet, safety and brain size all interact in complex ways." },
+          { label: 'E', text: "Some animals have developed remarkable ways of sleeping without losing awareness of their surroundings. Dolphins and many birds can engage in “unihemispheric sleep”, in which one half of the brain sleeps while the other remains awake. Niels Rattenborg, working at the Max Planck Institute in Germany, attached small devices to frigatebirds and discovered that they sleep in flight during journeys lasting several weeks, often with only one half of the brain asleep. In total, however, they slept for less than an hour a day while flying, compared with over twelve hours on land." },
+          { label: 'F', text: "Why, then, do animals sleep at all? Several theories exist. One suggests that sleep saves energy. Another proposes that sleep allows the body to repair tissues. A third, supported by research by Maiken Nedergaard at the University of Rochester, holds that during sleep the brain clears away waste products that build up during waking hours. Her team found that in mice, the spaces between brain cells increased by about 60% during sleep, allowing fluid to wash away harmful proteins more efficiently. Most scientists now believe that sleep probably serves several functions rather than just one." },
         ],
         groups: [
           {
@@ -157,7 +166,15 @@ export const readingTests = [
         suggestedMin: 23,
         level: 'advanced',
         topicTags: ['psychology', 'economics'],
-        paragraphs: [{ label: null, text: 'Modern consumers face a range of options that would have astonished earlier generations. …' }],
+        paragraphs: [
+          { label: null, text: "Modern consumers face a range of options that would have astonished earlier generations. A typical large supermarket in the United States stocks over 30,000 different products; an online bookshop offers millions of titles; and streaming services present viewers with thousands of films. Conventional economic theory assumes that this is entirely good news. If people are rational and know what they want, then more options can only increase the likelihood that each person will find something that matches their preferences exactly. At worst, extra choices can simply be ignored." },
+          { label: null, text: "In the early 2000s, however, a series of studies challenged this assumption. The best known was conducted by the psychologists Sheena Iyengar and Mark Lepper. In a supermarket in California, they set up a tasting stand offering either six or twenty-four varieties of jam. The larger display attracted more attention: 60% of passing shoppers stopped, compared with 40% at the smaller display. Yet when it came to buying, the pattern was reversed. Only 3% of those who saw twenty-four jams made a purchase, while 30% of those who saw six did so. Iyengar and Lepper concluded that too much choice can be “demotivating”, leading people to avoid making a decision at all." },
+          { label: null, text: "The psychologist Barry Schwartz popularised these ideas in his book The Paradox of Choice. Schwartz argued that an abundance of options imposes several hidden costs. First, gathering information about many alternatives takes time and effort. Second, the more options there are, the more likely we are to regret our decision, because it is easy to imagine that one of the rejected options might have been better. Third, a large number of options raises our expectations, so that even a good outcome may feel disappointing. Schwartz also distinguished between two types of decision-makers: “maximisers”, who try to find the best possible option, and “satisficers”, who are content with an option that is good enough. In his research, maximisers often achieved objectively better outcomes – for example, higher starting salaries after graduation – but reported feeling less satisfied with them." },
+          { label: null, text: "These findings were widely reported and influenced business practice. Some companies reduced the number of products they offered, and several reported increased sales as a result. Yet the scientific picture has since become more complicated. When other researchers tried to repeat the jam study and similar experiments, they often failed to find the same effect. In 2010, Benjamin Scheibehenne and colleagues combined the results of fifty studies on the topic and found that, on average, the size of the choice set had virtually no effect on people’s satisfaction or willingness to choose. Some studies showed a negative effect of large choice sets, but others showed a positive one." },
+          { label: null, text: "How can these contradictory findings be explained? A more recent analysis, published in 2015 by Alexander Chernev and colleagues, suggested that the answer lies in the circumstances of the choice. Large assortments appear to cause problems mainly when certain conditions are present: when the options are complex and difficult to compare, when people do not have clear preferences in advance, when they are under time pressure, and when the decision feels important. A person who knows exactly which brand of coffee they like will not be troubled by a wide selection. Someone choosing a pension plan for the first time, on the other hand, may well find dozens of complicated options overwhelming." },
+          { label: null, text: "This more nuanced view has practical implications. Rather than simply cutting the number of options, organisations can make choice easier by organising options into clear categories, providing recommendations, or setting a sensible default that people receive unless they actively choose something else. Research on retirement savings, for instance, has shown that automatically enrolling employees in a reasonable plan, while allowing them to opt out, greatly increases participation without removing anyone’s freedom." },
+          { label: null, text: "It would be a mistake, then, to conclude that choice is bad. For most people, the ability to choose is closely linked to a sense of control and well-being. The real lesson of the research may be that the design of choices matters as much as their number." },
+        ],
         groups: [
           {
             id: 'R-T1-P3-G1',
@@ -166,6 +183,9 @@ export const readingTests = [
             questions: [
               { id: 'R-T1-Q27', number: 27, prompt: 'According to conventional economic theory, a large number of options', options: [{ key: 'A', text: 'confuses most consumers.' }, { key: 'B', text: 'benefits consumers because unwanted ones can be ignored.' }, { key: 'C', text: 'is mainly an advantage for businesses.' }, { key: 'D', text: 'reduces the quality of products.' }], answer: ['B'], evidence: 'At worst, extra choices can simply be ignored.', explanation: 'Teori ekonomi konvensional: pilihan tambahan bisa diabaikan.' },
               { id: 'R-T1-Q28', number: 28, prompt: 'In the jam study, the larger display', options: [{ key: 'A', text: 'led to more purchases.' }, { key: 'B', text: 'was ignored by most shoppers.' }, { key: 'C', text: 'attracted more people but resulted in fewer sales.' }, { key: 'D', text: 'was preferred by shoppers who already knew what they wanted.' }], answer: ['C'], explanation: '60% berhenti, tetapi hanya 3% membeli.' },
+              { id: 'R-T1-Q29', number: 29, prompt: 'According to Schwartz, maximisers', options: [{ key: 'A', text: 'are generally happier than satisficers.' }, { key: 'B', text: 'tend to make worse decisions than satisficers.' }, { key: 'C', text: 'may achieve better results but feel less satisfied.' }, { key: 'D', text: 'avoid making decisions altogether.' }], answer: ['C'], evidence: 'maximisers often achieved objectively better outcomes … but reported feeling less satisfied with them', explanation: 'Hasil objektif lebih baik, tetapi kepuasan lebih rendah.' },
+              { id: 'R-T1-Q30', number: 30, prompt: 'What did Scheibehenne and colleagues find?', options: [{ key: 'A', text: 'Large choice sets consistently reduce satisfaction.' }, { key: 'B', text: 'Overall, the number of options made little difference.' }, { key: 'C', text: 'The jam study had been carried out incorrectly.' }, { key: 'D', text: 'Large choice sets increase willingness to buy.' }], answer: ['B'], evidence: 'the size of the choice set had virtually no effect', explanation: '“virtually no effect” = made little difference.', trap: 'A (hanya sebagian studi menunjukkan efek negatif)' },
+              { id: 'R-T1-Q31', number: 31, prompt: 'The example of the pension plan is used to illustrate', options: [{ key: 'A', text: 'a situation in which many options may be overwhelming.' }, { key: 'B', text: 'the importance of financial education.' }, { key: 'C', text: 'why people prefer familiar brands.' }, { key: 'D', text: 'a decision that can be made quickly.' }], answer: ['A'], evidence: 'may well find dozens of complicated options overwhelming', explanation: 'Contoh situasi kompleks yang membuat banyak pilihan terasa membebani.' },
             ],
           },
           {
@@ -175,7 +195,9 @@ export const readingTests = [
             questions: [
               { id: 'R-T1-Q32', number: 32, prompt: 'The jam study was the first research ever carried out on consumer choice.', answer: ['NOT GIVEN'], explanation: 'Penulis tidak menyebut riset pertama.' },
               { id: 'R-T1-Q33', number: 33, prompt: 'Some businesses benefited from offering fewer products.', answer: ['YES'], explanation: '“several reported increased sales as a result”.' },
+              { id: 'R-T1-Q34', number: 34, prompt: 'Later research supported the original findings in every case.', answer: ['NO'], evidence: 'they often failed to find the same effect', explanation: 'Penelitian lanjutan sering gagal menemukan efek yang sama.' },
               { id: 'R-T1-Q35', number: 35, prompt: 'Setting a default option removes people’s freedom to choose.', answer: ['NO'], evidence: 'without removing anyone’s freedom', explanation: 'Penulis menyatakan sebaliknya.' },
+              { id: 'R-T1-Q36', number: 36, prompt: 'The way choices are presented is as important as how many there are.', answer: ['YES'], evidence: 'the design of choices matters as much as their number', explanation: '“design … matters as much as their number”.' },
             ],
           },
           {
@@ -207,6 +229,11 @@ export const readingTests = [
   // Contoh GENERAL TRAINING (konten baru; Drive belum punya materi GT).
   {
     id: 'R-GT-PR-01',
+    objectives: [
+      "Memindai (scanning) informasi praktis pada pengumuman",
+      "Menjawab TRUE/FALSE/NOT GIVEN tingkat dasar",
+      "Menjawab short answer sesuai batas kata",
+    ],
     title: 'GT Section 1 – Community Swimming Pool Notice',
     mode: 'practice',
     module: 'general',
@@ -252,6 +279,10 @@ export const readingTests = [
   // Contoh DIAGRAM LABELLING (teks) + SUMMARY dengan kotak kata (huruf).
   {
     id: 'R-PR-DIAG-01',
+    objectives: [
+      "Membaca diagram dan mencocokkan label dengan teks",
+      "Melengkapi ringkasan dengan memilih dari daftar kata",
+    ],
     title: 'Latihan Diagram Labelling – Rain Umbrella',
     mode: 'practice',
     module: 'academic',
@@ -263,7 +294,9 @@ export const readingTests = [
         id: 'R-PR-DIAG-01-P1',
         number: 1,
         title: 'The Umbrella: A Short History (cuplikan)',
-        paragraphs: [{ label: null, text: 'Early European umbrellas were heavy and awkward. Their frames were made of wood or whalebone and covered with oiled canvas … Samuel Fox designed a frame made of steel ribs. …' }],
+        paragraphs: [
+          { label: null, text: "Early European umbrellas were heavy and awkward. Their frames were made of wood or whalebone and covered with oiled canvas, and a large umbrella could weigh several kilograms. The key technical breakthrough came in 1852, when the English engineer Samuel Fox designed a frame made of steel ribs. Fox’s company had a supply of steel originally intended for women’s corsets, and he realised it could be used to produce a much lighter and stronger frame. Within a few years, steel-ribbed umbrellas had replaced almost all older types." },
+        ],
         groups: [
           {
             id: 'R-PR-DIAG-01-G1',

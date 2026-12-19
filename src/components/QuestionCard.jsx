@@ -68,12 +68,15 @@ export default function QuestionCard({ group, question, value, onChange, result,
   } else if (ownOptions || sharedOptions || def?.options) {
     const opts = ownOptions ?? sharedOptions ?? def.options.map((o) => ({ key: o, text: o }))
     const showKey = !ownOptions && opts.some((o) => o.key !== o.text)
+    // pilihan huruf saja (mis. label peta A–H) ditampilkan sebagai tombol kecil sebaris
+    const lettersOnly = !showKey && opts.every((o) => String(o.text).length <= 2)
+    const layout = lettersOnly ? 'grid-cols-4 sm:grid-cols-8 max-w-md' : opts.length > 4 || ownOptions ? 'sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'
     input = (
-      <div className={`grid gap-2 ${opts.length > 4 || ownOptions ? 'sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
+      <div className={`grid gap-2 ${layout}`}>
         {opts.map((o) => (
           <ChoiceButton key={o.key} active={value === o.key} disabled={reveal} state={choiceState(o.key)} onClick={() => onChange(o.key)}>
             {showKey && <span className="mr-2 font-semibold">{o.key}</span>}
-            <RichText text={o.text} />
+            {lettersOnly ? <span className="block text-center font-semibold">{o.text}</span> : <RichText text={o.text} />}
           </ChoiceButton>
         ))}
       </div>
@@ -124,6 +127,12 @@ export default function QuestionCard({ group, question, value, onChange, result,
             </span>
           </p>
           <p className="text-slate-600 dark:text-slate-300">{question.explanation}</p>
+          {question.evidence && (
+            <p className="rounded-lg border-l-4 border-brand-300 bg-brand-50 px-3 py-1.5 text-xs italic text-slate-700 dark:border-brand-500 dark:bg-brand-500/10 dark:text-slate-200">
+              Bukti: “{question.evidence}”
+            </p>
+          )}
+          {question.trap && <p className="text-xs text-amber-700 dark:text-amber-300">Jebakan: {question.trap}</p>}
           {group.selfCheck && !correct && value && (
             <button type="button" className="btn-ghost -ml-2 px-2 py-1 text-xs" onClick={onSelfMark}>
               <ThumbsUp size={14} /> Jawaban saya setara dengan kunci
