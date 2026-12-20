@@ -167,6 +167,7 @@ const part2 = [
     ideaPrompts: ['skor IELTS 6.5', 'syarat beasiswa', 'kursus intensif', 'jadwal belajar', 'error log'],
     sample: {
       band: 7,
+      audio: 'audio/speaking/test1-part2.mp3',
       paragraphs: [
         "I'd like to talk about a goal that I'm actually working towards right now, which is getting a band score of six point five in IELTS.",
         'I set this goal a few months ago, when I started looking at scholarship requirements for postgraduate study abroad. Almost all of them required at least six point five, and I realised that my English was nowhere near that level, especially my writing.',
@@ -184,6 +185,7 @@ const part2 = [
     ideaPrompts: ['lokasi + fakta unik', 'pertama tahu dari mana', '3 aktivitas', 'alam + budaya', 'momen berkesan'],
     sample: {
       band: 7,
+      audio: 'audio/speaking/test2-part2.mp3',
       paragraphs: [
         "The place I'd like to recommend is Lake Toba, in North Sumatra. It's the largest volcanic lake in the world, formed by a massive eruption tens of thousands of years ago, and right in the middle of it there's an island called Samosir, which is roughly the size of Singapore.",
         "I first heard about it at school, in a geography lesson, but I didn't actually visit until about three years ago, when I went there with a group of university friends after our final exams.",
@@ -200,6 +202,7 @@ const part2 = [
     ideaPrompts: ['software baru di kantor', 'tenggat 4 hari', 'video tutorial + tanya rekan', 'checklist langkah', 'lega & bangga'],
     sample: {
       band: 7,
+      audio: 'audio/speaking/test3-part2.mp3',
       paragraphs: [
         "I'd like to talk about the time I had to learn how to use a completely new accounting software at my first job, which was about two years ago.",
         "I'd just joined a medium-sized company as an administrative assistant, and on my second day, my manager told me that the person who usually prepared the monthly financial reports had suddenly gone on maternity leave, earlier than expected. The report was due at the end of the week, and I was the only person available to do it. The problem was that I had never used that software before.",
@@ -216,6 +219,7 @@ const part2 = [
     ideaPrompts: ['lari pagi', 'mulai sebulan lalu', 'program lari-jalan bertahap', 'kesehatan + fokus belajar', 'disiplin'],
     sample: {
       band: 7,
+      audio: 'audio/speaking/test4-part2.mp3',
       paragraphs: [
         "I'd like to talk about a healthy habit I started recently, which is running early in the morning.",
         "I started it about a month ago, when I arrived in Pare for an intensive English course. To be honest, I'd been meaning to start exercising for years, because I've put on quite a lot of weight since I started working, but I always had an excuse, usually that I was too busy or too tired.",

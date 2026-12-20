@@ -170,6 +170,7 @@ for (const [part, list] of Object.entries(sp)) for (const x of list) {
     if (x.cueCard.bullets.length !== 3 || !x.cueCard.explain.startsWith('and explain')) fail(`${x.id}: cue card harus 3 poin + explain`);
     if (!spIds.has(x.linkedPart3)) fail(`${x.id}: linkedPart3 tidak ada`);
     if (x.sample && !x.sample.whyBand) fail(`${x.id}: whyBand kosong`);
+    if (x.sample?.audio && !existsSync(new URL(`../public/${x.sample.audio}`, import.meta.url))) fail(`${x.id}: audio ${x.sample.audio} tidak ada`);
   }
 }
 for (const t of speakingFullTests) {
@@ -182,6 +183,7 @@ for (const t of speakingFullTests) {
   if (!sp.part2.some((x) => x.id === t.part2)) fail(`${t.id}: part2 ${t.part2} tidak ada`);
   if (!sp.part3.some((x) => x.id === t.part3)) fail(`${t.id}: part3 ${t.part3} tidak ada`);
   if (t.part1.length !== 3) fail(`${t.id}: Part 1 perlu 3 topik`);
+  for (const src of Object.values(t.sampleAudio ?? {})) if (!existsSync(new URL(`../public/${src}`, import.meta.url))) fail(`${t.id}: audio ${src} tidak ada`);
 }
 for (const l of speakingLessons) { uniq(l.id, 'speaking-lesson'); if (!l.objectives?.length) fail(`${l.id}: objectives kosong`); }
 assert.deepEqual(Object.keys(speakingChecklist), ['FC', 'LR', 'GRA', 'P']);

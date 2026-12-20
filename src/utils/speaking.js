@@ -21,7 +21,7 @@ export function buildTurns(kind, item, bank, config) {
     id: card.id, part: 2, topicId: card.id, prompt: card.cueCard.title, cueCard: card.cueCard, ideaPrompts: card.ideaPrompts,
     say: `Now, I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. You have one minute to think about what you're going to say. ${card.cueCard.title}`,
     prepSec: config.part2.prepSec, maxSec: config.part2.speakMaxSec, minSec: config.part2.speakMinSec,
-    sample: card.sample?.paragraphs.join(' '),
+    sample: card.sample?.paragraphs.join(' '), sampleAudio: card.sample?.audio,
   }]
   const p3 = (theme, first) => theme.questions.map((q, i) => ({
     id: `${theme.id}#${i}`, part: 3, topicId: theme.id, prompt: q,

@@ -153,7 +153,12 @@ function TurnReview({ t, i }) {
           <button type="button" className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-200" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
             Contoh jawaban (band 7) {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
-          {open && <div className="mt-1 rounded-lg bg-brand-50/70 p-2 text-sm dark:bg-slate-800/60"><p>{t.sample}</p><SayButton text={t.sample} /></div>}
+          {open && (
+            <div className="mt-1 space-y-2 rounded-lg bg-brand-50/70 p-2 text-sm dark:bg-slate-800/60">
+              {t.sampleAudio ? <AudioPlayer src={t.sampleAudio} transcript={[{ speaker: 'Candidate', text: t.sample }]} /> : <SayButton text={t.sample} />}
+              <p>{t.sample}</p>
+            </div>
+          )}
         </div>
       )}
     </li>
