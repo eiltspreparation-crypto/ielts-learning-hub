@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { X, GraduationCap } from 'lucide-react'
+import { X, GraduationCap, Download } from 'lucide-react'
 import { MODULES, MENU_GROUPS } from '../data/modules'
+import { usePwa } from '../hooks/usePwa'
 
 export default function Sidebar({ open, onClose }) {
+  const { installable, installed, install } = usePwa()
   return (
     <>
       {/* Latar gelap di layar kecil */}
@@ -70,6 +72,11 @@ export default function Sidebar({ open, onClose }) {
         <div className="m-3 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 p-4 text-white">
           <p className="text-sm font-semibold">100% gratis & offline</p>
           <p className="mt-1 text-xs text-white/80">Progres tersimpan di perangkat Anda. Backup lewat menu Pengaturan.</p>
+          {installable && !installed && (
+            <button type="button" onClick={install} className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">
+              <Download size={14} /> Instal aplikasi
+            </button>
+          )}
         </div>
       </aside>
     </>

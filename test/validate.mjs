@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs';
 import { writingTopics, writingChecklists, grammarRules, writingLessons } from '../src/data/writingTopics.js';
 import { wordCount, checkGrammar, analyzeWriting, resolveChecklist, estimateBands, checkLetterTone } from '../src/utils/writing.js';
 import { speakingTopics, speakingFullTests, speakingConfig, speakingLessons, speakingChecklist } from '../src/data/speakingTopics.js';
+import { typeAccuracy, criteriaAverages, skillSummary, studyCalendar, typeLabel } from '../src/utils/progress.js';
 import { mockTests, MOCK_STEPS } from '../src/data/mockTests.js';
 import { resolveMock, mockReport } from '../src/utils/mock.js';
 import { writingBand } from '../src/utils/scoring.js';
@@ -334,3 +335,26 @@ console.log('✓ Uji analisis Speaking lulus (susunan giliran, metrik otomatis, 
   assert.ok(g.readingFallback && g.writing1.module === 'general');
 }
 console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, overall band, fallback Reading GT)');
+
+// ── Uji agregasi Progress ──
+{
+  const atts = [
+    { skill: 'reading', band: 6, date: '2026-12-01T10:00:00Z', byType: { tfng: { correct: 2, total: 5 }, 'completion:summary': { correct: 4, total: 4 } } },
+    { skill: 'reading', band: 7, date: '2026-12-02T10:00:00Z', byType: { tfng: { correct: 3, total: 5 } } },
+    { skill: 'listening', band: 6.5, date: '2026-12-02T11:00:00Z', byType: { mcq: { correct: 1, total: 2 } } },
+    { skill: 'writing', band: 6, criteria: { TA: 6, CC: 6, LR: 5.5, GRA: 6 }, date: '2026-12-03T10:00:00Z' },
+    { skill: 'writing', band: 7, criteria: { TR: 7, CC: 7, LR: 7, GRA: 6.5 }, date: '2026-12-03T12:00:00Z' },
+  ];
+  const ta = typeAccuracy(atts);
+  assert.deepEqual(ta.map((t) => [t.key, t.pct]), [['tfng', 50], ['completion:summary', 100]], 'tfng 5/10, mcq <3 soal disaring');
+  assert.equal(typeLabel('completion:summary'), 'Completion (summary)');
+  const ca = criteriaAverages(atts, 'writing');
+  assert.deepEqual(ca.criteria, { TA: 6, CC: 6.5, LR: 6.5, GRA: 6.5, TR: 7 });
+  const sm = skillSummary(atts);
+  assert.equal(sm.reading.latest, 7); assert.equal(sm.reading.best, 7); assert.equal(sm.reading.recentAvg, 6.5); assert.equal(sm.speaking.latest, null);
+  const cal = studyCalendar(['2026-12-01'], atts, { weeks: 2, today: new Date(2026, 11, 3) });
+  assert.equal(cal.weeks.length, 2); assert.equal(cal.weeks[0][0].date, '2026-11-23', 'kolom dimulai Senin');
+  assert.equal(cal.activeDays, 3);
+  assert.equal(cal.weeks[1].find((d) => d.date === '2026-12-03').count, 2);
+}
+console.log('✓ Uji Progress lulus (akurasi tipe soal, rata-rata kriteria, ringkasan skill, kalender)');

@@ -6,6 +6,8 @@ import Footer from './components/Footer'
 import Dashboard from './pages/Dashboard'
 import { useAppState } from './hooks/useAppState'
 import { saveSettings, getStreak } from './utils/storage'
+import { usePwa } from './hooks/usePwa'
+import { WifiOff } from 'lucide-react'
 
 // Halaman selain Dashboard dimuat saat dibuka (code splitting).
 const Listening = lazy(() => import('./pages/Listening'))
@@ -23,6 +25,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
   const theme = settings.theme
+  const { online } = usePwa()
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -43,6 +46,11 @@ export default function App() {
           profile={profile}
           streak={getStreak()}
         />
+        {!online && (
+          <div role="status" className="flex items-center justify-center gap-2 bg-amber-50 px-4 py-2 text-center text-sm text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">
+            <WifiOff size={16} className="shrink-0" /> Anda sedang offline. Semua latihan tetap bisa dipakai; audio MP3 diganti suara browser dan transkrip Speaking tidak tersedia.
+          </div>
+        )}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
           <Suspense fallback={<p className="text-sm text-slate-500">Memuat…</p>}>
           <Routes>
