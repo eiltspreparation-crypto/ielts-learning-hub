@@ -160,7 +160,7 @@ function ListeningSection({ section, submitted }) {
   return (
     <div className="space-y-3">
       {section.context && <p className="text-sm text-slate-600 dark:text-slate-300">{section.context}</p>}
-      <AudioPlayer key={section.id} src={section.audio} transcript={lines} onLine={setLine} />
+      <AudioPlayer key={section.id} src={section.audio} transcript={lines} onLine={setLine} voiceHints={section.voices} />
       {submitted ? (
         <>
           <button type="button" className="btn-ghost -ml-2 px-2 py-1 text-sm" onClick={() => setShowScript((v) => !v)}>

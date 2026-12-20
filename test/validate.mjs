@@ -14,6 +14,7 @@ import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
+import { assignVoices, voiceGender, voiceQuality, hasNaturalVoice } from '../src/utils/voices.js';
 import { mergeRanges, segmentText } from '../src/utils/highlight.js';
 import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
 import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
@@ -427,3 +428,24 @@ console.log('✓ Uji AI Feedback lulus (prompt, skema, pembulatan band, galat Ge
   assert.deepEqual(segmentText('abc').map((s) => s.text), ['abc']);
 }
 console.log('✓ Uji highlight lulus (gabung rentang, segmen teks)');
+
+// ── Uji pemilihan suara Listening (aksen beragam) ──
+{
+  const V = (name, lang, localService = true) => ({ name, lang, voiceURI: name, localService });
+  const voices = [
+    V('Google UK English Female', 'en-GB', false), V('Google UK English Male', 'en-GB', false), V('Microsoft Natasha Online (Natural) - English (Australia)', 'en-AU', false),
+    V('Microsoft William Online (Natural) - English (Australia)', 'en-AU', false), V('Google US English', 'en-US', false), V('Microsoft Zira', 'en-US'), V('eSpeak English', 'en'), V('Indonesian', 'id-ID'),
+  ];
+  assert.equal(voiceGender(voices[0]), 'female'); assert.equal(voiceGender(voices[1]), 'male'); assert.equal(voiceGender(voices[4]), null);
+  assert.ok(voiceQuality(voices[2]) > voiceQuality(voices[5])); assert.ok(voiceQuality(voices[6]) < 0);
+  const a = assignVoices(['Narrator', 'Officer', 'Laura'], voices);
+  assert.equal(a.Narrator.lang, 'en-GB'); assert.equal(a.Officer.lang, 'en-AU', 'pembicara kedua beraksen Australia');
+  assert.equal(new Set(Object.values(a).map((v) => v.name)).size, 3, 'suara tidak dipakai ulang');
+  const h = assignVoices(['Narrator', 'Daniel'], voices, { Daniel: { gender: 'male', accent: 'en-AU' } });
+  assert.equal(h.Daniel.name, 'Microsoft William Online (Natural) - English (Australia)');
+  assert.equal(assignVoices(['A'], [V('Indonesian', 'id-ID')]).A, null, 'tanpa suara Inggris');
+  assert.equal(hasNaturalVoice([V('Microsoft Zira', 'en-US')]), false);
+  for (const t of listeningTests) for (const s of t.sections) for (const sp of Object.keys(s.voices ?? {}))
+    if (!s.transcript.some((l) => l.speaker === sp)) fail(`${s.id}: voices.${sp} tidak ada di transkrip`);
+}
+console.log('✓ Uji suara Listening lulus (kualitas, gender, aksen beragam, petunjuk per pembicara)');
