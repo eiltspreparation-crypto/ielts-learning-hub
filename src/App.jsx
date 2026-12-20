@@ -62,6 +62,7 @@ export default function App() {
             <Route path="/vocabulary" element={<Vocabulary />} />
             <Route path="/vocabulary/:setId" element={<Vocabulary />} />
             <Route path="/mock-test" element={<MockTest />} />
+            <Route path="/mock-test/:mockId" element={<MockTest />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />

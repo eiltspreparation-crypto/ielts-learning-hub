@@ -246,7 +246,7 @@ function SampleAudio({ item, kind }) {
 }
 
 /** Alur latihan Speaking: intro → giliran (rekam) → ulasan + checklist → estimasi band. */
-export default function SpeakingRunner({ kind, item, title, objectives, backTo }) {
+export default function SpeakingRunner({ kind, item, title, objectives, backTo, onComplete }) {
   const turns = useMemo(() => buildTurns(kind === 'test' ? 'full' : kind, item, speakingTopics, speakingConfig), [kind, item])
   const [stage, setStage] = useState('intro') // intro | turns | review | done
   const [recorded, setRecorded] = useState([])
@@ -270,9 +270,10 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo }
     submittingRef.current = true
     setResult(bands)
     addAttempt({
-      skill: 'speaking', module: `${KIND_LABEL[kind]} · ${title}`, testId: item.id, mode: kind,
+      skill: 'speaking', module: `${KIND_LABEL[kind]} · ${title}`, testId: item.id, mode: onComplete ? 'mock' : kind,
       band: bands.overall, criteria: bands.criteria, words: analysis.words, durationSec: Math.round(analysis.speakSec),
     })
+    if (onComplete) return onComplete({ band: bands.overall, criteria: bands.criteria, words: analysis.words })
     setStage('done')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -285,7 +286,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo }
 
   return (
     <div className="space-y-4">
-      <Link to={backTo} className="btn-ghost -ml-2 px-2"><ArrowLeft size={16} /> Kembali ke Speaking</Link>
+      {!onComplete && <Link to={backTo} className="btn-ghost -ml-2 px-2"><ArrowLeft size={16} /> Kembali ke Speaking</Link>}
       <div className="card space-y-2">
         <div className="flex flex-wrap items-center gap-2"><LevelBadge level={item.level} showBand /><span className="badge bg-brand-600 text-white">{KIND_LABEL[kind]}</span></div>
         <h1 className="text-xl font-bold">{title}</h1>

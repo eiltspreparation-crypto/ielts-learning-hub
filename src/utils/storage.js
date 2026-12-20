@@ -33,6 +33,10 @@ const defaultState = () => ({
   vocab: {},
   // Writing: draf & kiriman terakhir per topik: { [topicId]: { draft, draftAt, last: { text, bands, date } } }
   writing: {},
+  // Mock test: hasil selesai [{ id, mockId, examType, bands, overall, readingFallback, date }]
+  mocks: [],
+  // Sesi mock test yang sedang berjalan (agar bisa dilanjutkan): { mockId, examType, results, startedAt } | null
+  mockSession: null,
 })
 
 const isBrowser = typeof window !== 'undefined' && !!window.localStorage
@@ -52,6 +56,8 @@ function read() {
       lessons: parsed.lessons ?? {},
       vocab: parsed.vocab ?? {},
       writing: parsed.writing ?? {},
+      mocks: parsed.mocks ?? [],
+      mockSession: parsed.mockSession ?? null,
     }
   } catch (err) {
     console.warn('[storage] Data rusak, memakai data awal.', err)
@@ -183,6 +189,19 @@ export function saveWritingSubmission(topicId, last) {
     ...s,
     writing: { ...s.writing, [topicId]: { last: { ...last, date: new Date().toISOString() } } },
   }))
+}
+
+/* ---------- Mock test ---------- */
+export const startMockSession = (mockId, examType) =>
+  updateState((s) => ({ ...s, mockSession: { mockId, examType, results: {}, startedAt: new Date().toISOString() } })).mockSession
+export const saveMockStep = (key, result) =>
+  updateState((s) => (s.mockSession ? { ...s, mockSession: { ...s.mockSession, results: { ...s.mockSession.results, [key]: result } } } : s)).mockSession
+export const cancelMockSession = () => updateState((s) => ({ ...s, mockSession: null }))
+/** Simpan hasil akhir mock test dan tutup sesi. */
+export function finishMock(entry) {
+  const record = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, date: new Date().toISOString(), ...entry }
+  updateState((s) => ({ ...s, mocks: [...s.mocks, record], mockSession: null, studyDays: withStudyDay(s) }))
+  return record
 }
 
 /* ---------- Streak belajar ---------- */
