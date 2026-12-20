@@ -14,6 +14,7 @@ import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
+import { mergeRanges, segmentText } from '../src/utils/highlight.js';
 import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
 import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
 import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
@@ -416,3 +417,13 @@ console.log('✓ Uji tautan penilaian guru lulus (kompresi, validasi, tautan rus
   assert.equal((await resolveProvider('off', { hasKey: true })).id, null);
 }
 console.log('✓ Uji AI Feedback lulus (prompt, skema, pembulatan band, galat Gemini, pemilihan penyedia)');
+
+// ── Uji highlight teks (mode ujian komputer) ──
+{
+  assert.deepEqual(mergeRanges([[5, 8], [0, 2], [1, 4], [8, 10], [3, 3]]), [[0, 4], [5, 10]]);
+  const segs = segmentText('Hello brave new world', [[6, 11], [16, 21]]);
+  assert.deepEqual(segs.map((s) => [s.text, !!s.mark]), [['Hello ', false], ['brave', true], [' new ', false], ['world', true]]);
+  assert.equal(segs.map((s) => s.text).join(''), 'Hello brave new world');
+  assert.deepEqual(segmentText('abc').map((s) => s.text), ['abc']);
+}
+console.log('✓ Uji highlight lulus (gabung rentang, segmen teks)');

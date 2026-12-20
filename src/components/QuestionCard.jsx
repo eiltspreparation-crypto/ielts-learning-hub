@@ -1,4 +1,4 @@
-import { CheckCircle2, XCircle, ThumbsUp } from 'lucide-react'
+import { CheckCircle2, XCircle, ThumbsUp, Flag } from 'lucide-react'
 import { QUESTION_TYPES } from '../data/schema'
 import RichText from './RichText'
 
@@ -35,7 +35,7 @@ function ChoiceButton({ active, disabled, state, onClick, children }) {
   )
 }
 
-export default function QuestionCard({ group, question, value, onChange, result, onSelfMark }) {
+export default function QuestionCard({ group, question, value, onChange, result, onSelfMark, flagged, onFlag }) {
   const reveal = Boolean(result)
   const def = QUESTION_TYPES[group.type]
   const match = String(question.prompt ?? '').match(TOPIC_TAG)
@@ -106,13 +106,19 @@ export default function QuestionCard({ group, question, value, onChange, result,
 
   const correct = result?.correct
   return (
-    <div className={`rounded-2xl border p-4 transition ${reveal ? (correct ? 'border-emerald-200 dark:border-emerald-500/30' : 'border-rose-200 dark:border-rose-500/30') : 'border-slate-200 dark:border-slate-800'}`}>
+    <div id={`q-${question.id}`} className={`scroll-mt-36 rounded-2xl border p-4 transition ${flagged && !reveal ? 'ring-2 ring-amber-300 dark:ring-amber-500/50 ' : ''}${reveal ? (correct ? 'border-emerald-200 dark:border-emerald-500/30' : 'border-rose-200 dark:border-rose-500/30') : 'border-slate-200 dark:border-slate-800'}`}>
       <div className="mb-3 flex gap-3">
         <span className="grid h-7 min-w-7 shrink-0 place-items-center rounded-lg bg-slate-100 px-1 text-xs font-bold dark:bg-slate-800">{question.numbers ? `${question.numbers[0]}–${question.numbers.at(-1)}` : question.number}</span>
         <div className="text-sm leading-relaxed">
           {topic && <span className="badge mb-1 mr-2 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{topic}</span>}
           <RichText text={prompt} />
         </div>
+        {onFlag && !reveal && (
+          <button type="button" onClick={onFlag} aria-pressed={Boolean(flagged)} title="Tandai untuk ditinjau"
+            className={`ml-auto h-7 shrink-0 rounded-lg px-1.5 ${flagged ? 'text-amber-600' : 'text-slate-300 hover:text-slate-500 dark:text-slate-600'}`}>
+            <Flag size={16} fill={flagged ? 'currentColor' : 'none'} /><span className="sr-only">Tandai untuk ditinjau</span>
+          </button>
+        )}
       </div>
       <div className="pl-10">{input}</div>
       {reveal && (

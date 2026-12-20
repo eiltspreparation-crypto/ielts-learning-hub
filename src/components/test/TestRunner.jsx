@@ -9,6 +9,10 @@ import QuestionCard from '../QuestionCard'
 import LevelBadge from '../LevelBadge'
 import Timer from '../Timer'
 import AudioPlayer from './AudioPlayer'
+import PassageHighlighter from './PassageHighlighter'
+import QuestionNavigator from './QuestionNavigator'
+import { useAppState } from '../../hooks/useAppState'
+import { saveSettings } from '../../utils/storage'
 
 const BASE = import.meta.env.BASE_URL
 const BLANK = /\{\{(\d+)\}\}/g
@@ -104,7 +108,7 @@ function SharedOptions({ group }) {
   )
 }
 
-function GroupView({ group, answers, setAnswer, results }) {
+function GroupView({ group, answers, setAnswer, results, flags, toggleFlag }) {
   const first = group.questions[0]?.number
   const lastQ = group.questions.at(-1)
   const last = lastQ?.numbers?.at(-1) ?? lastQ?.number
@@ -121,27 +125,14 @@ function GroupView({ group, answers, setAnswer, results }) {
       <SharedOptions group={group} />
       {group.questions.map((q) => (
         <QuestionCard key={q.id} group={group} question={{ ...q, prompt: derivePrompt(group, q) }}
-          value={answers[q.id]} onChange={(v) => setAnswer(q.id, v)} result={results?.[q.id]} />
+          value={answers[q.id]} onChange={(v) => setAnswer(q.id, v)} result={results?.[q.id]}
+          flagged={flags?.has(q.id)} onFlag={toggleFlag && (() => toggleFlag(q.id))} />
       ))}
     </section>
   )
 }
 
 /* ---------- Bagian (passage / part) ---------- */
-
-function PassageView({ passage }) {
-  return (
-    <article className="space-y-3 text-[15px] leading-relaxed">
-      <h3 className="text-lg font-bold">{passage.title}</h3>
-      {passage.paragraphs.map((p, i) => (
-        <p key={i}>
-          {p.label && <span className="mr-2 inline-grid h-6 w-6 place-items-center rounded bg-brand-100 text-xs font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-100">{p.label}</span>}
-          {p.text}
-        </p>
-      ))}
-    </article>
-  )
-}
 
 /** Transkrip: pakai milik bagian, atau milik bagian lain yang memakai audio yang sama. */
 function transcriptOf(section) {
@@ -260,6 +251,27 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
   const [results, setResults] = useState(null)
   const submittingRef = useRef(false)
   const isFull = test.mode === 'full_test'
+  // Fitur ala computer-delivered IELTS: highlight teks, tandai soal, navigasi nomor soal
+  const [highlights, setHighlights] = useState({}) // { [passageId]: { [paraIdx]: [[start, end]] } }
+  const [flags, setFlags] = useState(() => new Set())
+  const { settings } = useAppState()
+  const reader = settings.reader ?? { fontSize: 1, autoHighlight: false }
+  const setReader = (patch) => saveSettings({ reader: { ...reader, ...patch } })
+  const toggleFlag = (id) => setFlags((f) => {
+    const next = new Set(f)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    return next
+  })
+  const goTo = (blockIndex, qid) => {
+    setActive(blockIndex)
+    // tunggu render bagian baru, lalu gulir ke soal
+    setTimeout(() => {
+      const el = document.getElementById(`q-${qid}`)
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      el?.querySelector('input, button:not([title])')?.focus({ preventScroll: true })
+    }, 50)
+  }
 
   const setAnswer = (id, v) => setAnswers((a) => ({ ...a, [id]: v }))
   const answered = items.reduce((n, { question }) => {
@@ -274,6 +286,8 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
     setScore(null)
     setResults(null)
     setActive(0)
+    setHighlights({})
+    setFlags(new Set())
     setRunId((n) => n + 1)
     setStage('running')
     window.scrollTo(0, 0)
@@ -330,6 +344,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
             ) : (
               <>
                 <li>• Teks bacaan tampil di kiri (di ponsel: di atas) dan soal di kanan.</li>
+                <li>• Seperti IELTS di komputer: blok teks lalu tekan <strong>Highlight</strong>, tandai soal yang ragu dengan ikon bendera, dan lompat antar nomor lewat bar navigasi soal.</li>
                 <li>• Untuk soal isian, gunakan kata persis dari teks dan patuhi batas kata.</li>
               </>
             )}
@@ -365,7 +380,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
 
   const groups = (
     <div className="space-y-6">
-      {block.groups.map((g) => <GroupView key={g.id} group={g} answers={answers} setAnswer={setAnswer} results={results} />)}
+      {block.groups.map((g) => <GroupView key={g.id} group={g} answers={answers} setAnswer={setAnswer} results={results} flags={flags} toggleFlag={done ? null : toggleFlag} />)}
     </div>
   )
 
@@ -391,8 +406,9 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
 
       {skill === 'reading' ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="card lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-auto">
-            <PassageView passage={block} />
+          <div className="card lg:sticky lg:top-32 lg:max-h-[calc(100vh-17rem)] lg:overflow-auto">
+            <PassageHighlighter passage={block} highlights={highlights[block.id]} onChange={(h) => setHighlights((x) => ({ ...x, [block.id]: h }))}
+              fontSize={reader.fontSize} onFontSize={(fontSize) => setReader({ fontSize })} auto={reader.autoHighlight} onAuto={(autoHighlight) => setReader({ autoHighlight })} />
           </div>
           <div className="card">{groups}</div>
         </div>
@@ -402,6 +418,8 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
           {groups}
         </div>
       )}
+
+      <QuestionNavigator blocks={blocks} active={active} answers={answers} results={results} flags={flags} onGo={goTo} skill={skill} />
 
       {blocks.length > 1 && active < blocks.length - 1 && (
         <div className="flex justify-end">
