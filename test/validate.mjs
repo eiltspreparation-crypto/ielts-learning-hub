@@ -17,6 +17,8 @@ import { grammarModules } from '../src/data/grammar.js';
 import { assignVoices, voiceGender, voiceQuality, hasNaturalVoice } from '../src/utils/voices.js';
 import { mergeRanges, segmentText } from '../src/utils/highlight.js';
 import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
+import { mergeStates, hasProgress } from '../src/utils/sync.js';
+import { defaultState } from '../src/utils/storage.js';
 import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
 import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
 
@@ -460,3 +462,35 @@ console.log('✓ Uji highlight lulus (gabung rentang, segmen teks)');
     if (!s.transcript.some((l) => l.speaker === sp)) fail(`${s.id}: voices.${sp} tidak ada di transkrip`);
 }
 console.log('✓ Uji suara Listening lulus (kualitas, gender, aksen beragam, petunjuk per pembicara)');
+
+// Sinkronisasi akun: penggabungan progres perangkat dan cloud
+{
+  const E = defaultState();
+  const L = { ...E, updatedAt: '2026-12-20T10:00:00Z', profile: { ...E.profile, name: 'Lokal', targetBand: 7 },
+    attempts: [{ id: 'a1', skill: 'reading', band: 6, date: '2026-12-19T08:00:00Z' }, { id: 'a3', skill: 'writing', band: 5.5, date: '2026-12-20T09:00:00Z' }],
+    studyDays: ['2026-12-19', '2026-12-20'], lessons: { G01: { completed: true, bestScore: 8, updatedAt: '2026-12-20T09:00:00Z' } },
+    vocab: { w1: { known: true, updatedAt: '2026-12-18T00:00:00Z' } }, writing: { t1: { draft: 'baru', draftAt: '2026-12-20T09:30:00Z' } } };
+  const R = { ...E, updatedAt: '2026-12-19T12:00:00Z', profile: { ...E.profile, name: 'Cloud' },
+    attempts: [{ id: 'a1', skill: 'reading', band: 6, date: '2026-12-19T08:00:00Z' }, { id: 'a2', skill: 'listening', band: 6.5, date: '2026-12-19T10:00:00Z' }],
+    studyDays: ['2026-12-18', '2026-12-19'], lessons: { G01: { completed: false, bestScore: 3, updatedAt: '2026-12-18T00:00:00Z' }, G02: { completed: true, updatedAt: '2026-12-19T00:00:00Z' } },
+    vocab: { w1: { known: false, updatedAt: '2026-12-19T00:00:00Z' } }, writing: { t1: { draft: 'lama', draftAt: '2026-12-19T09:30:00Z' } },
+    mocks: [{ id: 'm1', date: '2026-12-19T11:00:00Z', overall: 6 }] };
+  const m = mergeStates(L, R, E);
+  assert.deepEqual(m.attempts.map((a) => a.id), ['a1', 'a2', 'a3'], 'attempt digabung tanpa duplikat, urut tanggal');
+  assert.deepEqual(m.studyDays, ['2026-12-18', '2026-12-19', '2026-12-20']);
+  assert.equal(m.profile.name, 'Lokal', 'profil dari sisi yang lebih baru');
+  assert.equal(m.lessons.G01.completed, true); assert.equal(m.lessons.G02.completed, true);
+  assert.equal(m.vocab.w1.known, false, 'flashcard memakai perubahan terbaru per kata');
+  assert.equal(m.writing.t1.draft, 'baru'); assert.equal(m.mocks.length, 1);
+  assert.equal(m.updatedAt, L.updatedAt);
+  assert.deepEqual(mergeStates(m, R, E).attempts, m.attempts, 'penggabungan ulang idempoten');
+  assert.deepEqual(mergeStates(L, null, E), L, 'akun kosong memakai data lokal');
+  // Reset di satu perangkat tidak dibatalkan oleh data lama perangkat lain
+  const reset = { ...E, resetAt: '2026-12-21T00:00:00Z', updatedAt: '2026-12-21T00:00:00Z' };
+  const afterReset = mergeStates(reset, m, E);
+  assert.equal(afterReset.attempts.length, 0, 'data lama dibuang setelah reset');
+  const newer = { ...E, updatedAt: '2026-12-22T00:00:00Z', attempts: [{ id: 'a9', skill: 'reading', band: 7, date: '2026-12-22T00:00:00Z' }] };
+  assert.equal(mergeStates(newer, afterReset, E).attempts.length, 1, 'latihan setelah reset tetap ada');
+  assert.equal(hasProgress(E), false); assert.equal(hasProgress(L), true);
+}
+console.log('✓ Uji sinkronisasi akun lulus (gabung riwayat, item terbaru, reset, idempoten)');

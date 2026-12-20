@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Aturan keamanan Cloud Firestore untuk IELTS Learning Hub.
+// Setiap pengguna hanya boleh membaca dan menulis dokumen progresnya sendiri: users/{uid}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'schema', 'updatedAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000
+        && request.resource.data.schema is int
+        && request.resource.data.updatedAt == request.time;
+    }
+    // Semua koleksi lain tertutup.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,11 +1,16 @@
 import { Menu, Moon, Sun, Flame } from 'lucide-react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { findModule } from '../data/modules'
+import { useAuth } from '../hooks/useAuth'
+
+const DOT = { synced: 'bg-emerald-500', syncing: 'bg-sky-400', pending: 'bg-sky-400', offline: 'bg-amber-500', error: 'bg-rose-500', idle: 'bg-slate-400' }
 
 export default function Navbar({ onMenu, theme, onToggleTheme, profile, streak }) {
   const { pathname } = useLocation()
   const current = findModule(pathname)
-  const initials = (profile.name || 'Learner').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+  const { configured, status, user, sync } = useAuth()
+  const signedIn = status === 'signedIn'
+  const initials = (profile.name || user?.name || user?.email || 'Learner').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/80 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80 sm:px-6">
@@ -30,9 +35,19 @@ export default function Navbar({ onMenu, theme, onToggleTheme, profile, streak }
       >
         {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
       </button>
-      <div className="grid h-9 w-9 place-items-center rounded-full bg-brand-600 text-sm font-semibold text-white" title={profile.name || 'Learner'}>
-        {initials}
-      </div>
+      {configured && !signedIn && status !== 'loading' ? (
+        <Link to="/akun" className="btn-primary px-3 py-1.5 text-sm">Masuk</Link>
+      ) : (
+        <Link
+          to="/akun"
+          className="relative grid h-9 w-9 place-items-center rounded-full bg-brand-600 text-sm font-semibold text-white"
+          title={signedIn ? `${user.email} · akun` : profile.name || 'Learner'}
+          aria-label="Akun"
+        >
+          {initials}
+          {signedIn && <span className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white dark:border-slate-900 ${DOT[sync.state] ?? DOT.idle}`} />}
+        </Link>
+      )}
     </header>
   )
 }

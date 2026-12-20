@@ -1,0 +1,157 @@
+/**
+ * cloud.js — login (Firebase Authentication) dan penyimpanan progres per akun (Cloud Firestore).
+ * SDK Firebase dimuat hanya saat dibutuhkan agar aplikasi tetap ringan dan bisa dipakai offline.
+ *
+ * Data akun disimpan di dokumen `users/{uid}`: { data: <JSON state>, schema, updatedAt }.
+ */
+import { firebaseConfig, isCloudConfigured } from '../config/firebase'
+import { MAX_SYNC_BYTES } from './sync'
+
+let sdkPromise = null
+
+/** Muat SDK Firebase sekali saja. */
+function sdk() {
+  if (!isCloudConfigured()) return Promise.reject(new Error('Login belum diaktifkan di aplikasi ini.'))
+  if (!sdkPromise) {
+    sdkPromise = Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore/lite')])
+      .then(([app, auth, fs]) => {
+        const firebaseApp = app.initializeApp(firebaseConfig)
+        const a = auth.getAuth(firebaseApp)
+        a.languageCode = 'id'
+        const db = fs.getFirestore(firebaseApp)
+        // Pengembangan lokal: VITE_FIREBASE_EMULATOR=1 memakai Firebase Emulator Suite (tanpa akun sungguhan)
+        if (import.meta.env?.VITE_FIREBASE_EMULATOR === '1') {
+          auth.connectAuthEmulator(a, 'http://127.0.0.1:9099', { disableWarnings: true })
+          fs.connectFirestoreEmulator(db, '127.0.0.1', 8080)
+        }
+        return { auth, fs, a, db }
+      })
+      .catch((err) => {
+        sdkPromise = null
+        throw err
+      })
+  }
+  return sdkPromise
+}
+
+const MESSAGES = {
+  'auth/invalid-email': 'Format email tidak valid.',
+  'auth/missing-email': 'Email wajib diisi.',
+  'auth/missing-password': 'Password wajib diisi.',
+  'auth/weak-password': 'Password minimal 6 karakter.',
+  'auth/email-already-in-use': 'Email ini sudah terdaftar. Silakan masuk, atau pakai "Lupa password".',
+  'auth/invalid-credential': 'Email atau password salah.',
+  'auth/wrong-password': 'Email atau password salah.',
+  'auth/user-not-found': 'Akun dengan email ini belum terdaftar.',
+  'auth/user-disabled': 'Akun ini dinonaktifkan.',
+  'auth/too-many-requests': 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.',
+  'auth/network-request-failed': 'Tidak ada koneksi internet. Coba lagi saat online.',
+  'auth/popup-blocked': 'Jendela login diblokir browser. Izinkan pop-up, atau masuk dengan email.',
+  'auth/popup-closed-by-user': 'Jendela login ditutup sebelum selesai.',
+  'auth/cancelled-popup-request': 'Jendela login ditutup sebelum selesai.',
+  'auth/unauthorized-domain': 'Domain ini belum diizinkan di Firebase (Authentication > Settings > Authorized domains).',
+  'auth/operation-not-allowed': 'Metode login ini belum diaktifkan di Firebase Console.',
+  'auth/account-exists-with-different-credential': 'Email ini sudah terdaftar dengan metode login lain.',
+  'auth/requires-recent-login': 'Demi keamanan, keluar lalu masuk lagi sebelum melakukan ini.',
+  'permission-denied': 'Akses data ditolak. Pastikan Firestore Security Rules sudah dipasang.',
+  unavailable: 'Server tidak dapat dihubungi. Progres tetap tersimpan di perangkat dan akan dikirim nanti.',
+}
+
+/** Ubah galat Firebase menjadi pesan berbahasa Indonesia. */
+export function friendlyError(err) {
+  const code = err?.code?.replace(/^firestore\//, '')
+  return MESSAGES[code] ?? err?.message ?? 'Terjadi kesalahan. Coba lagi.'
+}
+
+const pickUser = (u) => (u ? { uid: u.uid, email: u.email, name: u.displayName || '', photo: u.photoURL || '' } : null)
+
+/** Pantau status login. Mengembalikan fungsi untuk berhenti memantau. */
+export function watchAuth(callback, onError) {
+  let unsub = () => {}
+  let stopped = false
+  sdk()
+    .then(({ auth, a }) => {
+      if (!stopped) unsub = auth.onAuthStateChanged(a, (u) => callback(pickUser(u)))
+    })
+    .catch((err) => onError?.(err))
+  return () => {
+    stopped = true
+    unsub()
+  }
+}
+
+export async function signUp({ name, email, password }) {
+  const { auth, a } = await sdk()
+  const cred = await auth.createUserWithEmailAndPassword(a, email.trim(), password)
+  if (name?.trim()) await auth.updateProfile(cred.user, { displayName: name.trim() })
+  return pickUser(cred.user)
+}
+
+export async function signIn({ email, password }) {
+  const { auth, a } = await sdk()
+  return pickUser((await auth.signInWithEmailAndPassword(a, email.trim(), password)).user)
+}
+
+export async function signInWithGoogle() {
+  const { auth, a } = await sdk()
+  const provider = new auth.GoogleAuthProvider()
+  provider.setCustomParameters({ prompt: 'select_account' })
+  return pickUser((await auth.signInWithPopup(a, provider)).user)
+}
+
+export async function resetPassword(email) {
+  const { auth, a } = await sdk()
+  await auth.sendPasswordResetEmail(a, email.trim())
+}
+
+export async function signOut() {
+  const { auth, a } = await sdk()
+  await auth.signOut(a)
+}
+
+const userDoc = ({ fs, db }, uid) => fs.doc(db, 'users', uid)
+
+/** Ambil data progres akun; null bila akun belum punya data. */
+export async function pullState(uid) {
+  const ctx = await sdk()
+  const snap = await ctx.fs.getDoc(userDoc(ctx, uid))
+  if (!snap.exists()) return null
+  try {
+    return JSON.parse(snap.data().data)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Gabungkan dan simpan dalam satu transaksi: baca data akun terbaru, gabung dengan `merge`,
+ * lalu tulis hasilnya. Aman bila dua perangkat menyimpan bersamaan. Mengembalikan state gabungan.
+ */
+export async function syncState(uid, merge) {
+  const ctx = await sdk()
+  const ref = userDoc(ctx, uid)
+  return ctx.fs.runTransaction(ctx.db, async (tx) => {
+    const snap = await tx.get(ref)
+    let remote = null
+    if (snap.exists()) {
+      try { remote = JSON.parse(snap.data().data) } catch { remote = null }
+    }
+    const merged = merge(remote)
+    const data = JSON.stringify(merged)
+    if (data.length > MAX_SYNC_BYTES) {
+      throw Object.assign(new Error('Data progres terlalu besar untuk disinkronkan. Unduh backup di Pengaturan.'), { code: 'too-large' })
+    }
+    if (!snap.exists() || snap.data().data !== data) {
+      tx.set(ref, { data, schema: 1, updatedAt: ctx.fs.serverTimestamp() })
+    }
+    return merged
+  })
+}
+
+/** Hapus data progres akun di cloud (dipakai oleh tombol hapus data akun). */
+export async function deleteCloudData(uid) {
+  const ctx = await sdk()
+  await ctx.fs.deleteDoc(userDoc(ctx, uid))
+}
+
+export { isCloudConfigured }

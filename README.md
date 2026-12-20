@@ -9,7 +9,8 @@ Berisi materi, latihan soal dengan pembahasan, simulasi ujian berwaktu, estimasi
 | --- | --- |
 | Framework | React + Vite |
 | Desain | Tailwind CSS |
-| Penyimpanan | LocalStorage |
+| Penyimpanan | LocalStorage (selalu) + Cloud Firestore bila login |
+| Akun | Firebase Authentication: email/password dan Google (paket gratis Spark) |
 | Offline | PWA (Service Worker) |
 | Audio dan Speaking | Web Speech API |
 | Hosting | GitHub Pages (via GitHub Actions) |
@@ -63,6 +64,35 @@ src/utils/         scoring.js, storage.js, timer.js
 - **Pengecek grammar** berbasis aturan: 58 aturan, masing-masing diuji dengan contoh salah/benar dan tidak memicu temuan palsu pada teks contoh aplikasi.
 - **Mode ujian komputer**: highlight teks bacaan, tandai soal, bar navigasi nomor soal.
 - **Keamanan data**: pengingat backup di Dashboard dan permintaan penyimpanan permanen ke browser.
+
+## Login dan sinkronisasi progres (gratis, opsional)
+
+Semua orang bisa daftar dan masuk di menu **Akun** dengan email/password atau akun Google. Progres disimpan di akun
+dan bisa dilanjutkan di perangkat lain. Tanpa login, aplikasi tetap berjalan penuh dengan LocalStorage.
+
+- Data per pengguna ada di Firestore `users/{uid}`; `firestore.rules` hanya mengizinkan pemilik akun membaca/menulis datanya.
+- Progres perangkat dan akun digabung otomatis (riwayat tanpa duplikat, item terbaru menang, reset dihormati).
+- Offline: perubahan ditandai menunggu dan dikirim saat online. Keluar di komputer bersama menghapus progres dari perangkat itu.
+- Konfigurasi Firebase bersifat publik (bukan secret) dan diisi lewat GitHub Actions Variables
+  `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`
+  (atau `.env.production` lokal, lihat `.env.example`). Bila kosong, menu Akun menampilkan "Login belum diaktifkan".
+
+### Menyiapkan Firebase (sekali saja, tanpa kartu kredit)
+
+1. Buka https://console.firebase.google.com, **Create a project** (Google Analytics boleh dimatikan). Paket Spark gratis.
+2. **Build > Authentication > Get started**. Di tab Sign-in method aktifkan **Email/Password** dan **Google**.
+3. **Authentication > Settings > Authorized domains**: tambahkan `eiltspreparation-crypto.github.io`.
+4. **Build > Firestore Database > Create database** (mode production, lokasi `asia-southeast2` Jakarta). Di tab **Rules**, tempel isi `firestore.rules` lalu **Publish**.
+5. **Project settings > General > Your apps > Web (</>)**, daftarkan aplikasi web, lalu salin `apiKey`, `authDomain`, `projectId`, `appId`.
+6. Di GitHub: **Settings > Secrets and variables > Actions > Variables**, buat empat variable di atas, lalu jalankan ulang workflow *Deploy to GitHub Pages*.
+
+### Uji lokal dengan Firebase Emulator
+
+```bash
+npx firebase-tools emulators:start --only auth,firestore --project demo-ielts
+VITE_FIREBASE_API_KEY=demo VITE_FIREBASE_AUTH_DOMAIN=demo-ielts.firebaseapp.com VITE_FIREBASE_PROJECT_ID=demo-ielts \
+VITE_FIREBASE_APP_ID=1:1:web:1 VITE_FIREBASE_EMULATOR=1 npm run dev
+```
 
 ## Menambahkan rekaman suara manusia untuk Listening
 

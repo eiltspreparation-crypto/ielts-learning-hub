@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, Upload, Trash2, Save, FlaskConical } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useAppState } from '../hooks/useAppState'
+import { useAuth } from '../hooks/useAuth'
 import AiSettings from '../components/settings/AiSettings'
 import { saveProfile, importData, resetAll, addAttempt, downloadBackup, requestPersistentStorage } from '../utils/storage'
 
@@ -8,6 +10,7 @@ const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
 
 export default function Settings() {
   const { profile, settings } = useAppState()
+  const { status } = useAuth()
   const [persisted, setPersisted] = useState(null)
   useEffect(() => { requestPersistentStorage().then(setPersisted) }, [])
   const [form, setForm] = useState(profile)
@@ -42,7 +45,7 @@ export default function Settings() {
   }
 
   const onReset = () => {
-    if (!window.confirm('Hapus semua progres dan profil di perangkat ini?')) return
+    if (!window.confirm(status === 'signedIn' ? 'Hapus semua progres dan profil di perangkat ini DAN di akun Anda?' : 'Hapus semua progres dan profil di perangkat ini?')) return
     const next = resetAll()
     setForm(next.profile)
     flash('Semua data telah direset.')
@@ -111,7 +114,8 @@ export default function Settings() {
         <ul className="list-disc space-y-0.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
           <li>Backup terakhir: <strong>{settings.lastBackupAt ? new Date(settings.lastBackupAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : 'belum pernah'}</strong></li>
           <li>Penyimpanan permanen: {persisted === true ? 'aktif (browser tidak akan menghapus data secara otomatis)' : persisted === false ? 'belum diizinkan browser; tetap rutin unduh backup' : 'tidak didukung browser ini'}</li>
-          <li>Pindah perangkat: unduh backup di perangkat lama, kirim filenya (mis. lewat Google Drive atau WhatsApp), lalu tekan <em>Pulihkan backup</em> di perangkat baru.</li>
+          <li>Cara termudah pindah perangkat: <Link to="/akun" className="text-brand-700 underline dark:text-brand-200">masuk ke akun</Link> (gratis) agar progres tersinkron otomatis.</li>
+          <li>Tanpa akun: unduh backup di perangkat lama, kirim filenya (mis. lewat Google Drive atau WhatsApp), lalu tekan <em>Pulihkan backup</em> di perangkat baru.</li>
         </ul>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-primary" onClick={onExport}><Download size={16} /> Unduh backup</button>

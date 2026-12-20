@@ -20,6 +20,7 @@ const MockTest = lazy(() => import('./pages/MockTest'))
 const Progress = lazy(() => import('./pages/Progress'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Review = lazy(() => import('./pages/Review'))
+const Account = lazy(() => import('./pages/Account'))
 
 export default function App() {
   const { profile, settings } = useAppState()
@@ -78,6 +79,7 @@ export default function App() {
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/review" element={<Review />} />
+            <Route path="/akun" element={<Account />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Suspense>
