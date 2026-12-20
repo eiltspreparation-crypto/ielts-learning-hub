@@ -191,7 +191,7 @@ function Result({ bands, topic, text }) {
 }
 
 /** Editor Writing: tulis → periksa (cek otomatis + checklist) → estimasi band + model answer. */
-export default function WritingEditor({ topic }) {
+export default function WritingEditor({ topic, onComplete }) {
   const [text, setText] = useState(() => getWritingEntry(topic.id).draft ?? '')
   const [stage, setStage] = useState('write') // write | review | done
   const [manual, setManual] = useState({})
@@ -225,9 +225,10 @@ export default function WritingEditor({ topic }) {
     setBands(result)
     saveWritingSubmission(topic.id, { text, bands: result })
     addAttempt({
-      skill: 'writing', module: `${TASK_LABEL[topic.task]} · ${topic.title}`, testId: topic.id, mode: topic.task,
+      skill: 'writing', module: `${TASK_LABEL[topic.task]} · ${topic.title}`, testId: topic.id, mode: onComplete ? 'mock' : topic.task,
       band: result.overall, criteria: result.criteria, words: analysis.words, durationSec: Math.round((Date.now() - startRef.current) / 1000),
     })
+    if (onComplete) return onComplete({ band: result.overall, criteria: result.criteria, words: analysis.words })
     setStage('done')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -240,7 +241,7 @@ export default function WritingEditor({ topic }) {
   const pct = Math.min(100, (words / topic.minWords) * 100)
   return (
     <div className="space-y-4">
-      <Link to="/writing" className="btn-ghost -ml-2 px-2"><ArrowLeft size={16} /> Kembali ke Writing</Link>
+      {!onComplete && <Link to="/writing" className="btn-ghost -ml-2 px-2"><ArrowLeft size={16} /> Kembali ke Writing</Link>}
       <div className="card space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <LevelBadge level={topic.level} showBand />

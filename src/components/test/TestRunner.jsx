@@ -247,7 +247,7 @@ function ResultSummary({ test, score, onRetry }) {
  * Reading: teks di kiri, soal di kanan. Listening: audio per part, transkrip setelah kirim.
  * Kirim dijaga dengan ref sehingga klik ganda / waktu habis hanya menyimpan satu percobaan.
  */
-export default function TestRunner({ test, skill, backTo }) {
+export default function TestRunner({ test, skill, backTo, onComplete }) {
   const blocks = test.sections ?? test.passages
   const items = useMemo(() => flattenTest(test), [test])
   const totalQuestions = useMemo(() => countQuestions(test), [test])
@@ -285,7 +285,9 @@ export default function TestRunner({ test, skill, backTo }) {
     const s = scoreTest(test, answers, skill)
     const r = {}
     for (const { group, question } of items) r[question.id] = checkAnswer(group, question, answers[question.id])
-    addAttempt({ skill, module: test.title, testId: test.id, mode: test.mode, score: s.raw, total: s.max, band: s.band, byType: s.byType })
+    addAttempt({ skill, module: test.title, testId: test.id, mode: onComplete ? 'mock' : test.mode, score: s.raw, total: s.max, band: s.band, byType: s.byType })
+    // Mode mock test: hasil tidak ditampilkan dulu, langsung lanjut ke bagian berikutnya
+    if (onComplete) return onComplete({ band: s.band, score: s.raw, total: s.max })
     setScore(s)
     setResults(r)
     setStage('done')
@@ -296,7 +298,7 @@ export default function TestRunner({ test, skill, backTo }) {
   const Icon = skill === 'listening' ? Headphones : BookOpen
   const header = (
     <div className="flex flex-wrap items-center gap-3">
-      <Link to={backTo} className="btn-ghost -ml-2 px-2 py-1 text-sm"><ArrowLeft size={16} /> Daftar tes</Link>
+      {!onComplete && <Link to={backTo} className="btn-ghost -ml-2 px-2 py-1 text-sm"><ArrowLeft size={16} /> Daftar tes</Link>}
       <h2 className="flex items-center gap-2 text-lg font-bold"><Icon size={20} className="text-brand-600" /> {test.title}</h2>
       <LevelBadge level={test.level} />
     </div>

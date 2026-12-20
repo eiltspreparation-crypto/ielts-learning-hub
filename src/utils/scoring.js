@@ -127,6 +127,12 @@ export function overallBand({ listening, reading, writing, speaking }) {
   return roundBand(values.reduce((a, b) => a + b, 0) / 4);
 }
 
+/** Band Writing dari dua task: Task 2 berbobot dua kali Task 1, dibulatkan ke 0.5 terdekat. */
+export function writingBand(task1, task2) {
+  if (typeof task1 !== 'number' || typeof task2 !== 'number') return null;
+  return roundBand((task1 + 2 * task2) / 3);
+}
+
 /** Rata-rata sementara dari skill yang sudah dinilai (null bila belum ada). */
 export function partialBand(bands) {
   const values = Object.values(bands).filter((v) => typeof v === 'number');

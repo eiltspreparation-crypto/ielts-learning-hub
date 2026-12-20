@@ -7,6 +7,9 @@ import { existsSync } from 'node:fs';
 import { writingTopics, writingChecklists, grammarRules, writingLessons } from '../src/data/writingTopics.js';
 import { wordCount, checkGrammar, analyzeWriting, resolveChecklist, estimateBands, checkLetterTone } from '../src/utils/writing.js';
 import { speakingTopics, speakingFullTests, speakingConfig, speakingLessons, speakingChecklist } from '../src/data/speakingTopics.js';
+import { mockTests, MOCK_STEPS } from '../src/data/mockTests.js';
+import { resolveMock, mockReport } from '../src/utils/mock.js';
+import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
@@ -188,6 +191,20 @@ for (const t of speakingFullTests) {
 for (const l of speakingLessons) { uniq(l.id, 'speaking-lesson'); if (!l.objectives?.length) fail(`${l.id}: objectives kosong`); }
 assert.deepEqual(Object.keys(speakingChecklist), ['FC', 'LR', 'GRA', 'P']);
 
+// Mock test: semua referensi ada, Listening/Reading tes penuh 40 soal, Writing Task 1 sesuai modul + Task 2
+const banks = { listeningTests, readingTests, writingTopics, speakingFullTests };
+for (const m of mockTests) {
+  uniq(m.id, 'mock');
+  for (const exam of ['academic', 'general']) {
+    const r = resolveMock(m, exam, banks);
+    for (const step of MOCK_STEPS) if (!r[step.key]) fail(`${m.id}/${exam}: bagian ${step.key} tidak ditemukan`);
+    if (r.listening?.mode !== 'full_test' || r.reading?.mode !== 'full_test') fail(`${m.id}/${exam}: L/R harus tes penuh`);
+    if (r.writing1 && (r.writing1.task !== 'task1' || r.writing1.module !== exam)) fail(`${m.id}/${exam}: Writing Task 1 harus ${exam}`);
+    if (r.writing2 && r.writing2.task !== 'task2') fail(`${m.id}/${exam}: Writing Task 2 tidak valid`);
+  }
+}
+const usedL = mockTests.map((m) => m.listening); if (new Set(usedL).size !== usedL.length) fail('mock: Listening dipakai ganda');
+
 // Vocabulary
 const wordIds = new Set(vocabulary.map((v) => v.id));
 const setIds = new Set(vocabSets.map((s) => s.id));
@@ -302,3 +319,18 @@ console.log('✓ Uji analisis Writing lulus (cek otomatis, cap band, nada surat,
   for (const t of speakingFullTests) buildTurns('full', t, speakingTopics, speakingConfig).forEach((x) => assert.ok(x.prompt && x.say, `${t.id}: giliran tanpa prompt`));
 }
 console.log('✓ Uji analisis Speaking lulus (susunan giliran, metrik otomatis, cap band, mode tanpa STT)');
+
+// ── Uji rapor mock test ──
+{
+  assert.equal(writingBand(6, 7), 6.5, '(6 + 2×7)/3 = 6.67 → 6.5');
+  assert.equal(writingBand(5, 7), 6.5, '(5 + 14)/3 = 6.33 → 6.5');
+  assert.equal(writingBand(7, null), null);
+  const rep = mockReport({ listening: { band: 7 }, reading: { band: 6.5 }, writing1: { band: 6 }, writing2: { band: 6 }, speaking: { band: 6 } });
+  assert.deepEqual(rep.bands, { listening: 7, reading: 6.5, writing: 6, speaking: 6 });
+  assert.equal(rep.overall, 6.5, 'rata-rata 6.375 → 6.5 (aturan .25 naik)');
+  assert.equal(mockReport({ listening: { band: 7 }, reading: { band: 7 }, writing1: { band: 6 }, writing2: { band: 6 }, speaking: { band: 6.5 } }).overall, 6.5, '6.625 → 6.5');
+  assert.equal(mockReport({ listening: { band: 7 } }).overall, null, 'overall null bila belum lengkap');
+  const g = resolveMock(mockTests[0], 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
+  assert.ok(g.readingFallback && g.writing1.module === 'general');
+}
+console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, overall band, fallback Reading GT)');
