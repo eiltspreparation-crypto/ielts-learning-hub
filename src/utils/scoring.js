@@ -84,6 +84,11 @@ export function flattenTest(test) {
   return blocks.flatMap((b) => b.groups.flatMap((g) => g.questions.map((q) => ({ block: b, group: g, question: q }))));
 }
 
+/** Jumlah nomor soal dalam tes (soal “pilih DUA” bernomor ganda dihitung 2). */
+export function countQuestions(test) {
+  return flattenTest(test).reduce((n, { question }) => n + (question.numbers?.length ?? 1), 0);
+}
+
 /** Nilai satu tes: skor mentah, band, dan rekap per tipe soal (untuk rekomendasi). */
 export function scoreTest(test, answers, skill) {
   let raw = 0;

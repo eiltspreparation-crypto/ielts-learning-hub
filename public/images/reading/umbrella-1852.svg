@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="Arial, sans-serif">
+  <rect width="600" height="400" fill="#ffffff"/>
+  <!-- canopy -->
+  <path d="M80 190 Q300 20 520 190 Q465 170 410 190 Q355 170 300 190 Q245 170 190 190 Q135 170 80 190 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3"/>
+  <!-- ribs -->
+  <g stroke="#475569" stroke-width="3" fill="none">
+    <path d="M300 75 L80 190"/><path d="M300 75 L190 190"/><path d="M300 75 L410 190"/><path d="M300 75 L520 190"/>
+  </g>
+  <!-- stretchers -->
+  <g stroke="#94a3b8" stroke-width="2"><line x1="300" y1="250" x2="150" y2="155"/><line x1="300" y1="250" x2="450" y2="155"/></g>
+  <!-- shaft & handle -->
+  <line x1="300" y1="60" x2="300" y2="340" stroke="#334155" stroke-width="5"/>
+  <path d="M300 340 Q300 380 270 378 Q248 376 252 352" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <text x="315" y="300" font-size="13" fill="#475569">shaft</text>
+  <text x="315" y="370" font-size="13" fill="#475569">handle</text>
+</svg>

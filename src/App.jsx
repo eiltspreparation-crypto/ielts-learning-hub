@@ -48,7 +48,9 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/listening" element={<Listening />} />
+            <Route path="/listening/:testId" element={<Listening />} />
             <Route path="/reading" element={<Reading />} />
+            <Route path="/reading/:testId" element={<Reading />} />
             <Route path="/writing" element={<Writing />} />
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/grammar" element={<Grammar />} />
