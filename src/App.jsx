@@ -55,6 +55,8 @@ export default function App() {
             <Route path="/writing/lesson/:lessonId" element={<Writing />} />
             <Route path="/writing/:topicId" element={<Writing />} />
             <Route path="/speaking" element={<Speaking />} />
+            <Route path="/speaking/lesson/:lessonId" element={<Speaking />} />
+            <Route path="/speaking/:kind/:itemId" element={<Speaking />} />
             <Route path="/grammar" element={<Grammar />} />
             <Route path="/grammar/:moduleId" element={<Grammar />} />
             <Route path="/vocabulary" element={<Vocabulary />} />

@@ -6,7 +6,8 @@ import { readingTests } from '../src/data/readingQuestions.js';
 import { existsSync } from 'node:fs';
 import { writingTopics, writingChecklists, grammarRules, writingLessons } from '../src/data/writingTopics.js';
 import { wordCount, checkGrammar, analyzeWriting, resolveChecklist, estimateBands, checkLetterTone } from '../src/utils/writing.js';
-import { speakingTopics, speakingFullTests } from '../src/data/speakingTopics.js';
+import { speakingTopics, speakingFullTests, speakingConfig, speakingLessons, speakingChecklist } from '../src/data/speakingTopics.js';
+import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
 import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
@@ -154,10 +155,38 @@ for (const r of grammarRules) {
   if (good.length) fail(`${r.id}: contoh benar memicu ${good.map((h) => h.rule.id).join(', ')}`);
 }
 
-// Speaking: semua referensi harus ada
-const spIds = new Set([...speakingTopics.part1, ...speakingTopics.part2, ...speakingTopics.part3].map((x) => x.id));
-for (const t of speakingFullTests) for (const ref of [...t.part1, t.part2, t.part3]) if (!spIds.has(ref)) fail(`${t.id}: referensi ${ref} tidak ada`);
-for (const p2 of speakingTopics.part2) if (p2.linkedPart3 && !spIds.has(p2.linkedPart3)) fail(`${p2.id}: linkedPart3 tidak ada`);
+// Speaking
+const sp = speakingTopics;
+const spIds = new Set([...sp.part1, ...sp.part2, ...sp.part3].map((x) => x.id));
+for (const [part, list] of Object.entries(sp)) for (const x of list) {
+  uniq(x.id, `speaking-${part}`);
+  if (!LEVELS[x.level]) fail(`${x.id}: level tidak valid`);
+  if (!x.source) fail(`${x.id}: source kosong`);
+  if (part !== 'part2') {
+    if (!(x.questions?.length >= 2)) fail(`${x.id}: perlu ≥2 pertanyaan`);
+    for (const k of Object.keys(x.samples ?? {})) if (!x.questions[k]) fail(`${x.id}: sample untuk pertanyaan ${k} tidak ada`);
+    if (part === 'part1' && !/^Let's talk about .+\.$/.test(x.intro)) fail(`${x.id}: intro Part 1 tidak valid`);
+  } else {
+    if (x.cueCard.bullets.length !== 3 || !x.cueCard.explain.startsWith('and explain')) fail(`${x.id}: cue card harus 3 poin + explain`);
+    if (!spIds.has(x.linkedPart3)) fail(`${x.id}: linkedPart3 tidak ada`);
+    if (x.sample && !x.sample.whyBand) fail(`${x.id}: whyBand kosong`);
+    if (x.sample?.audio && !existsSync(new URL(`../public/${x.sample.audio}`, import.meta.url))) fail(`${x.id}: audio ${x.sample.audio} tidak ada`);
+  }
+}
+for (const t of speakingFullTests) {
+  uniq(t.id, 'speaking-test');
+  for (const { topic, q } of t.part1) {
+    const tp = sp.part1.find((x) => x.id === topic);
+    if (!tp) { fail(`${t.id}: referensi ${topic} tidak ada`); continue; }
+    for (const i of q) if (!tp.questions[i]) fail(`${t.id}: ${topic} tidak punya pertanyaan ${i}`);
+  }
+  if (!sp.part2.some((x) => x.id === t.part2)) fail(`${t.id}: part2 ${t.part2} tidak ada`);
+  if (!sp.part3.some((x) => x.id === t.part3)) fail(`${t.id}: part3 ${t.part3} tidak ada`);
+  if (t.part1.length !== 3) fail(`${t.id}: Part 1 perlu 3 topik`);
+  for (const src of Object.values(t.sampleAudio ?? {})) if (!existsSync(new URL(`../public/${src}`, import.meta.url))) fail(`${t.id}: audio ${src} tidak ada`);
+}
+for (const l of speakingLessons) { uniq(l.id, 'speaking-lesson'); if (!l.objectives?.length) fail(`${l.id}: objectives kosong`); }
+assert.deepEqual(Object.keys(speakingChecklist), ['FC', 'LR', 'GRA', 'P']);
 
 // Vocabulary
 const wordIds = new Set(vocabulary.map((v) => v.id));
@@ -236,3 +265,40 @@ console.log('✓ Uji penilaian lulus (skor mentah, band, batas kata, alias TFNG,
   assert.equal(wordCount('In 2024, 52% of waste — £32 per tonne.'), 8);
 }
 console.log('✓ Uji analisis Writing lulus (cek otomatis, cap band, nada surat, word count)');
+
+// ── Uji analisis Speaking ──
+{
+  const ctx = { config: speakingConfig, grammarRules };
+  const t1 = speakingFullTests[0];
+  const turns = buildTurns('full', t1, speakingTopics, speakingConfig);
+  assert.equal(turns.length, 6 + 1 + 4, 'tes penuh 1: 6 + 1 + 4 giliran');
+  assert.ok(turns[0].say.startsWith("Let's talk about where you live."));
+  assert.equal(turns[6].prepSec, 60);
+  // Contoh jawaban sebagai "transkrip" pada 140 kata/menit harus lolos semua cek otomatis
+  const wc = (s) => s.split(/\s+/).length;
+  const spoken = turns.map((t) => ({ ...t, transcript: t.sample, durationSec: Math.max(t.part === 2 ? 100 : 0, (wc(t.sample) / 140) * 60), confidences: [0.9], longPauses: 0, stt: true }));
+  const a = analyzeSpeaking(spoken, ctx);
+  for (const [k, v] of Object.entries(a.auto)) assert.ok(v?.ok, `contoh jawaban lolos cek ${k}: ${v?.detail}`);
+  const all = Object.fromEntries(Object.entries(speakingChecklist).flatMap(([c, items]) => items.map((i) => [`${c}.${i.id}`, true])));
+  assert.equal(estimateSpeakingBands(resolveSpeakingChecklist(speakingChecklist, a, all)).overall, 8);
+  // Jawaban pendek + banyak filler
+  const weak = turns.map((t) => ({ ...t, transcript: 'um yes uh I like it um', durationSec: 6, confidences: [0.5], longPauses: 2, stt: true }));
+  const w = analyzeSpeaking(weak, ctx);
+  assert.ok(!w.auto.length.ok && !w.auto.fillers.ok && !w.auto.clarity.ok);
+  assert.equal(estimateSpeakingBands(resolveSpeakingChecklist(speakingChecklist, w, all)).criteria.FC, 4);
+  // Bagus semua kecuali Part 1 terlalu pendek → FC dibatasi 5
+  const cut = spoken.map((t) => (t.part === 1 ? { ...t, transcript: t.sample.split(' ').slice(0, 8).join(' ') } : t));
+  const c = analyzeSpeaking(cut, ctx);
+  assert.ok(!c.auto.length.ok);
+  assert.equal(estimateSpeakingBands(resolveSpeakingChecklist(speakingChecklist, c, all)).criteria.FC, 5, 'FC dibatasi 5 bila jawaban terlalu pendek');
+  // Tanpa Speech-to-Text: metrik transkrip null → item jadi manual; panjang dinilai dari durasi
+  const noStt = analyzeSpeaking(turns.map((t) => ({ ...t, transcript: '', durationSec: t.part === 2 ? 90 : 25, stt: false })), ctx);
+  assert.equal(noStt.auto.pace, null); assert.ok(noStt.auto.length.ok);
+  const resolvedNo = resolveSpeakingChecklist(speakingChecklist, noStt, {});
+  assert.ok(resolvedNo.FC.find((i) => i.id === 'pace').isAuto === false);
+  assert.ok(!resolvedNo.P.some((i) => i.id === 'clarity'), 'item khusus STT disembunyikan tanpa transkrip');
+  assert.equal(countFillers('Um, I think, you know, it was er fine. Summer!', speakingConfig.autoMetrics.fillerWords), 3, '"summer" bukan filler');
+  for (const kind of ['part1', 'part2', 'part3']) for (const item of speakingTopics[kind]) assert.ok(buildTurns(kind, item, speakingTopics, speakingConfig).length >= 1);
+  for (const t of speakingFullTests) buildTurns('full', t, speakingTopics, speakingConfig).forEach((x) => assert.ok(x.prompt && x.say, `${t.id}: giliran tanpa prompt`));
+}
+console.log('✓ Uji analisis Speaking lulus (susunan giliran, metrik otomatis, cap band, mode tanpa STT)');
