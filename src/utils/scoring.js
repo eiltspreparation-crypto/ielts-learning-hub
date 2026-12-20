@@ -1,67 +1,158 @@
 /**
- * scoring.js — konversi skor ke IELTS Band.
- * Tabel konversi Listening/Reading adalah perkiraan umum (40 soal)
- * yang dipakai luas dalam materi persiapan; bukan tabel resmi.
+ * scoring.js — satu mesin penilaian untuk semua tipe soal objektif.
  */
+import { BAND_TABLES } from '../data/schema.js';
 
-// [minimal jawaban benar, band]
-const LISTENING_TABLE = [
-  [39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6],
-  [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 1],
-]
-const ACADEMIC_READING_TABLE = [
-  [39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6],
-  [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 1],
-]
-const GENERAL_READING_TABLE = [
-  [40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6],
-  [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5], [1, 1],
-]
+const NUMBER_WORDS = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10' };
 
-function lookup(table, correct) {
-  for (const [min, band] of table) if (correct >= min) return band
-  return 0
+/** Normalisasi jawaban teks: huruf kecil, spasi tunggal, buang tanda baca di ujung & simbol mata uang. */
+export function normalize(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/[£$€]/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g, '')
+    .trim();
 }
 
-/** Ubah skor (benar dari total) ke band. Skor di-skala ke 40 soal. */
-export function rawToBand(correct, total = 40, { skill = 'listening', examType = 'academic' } = {}) {
-  if (!total) return 0
-  const scaled = Math.round((correct / total) * 40)
-  if (skill === 'reading') {
-    return lookup(examType === 'general' ? GENERAL_READING_TABLE : ACADEMIC_READING_TABLE, scaled)
+/** Hitung kata seperti aturan IELTS: angka dihitung sebagai "number", kata bersambung (-) = 1 kata. */
+export function countWords(value) {
+  const tokens = normalize(value).split(' ').filter(Boolean);
+  const numbers = tokens.filter((t) => /^\d+([.,:/]\d+)*$/.test(t)).length;
+  return { words: tokens.length - numbers, numbers };
+}
+
+/** Cek batas kata. {words:1, number:true} = "ONE WORD AND/OR A NUMBER". */
+export function withinWordLimit(value, wordLimit) {
+  if (!wordLimit) return true;
+  const { words, numbers } = countWords(value);
+  if (numbers > (wordLimit.number ? 1 : 0)) return false;
+  return words <= wordLimit.words;
+}
+
+const OPTION_ALIASES = {
+  tfng: { t: 'true', f: 'false', ng: 'not given' },
+  ynng: { y: 'yes', n: 'no', ng: 'not given' },
+};
+
+/**
+ * Nilai satu soal. Mengembalikan { correct, marks, maxMarks }.
+ * @param {object} group     QuestionGroup tempat soal berada (memberi type, wordLimit, answerMode).
+ * @param {object} question  Question.
+ * @param {string|string[]} userAnswer
+ */
+export function checkAnswer(group, question, userAnswer) {
+  const accepted = question.answer.map(normalize);
+
+  switch (group.type) {
+    case 'mcq_multi': {
+      const picked = new Set((Array.isArray(userAnswer) ? userAnswer : [userAnswer]).map(normalize));
+      const maxMarks = question.marks ?? accepted.length;
+      if (picked.size > (group.choose ?? accepted.length)) return { correct: false, marks: 0, maxMarks };
+      const hits = accepted.filter((a) => picked.has(a)).length;
+      return { correct: hits === accepted.length, marks: Math.min(hits, maxMarks), maxMarks };
+    }
+    case 'tfng':
+    case 'ynng': {
+      const raw = normalize(userAnswer);
+      const value = OPTION_ALIASES[group.type][raw] ?? raw;
+      const correct = accepted.includes(value);
+      return { correct, marks: correct ? 1 : 0, maxMarks: 1 };
+    }
+    case 'completion':
+    case 'labelling': {
+      if (group.answerMode !== 'letter' && !withinWordLimit(userAnswer, group.wordLimit)) {
+        return { correct: false, marks: 0, maxMarks: 1, reason: 'word_limit' };
+      }
+      const value = normalize(userAnswer);
+      const asNumber = NUMBER_WORDS[value] ?? value;
+      const correct = accepted.includes(value) || accepted.includes(asNumber);
+      return { correct, marks: correct ? 1 : 0, maxMarks: 1 };
+    }
+    default: {
+      // mcq, matching, matching_headings
+      const correct = accepted.includes(normalize(userAnswer));
+      return { correct, marks: correct ? 1 : 0, maxMarks: 1 };
+    }
   }
-  return lookup(LISTENING_TABLE, scaled)
 }
 
-/** Pembulatan IELTS: .25 naik ke .5, .75 naik ke band berikutnya. */
+/** Ambil semua pasangan {group, question} dari test Listening (sections) atau Reading (passages). */
+export function flattenTest(test) {
+  const blocks = test.sections ?? test.passages ?? [];
+  return blocks.flatMap((b) => b.groups.flatMap((g) => g.questions.map((q) => ({ block: b, group: g, question: q }))));
+}
+
+/** Nilai satu tes: skor mentah, band, dan rekap per tipe soal (untuk rekomendasi). */
+export function scoreTest(test, answers, skill) {
+  let raw = 0;
+  let max = 0;
+  const byType = {};
+  const wrong = [];
+  for (const { group, question } of flattenTest(test)) {
+    const r = checkAnswer(group, question, answers[question.id]);
+    raw += r.marks;
+    max += r.maxMarks;
+    const key = group.variant ? `${group.type}:${group.variant}` : group.type;
+    byType[key] ??= { correct: 0, total: 0 };
+    byType[key].correct += r.marks;
+    byType[key].total += r.maxMarks;
+    if (!r.correct) wrong.push(question.id);
+  }
+  const tableKey = skill === 'listening' ? 'listening' : `reading_${test.module === 'general' ? 'general' : 'academic'}`;
+  const band = max === 40 ? rawToBand(raw, tableKey) : null; // band hanya untuk tes 40 soal
+  return { raw, max, band, byType, wrong };
+}
+
+export function rawToBand(raw, tableKey) {
+  const table = BAND_TABLES[tableKey];
+  return table.find(([min]) => raw >= min)[1];
+}
+
+/** Pembulatan IELTS ke 0.5 terdekat (x.25 → x.5, x.75 → x+1). */
 export function roundBand(value) {
-  const floor = Math.floor(value)
-  const frac = value - floor
-  if (frac < 0.25) return floor
-  if (frac < 0.75) return floor + 0.5
-  return floor + 1
+  return Math.round(value * 2 + 1e-9) / 2;
 }
 
-/** Overall band dari empat skill; null bila ada skill yang belum dinilai. */
-export function overallBand(bands) {
-  const values = Object.values(bands)
-  if (values.length === 0 || values.some((v) => typeof v !== 'number')) return null
-  return roundBand(values.reduce((a, b) => a + b, 0) / values.length)
+/** Overall band: rata-rata 4 skill, dibulatkan ke 0.5 terdekat. null bila ada skill yang belum dinilai. */
+export function overallBand({ listening, reading, writing, speaking }) {
+  const values = [listening, reading, writing, speaking];
+  if (values.some((v) => typeof v !== 'number')) return null;
+  return roundBand(values.reduce((a, b) => a + b, 0) / 4);
 }
 
-/** Rata-rata sementara dari skill yang sudah dinilai. */
+/** Rata-rata sementara dari skill yang sudah dinilai (null bila belum ada). */
 export function partialBand(bands) {
-  const values = Object.values(bands).filter((v) => typeof v === 'number')
-  if (!values.length) return null
-  return roundBand(values.reduce((a, b) => a + b, 0) / values.length)
+  const values = Object.values(bands).filter((v) => typeof v === 'number');
+  if (!values.length) return null;
+  return roundBand(values.reduce((a, b) => a + b, 0) / values.length);
 }
 
+/** Label deskriptif band (mengikuti nama band IELTS). */
 export function bandLabel(band) {
-  if (band == null) return 'Belum ada data'
-  if (band >= 8.5) return 'Expert'
-  if (band >= 7.5) return 'Very Good'
-  if (band >= 6.5) return 'Competent'
-  if (band >= 5.5) return 'Modest'
-  if (band >= 4.5) return 'Limited'
-  return 'Extremely Limited'
+  if (band == null) return 'Belum ada data';
+  if (band >= 8.5) return 'Expert';
+  if (band >= 7.5) return 'Very Good';
+  if (band >= 6.5) return 'Competent';
+  if (band >= 5.5) return 'Modest';
+  if (band >= 4.5) return 'Limited';
+  return 'Extremely Limited';
+}
+
+/** Nilai sekumpulan QuestionGroup (latihan Grammar/Vocabulary). selfMarked: {questionId: true} untuk jawaban yang ditandai setara oleh pengguna. */
+export function scoreGroups(groups, answers, selfMarked = {}) {
+  let raw = 0;
+  let max = 0;
+  const results = {};
+  for (const group of groups) {
+    for (const question of group.questions) {
+      const r = checkAnswer(group, question, answers[question.id]);
+      if (!r.correct && selfMarked[question.id]) Object.assign(r, { correct: true, marks: r.maxMarks, self: true });
+      results[question.id] = r;
+      raw += r.marks;
+      max += r.maxMarks;
+    }
+  }
+  return { raw, max, results };
 }

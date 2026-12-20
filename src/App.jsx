@@ -52,7 +52,9 @@ export default function App() {
             <Route path="/writing" element={<Writing />} />
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/grammar" element={<Grammar />} />
+            <Route path="/grammar/:moduleId" element={<Grammar />} />
             <Route path="/vocabulary" element={<Vocabulary />} />
+            <Route path="/vocabulary/:setId" element={<Vocabulary />} />
             <Route path="/mock-test" element={<MockTest />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />

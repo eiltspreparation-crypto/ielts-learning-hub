@@ -67,7 +67,7 @@ export default function Sidebar({ open, onClose }) {
           ))}
         </nav>
 
-        <div className="m-3 rounded-2xl bg-gradient-to-br from-brand-600 to-violet-600 p-4 text-white">
+        <div className="m-3 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 p-4 text-white">
           <p className="text-sm font-semibold">100% gratis & offline</p>
           <p className="mt-1 text-xs text-white/80">Progres tersimpan di perangkat Anda. Backup lewat menu Pengaturan.</p>
         </div>
