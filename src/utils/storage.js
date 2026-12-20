@@ -45,6 +45,9 @@ const defaultState = () => ({
   reviewRequests: {},
   // Penilaian guru yang sudah diterima: [{ rid, topicId, bands, overall, comments, reviewer, reviewedAt, savedAt }]
   teacherReviews: [],
+  // Sinkronisasi akun: kapan data terakhir berubah dan kapan terakhir direset (ISO)
+  updatedAt: null,
+  resetAt: null,
 })
 
 const isBrowser = typeof window !== 'undefined' && !!window.localStorage
@@ -75,11 +78,16 @@ function read() {
   }
 }
 
-function write(state) {
+/**
+ * Simpan state. source 'local' = perubahan oleh pengguna (dicap waktu dan dikirim ke cloud bila login);
+ * source 'sync' = data hasil sinkronisasi (tidak dicap ulang dan tidak memicu kiriman baru).
+ */
+function write(state, source = 'local') {
+  if (source === 'local') state = { ...state, updatedAt: new Date().toISOString() }
   if (!isBrowser) return state
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-    window.dispatchEvent(new CustomEvent('ielts-storage', { detail: state }))
+    window.dispatchEvent(new CustomEvent('ielts-storage', { detail: { state, source } }))
   } catch (err) {
     console.error('[storage] Gagal menyimpan (penyimpanan penuh?).', err)
   }
@@ -310,4 +318,20 @@ export function importData(json) {
   return write({ ...defaultState(), ...parsed })
 }
 
-export const resetAll = () => write(defaultState())
+/** Reset semua data. resetAt dicatat agar data lama di akun cloud tidak muncul kembali saat sinkron. */
+export const resetAll = () => {
+  const now = new Date().toISOString()
+  return write({ ...defaultState(), resetAt: now })
+}
+
+/** Ganti seluruh state dengan data hasil sinkronisasi akun (tanpa memicu kiriman ulang). */
+export const replaceState = (state) => write({ ...defaultState(), ...state }, 'sync')
+
+/** Kosongkan data di perangkat ini saja (misalnya saat keluar akun di komputer bersama). */
+export const clearDevice = () => {
+  const theme = read().settings.theme
+  const base = defaultState()
+  return write({ ...base, settings: { ...base.settings, theme } }, 'sync')
+}
+
+export { defaultState }
