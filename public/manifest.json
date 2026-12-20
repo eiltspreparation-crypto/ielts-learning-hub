@@ -1,0 +1,13 @@
+{
+  "name": "IELTS Learning Hub",
+  "short_name": "IELTS Hub",
+  "description": "Platform persiapan IELTS Academic dan General Training: materi, latihan, simulasi ujian, dan pemantauan progres.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

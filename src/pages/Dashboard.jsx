@@ -1,0 +1,212 @@
+import { lazy, Suspense } from 'react'
+import { Link } from 'react-router-dom'
+import { Target, CalendarDays, Flame, CheckCircle2, ArrowRight, Sparkles, Award } from 'lucide-react'
+import { useAppState } from '../hooks/useAppState'
+import { MODULES, COLOR_CLASSES } from '../data/modules'
+import { getLatestBands, getStreak } from '../utils/storage'
+import { partialBand, overallBand, bandLabel } from '../utils/scoring'
+import { daysUntil } from '../utils/timer'
+
+// Library grafik cukup besar, jadi dimuat terpisah.
+const BandChart = lazy(() => import('../components/BandChart'))
+
+const todayLabel = () =>
+  new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(Date.now())
+
+const SKILL_KEYS = ['listening', 'reading', 'writing', 'speaking']
+
+function StatTile({ icon: Icon, label, value, hint }) {
+  return (
+    <div className="card flex items-start gap-4">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-100">
+        <Icon size={20} />
+      </span>
+      <div className="min-w-0">
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
+        <p className="text-2xl font-bold tabular-nums">{value}</p>
+        {hint && <p className="truncate text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
+      </div>
+    </div>
+  )
+}
+
+function buildRecommendations(bands, target, lessonsDone) {
+  const recs = []
+  const scored = SKILL_KEYS.filter((k) => bands[k] != null)
+  if (lessonsDone === 0) {
+    recs.push({ to: '/grammar', text: 'Mulai dari fondasi: pelajari Tenses dan Subject-Verb Agreement.' })
+  }
+  if (scored.length === 0) {
+    recs.push({ to: '/listening', text: 'Kerjakan latihan Listening Section 1 untuk mendapatkan band awal.' })
+    recs.push({ to: '/reading', text: 'Coba satu passage Reading untuk mengukur kemampuan membaca.' })
+  } else {
+    const weakest = [...scored].sort((a, b) => bands[a] - bands[b])[0]
+    const mod = MODULES.find((m) => m.key === weakest)
+    if (bands[weakest] < target) {
+      recs.push({ to: mod.path, text: `${mod.label} masih ${bands[weakest]}, di bawah target ${target}. Fokuskan latihan di sini.` })
+    }
+    SKILL_KEYS.filter((k) => bands[k] == null).forEach((k) => {
+      const m = MODULES.find((x) => x.key === k)
+      recs.push({ to: m.path, text: `${m.label} belum pernah dinilai. Kerjakan satu latihan.` })
+    })
+  }
+  recs.push({ to: '/vocabulary', text: 'Tambah 10 kosakata akademik hari ini untuk memperkuat Reading & Writing.' })
+  return recs.slice(0, 4)
+}
+
+export default function Dashboard() {
+  const state = useAppState()
+  const { profile, attempts, lessons } = state
+  const bands = getLatestBands()
+  const overall = overallBand(bands)
+  const estimate = overall ?? partialBand(bands)
+  const streak = getStreak()
+  const lessonsDone = Object.values(lessons).filter((l) => l.completed).length
+  const days = daysUntil(profile.examDate)
+  const recs = buildRecommendations(bands, profile.targetBand, lessonsDone)
+  const skillModules = MODULES.filter((m) => m.group === 'skills')
+  const otherModules = MODULES.filter((m) => m.group === 'foundation' || m.group === 'exam')
+
+  return (
+    <div className="space-y-6">
+      {/* Sambutan */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-600 p-6 text-white sm:p-8">
+        <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10" aria-hidden="true" />
+        <div className="absolute -bottom-16 right-24 h-40 w-40 rounded-full bg-white/5" aria-hidden="true" />
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm text-white/80">
+              {todayLabel()}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Halo, {profile.name || 'Learner'}!</h2>
+            <p className="mt-2 max-w-xl text-sm text-white/85">
+              Persiapan IELTS {profile.examType === 'general' ? 'General Training' : 'Academic'} dengan target band{' '}
+              <strong>{profile.targetBand}</strong>.{' '}
+              {days != null && days >= 0 ? `Ujian Anda ${days} hari lagi.` : 'Atur tanggal ujian di Pengaturan untuk hitung mundur.'}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to="/mock-test" className="btn bg-white text-brand-700 hover:bg-white/90">
+                Mulai Mock Test <ArrowRight size={16} />
+              </Link>
+              {!profile.name && (
+                <Link to="/settings" className="btn border border-white/40 text-white hover:bg-white/10">Atur profil</Link>
+              )}
+            </div>
+          </div>
+          <div className="rounded-2xl bg-white/15 p-5 text-center backdrop-blur md:min-w-48">
+            <p className="text-xs uppercase tracking-wide text-white/80">Estimasi Overall Band</p>
+            <p className="mt-1 text-5xl font-bold tabular-nums">{estimate ?? '–'}</p>
+            <p className="mt-1 text-xs text-white/80">
+              {overall != null ? bandLabel(overall) : estimate != null ? 'Sementara (belum 4 skill)' : 'Belum ada data'}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Ringkasan */}
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan">
+        <StatTile icon={Target} label="Target Band" value={profile.targetBand} hint={`Level: ${profile.currentLevel}`} />
+        <StatTile icon={CheckCircle2} label="Latihan selesai" value={attempts.length} hint="Total semua modul" />
+        <StatTile icon={Flame} label="Streak belajar" value={`${streak} hari`} hint={`Target harian ${profile.dailyGoalMinutes} menit`} />
+        <StatTile icon={CalendarDays} label="Hari menuju ujian" value={days != null && days >= 0 ? days : '–'} hint={profile.examDate || 'Belum diatur'} />
+      </section>
+
+      {/* Empat skill */}
+      <section>
+        <h3 className="mb-3 text-base font-semibold">Empat Skill IELTS</h3>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {skillModules.map(({ key, path, label, icon: Icon, color, description }) => {
+            const band = bands[key]
+            const pct = band != null ? Math.min(100, (band / profile.targetBand) * 100) : 0
+            return (
+              <Link key={key} to={path} className="card group flex flex-col transition hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-center justify-between">
+                  <span className={`grid h-10 w-10 place-items-center rounded-xl ${COLOR_CLASSES[color]}`}>
+                    <Icon size={20} />
+                  </span>
+                  <span className="text-2xl font-bold tabular-nums">{band ?? '–'}</span>
+                </div>
+                <p className="mt-3 font-semibold">{label}</p>
+                <p className="mt-1 line-clamp-2 flex-1 text-xs text-slate-500 dark:text-slate-400">{description}</p>
+                <div className="mt-4">
+                  <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span>{band != null ? 'Menuju target' : 'Belum dinilai'}</span>
+                    <span>{band != null ? `${Math.round(pct)}%` : ''}</span>
+                  </div>
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-full rounded-full bg-brand-600" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-600 group-hover:gap-2 dark:text-brand-100">
+                  Latihan <ArrowRight size={14} />
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* Grafik + rekomendasi */}
+      <section className="grid gap-4 xl:grid-cols-3">
+        <div className="card xl:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="font-semibold">Perkembangan Band</h3>
+            <Link to="/progress" className="text-sm font-medium text-brand-600 dark:text-brand-100">Lihat detail</Link>
+          </div>
+          <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+            <BandChart attempts={attempts} target={profile.targetBand} />
+          </Suspense>
+        </div>
+        <div className="card">
+          <h3 className="mb-4 flex items-center gap-2 font-semibold"><Sparkles size={18} className="text-brand-600" /> Rekomendasi untuk Anda</h3>
+          <ul className="space-y-3">
+            {recs.map((r) => (
+              <li key={r.text}>
+                <Link to={r.to} className="flex gap-3 rounded-xl p-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">
+                  <ArrowRight size={16} className="mt-0.5 shrink-0 text-brand-600" />
+                  <span>{r.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Modul lain + riwayat */}
+      <section className="grid gap-4 xl:grid-cols-3">
+        <div className="card xl:col-span-2">
+          <h3 className="mb-4 font-semibold">Fondasi & Simulasi</h3>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {otherModules.map(({ key, path, label, icon: Icon, color, description }) => (
+              <Link key={key} to={path} className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 transition hover:border-brand-500 dark:border-slate-800">
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${COLOR_CLASSES[color]}`}><Icon size={18} /></span>
+                <span>
+                  <span className="block text-sm font-semibold">{label}</span>
+                  <span className="block text-xs text-slate-500 dark:text-slate-400">{description}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="card">
+          <h3 className="mb-4 flex items-center gap-2 font-semibold"><Award size={18} className="text-brand-600" /> Riwayat Terakhir</h3>
+          {attempts.length === 0 ? (
+            <p className="text-sm text-slate-500 dark:text-slate-400">Belum ada latihan. Riwayat akan tampil di sini.</p>
+          ) : (
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              {[...attempts].reverse().slice(0, 5).map((a) => (
+                <li key={a.id} className="flex items-center justify-between py-2 text-sm">
+                  <span>
+                    <span className="block font-medium capitalize">{a.skill}</span>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">{a.module || 'Latihan'} · {new Date(a.date).toLocaleDateString('id-ID')}</span>
+                  </span>
+                  <span className="font-semibold tabular-nums">{a.band ?? '–'}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </div>
+  )
+}
