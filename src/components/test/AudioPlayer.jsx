@@ -2,19 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Play, Square, Volume2, AlertCircle } from 'lucide-react'
 import { canSpeak } from '../../utils/speech'
 import { assignVoices, hasNaturalVoice } from '../../utils/voices'
+import { pauseAfterLine } from '../../utils/listeningExam'
+import { audioExists } from '../../utils/audio'
 
 const BASE = import.meta.env.BASE_URL
 const ACCENT_LABEL = { 'en-GB': 'British', 'en-AU': 'Australia', 'en-US': 'Amerika', 'en-CA': 'Kanada', 'en-IE': 'Irlandia', 'en-NZ': 'Selandia Baru', 'en-IN': 'India', 'en-ZA': 'Afrika Selatan' }
-
-/** Cek apakah file MP3 benar-benar ada (bukan halaman fallback HTML). */
-async function audioExists(src) {
-  try {
-    const res = await fetch(BASE + src, { method: 'HEAD' })
-    return res.ok && (res.headers.get('content-type') || '').startsWith('audio')
-  } catch {
-    return false
-  }
-}
 
 /**
  * Pemutar audio Listening.
@@ -82,7 +74,7 @@ export default function AudioPlayer({ src, transcript = [], onLine, voiceHints }
       setAccent(`${t.speaker} · ${ACCENT_LABEL[u.lang.replace('_', '-')] ?? u.lang}`)
       // jeda singkat antarbaris; lebih panjang setelah instruksi narator (waktu membaca soal)
       u.onend = () => {
-        timerRef.current = setTimeout(() => sayLine(i + 1), t.speaker === 'Narrator' ? 2500 : 400)
+        timerRef.current = setTimeout(() => sayLine(i + 1), pauseAfterLine(t) * 1000)
       }
       u.onerror = () => {
         if (!stopRef.current) timerRef.current = setTimeout(() => sayLine(i + 1), 300)

@@ -4,6 +4,8 @@
  * sehingga mudah dimigrasi, diekspor (backup), dan direset.
  */
 
+import { clearAllSessions, clearMockSessions } from './testSession.js'
+
 const STORAGE_KEY = 'ielts-hub:v1'
 const SCHEMA_VERSION = 1
 
@@ -218,13 +220,19 @@ export function saveWritingAi(topicId, ai) {
 }
 
 /* ---------- Mock test ---------- */
-export const startMockSession = (mockId, examType) =>
-  updateState((s) => ({ ...s, mockSession: { mockId, examType, results: {}, startedAt: new Date().toISOString() } })).mockSession
+export const startMockSession = (mockId, examType) => {
+  clearMockSessions()
+  return updateState((s) => ({ ...s, mockSession: { mockId, examType, results: {}, startedAt: new Date().toISOString() } })).mockSession
+}
 export const saveMockStep = (key, result) =>
   updateState((s) => (s.mockSession ? { ...s, mockSession: { ...s.mockSession, results: { ...s.mockSession.results, [key]: result } } } : s)).mockSession
-export const cancelMockSession = () => updateState((s) => ({ ...s, mockSession: null }))
+export const cancelMockSession = () => {
+  clearMockSessions()
+  return updateState((s) => ({ ...s, mockSession: null }))
+}
 /** Simpan hasil akhir mock test dan tutup sesi. */
 export function finishMock(entry) {
+  clearMockSessions()
   const record = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, date: new Date().toISOString(), ...entry }
   updateState((s) => ({ ...s, mocks: [...s.mocks, record], mockSession: null, studyDays: withStudyDay(s) }))
   return record
@@ -320,6 +328,7 @@ export function importData(json) {
 
 /** Reset semua data. resetAt dicatat agar data lama di akun cloud tidak muncul kembali saat sinkron. */
 export const resetAll = () => {
+  clearAllSessions()
   const now = new Date().toISOString()
   return write({ ...defaultState(), resetAt: now })
 }
@@ -329,6 +338,7 @@ export const replaceState = (state) => write({ ...defaultState(), ...state }, 's
 
 /** Kosongkan data di perangkat ini saja (misalnya saat keluar akun di komputer bersama). */
 export const clearDevice = () => {
+  clearAllSessions()
   const theme = read().settings.theme
   const base = defaultState()
   return write({ ...base, settings: { ...base.settings, theme } }, 'sync')

@@ -10,6 +10,7 @@ import { useAppState } from '../hooks/useAppState'
 import { resolveMock, mockReport } from '../utils/mock'
 import { bandLabel } from '../utils/scoring'
 import { startMockSession, saveMockStep, cancelMockSession, finishMock } from '../utils/storage'
+import { hasSession } from '../utils/testSession'
 import LevelBadge from '../components/LevelBadge'
 import TestRunner from '../components/test/TestRunner'
 import WritingEditor from '../components/writing/WritingEditor'
@@ -173,11 +174,12 @@ function Runner({ mock, profile, session }) {
   const exam = own?.examType ?? profile.examType
   const parts = resolveMock(mock, exam, BANKS)
   const results = own?.results ?? {}
-  const [running, setRunning] = useState(false)
   const [record, setRecord] = useState(null)
   const finishingRef = useRef(false)
   const nextIndex = MOCK_STEPS.findIndex((s) => !results[s.key])
   const step = MOCK_STEPS[nextIndex]
+  // Bagian yang sedang dikerjakan saat halaman dimuat ulang langsung dibuka lagi
+  const [running, setRunning] = useState(() => Boolean(own && step && parts[step.key] && hasSession(parts[step.key].id, { mock: true })))
 
   if (record) return <Report mock={mock} record={record} profile={profile} />
 

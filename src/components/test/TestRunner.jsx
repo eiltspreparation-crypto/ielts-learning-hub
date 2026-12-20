@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Send, RotateCcw, Target, Clock, FileText, Headphones, BookOpen, Award, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowLeft, Send, RotateCcw, Target, Clock, FileText, Headphones, BookOpen, Award, ChevronDown, ChevronUp, History, GraduationCap } from 'lucide-react'
 import { QUESTION_TYPES } from '../../data/schema'
 import { listeningTests } from '../../data/listeningQuestions'
 import { checkAnswer, flattenTest, scoreTest, bandLabel, countQuestions } from '../../utils/scoring'
@@ -9,10 +9,14 @@ import QuestionCard from '../QuestionCard'
 import LevelBadge from '../LevelBadge'
 import Timer from '../Timer'
 import AudioPlayer from './AudioPlayer'
+import ExamAudio from './ExamAudio'
 import PassageHighlighter from './PassageHighlighter'
 import QuestionNavigator from './QuestionNavigator'
 import { useAppState } from '../../hooks/useAppState'
 import { saveSettings } from '../../utils/storage'
+import { sessionKey, loadSession, saveSession, clearSession, secondsLeft, countFilled } from '../../utils/testSession'
+import { REVIEW_SECONDS, transcriptOf as findTranscript } from '../../utils/listeningExam'
+import { formatTime } from '../../utils/timer'
 
 const BASE = import.meta.env.BASE_URL
 const BLANK = /\{\{(\d+)\}\}/g
@@ -135,11 +139,7 @@ function GroupView({ group, answers, setAnswer, results, flags, toggleFlag }) {
 /* ---------- Bagian (passage / part) ---------- */
 
 /** Transkrip: pakai milik bagian, atau milik bagian lain yang memakai audio yang sama. */
-function transcriptOf(section) {
-  if (section.transcript) return section.transcript
-  for (const t of listeningTests) for (const s of t.sections) if (s.audio === section.audio && s.transcript) return s.transcript
-  return []
-}
+const transcriptOf = (section) => findTranscript(section, listeningTests)
 
 function Transcript({ lines, highlight }) {
   return (
@@ -231,6 +231,31 @@ function ResultSummary({ test, score, onRetry }) {
   )
 }
 
+/* ---------- Tawaran melanjutkan tes ---------- */
+
+function ResumeOffer({ saved, isFull, total, onResume, onRestart }) {
+  const filled = countFilled(saved.answers)
+  const expired = saved.endAt != null && secondsLeft(saved.endAt) === 0
+  const reviewExpired = saved.exam?.phase === 'review' && secondsLeft(saved.exam.reviewEndAt) === 0
+  const when = new Date(saved.savedAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+  let status
+  if (expired || reviewExpired) status = 'Waktu tes sudah habis. Jawaban yang tersimpan akan langsung dinilai.'
+  else if (saved.exam?.phase === 'audio') status = `Audio akan dilanjutkan dari Part ${saved.exam.part + 1}.`
+  else if (saved.exam?.phase === 'review') status = `Sisa waktu cek jawaban ${formatTime(secondsLeft(saved.exam.reviewEndAt))}.`
+  else if (saved.endAt != null) status = `Sisa waktu ${formatTime(secondsLeft(saved.endAt))}. Timer tes penuh tetap berjalan selama halaman ditutup.`
+  else status = `Sisa waktu ${formatTime(saved.left ?? 0)}.`
+  return (
+    <div className="space-y-3 rounded-xl border border-brand-300 bg-brand-50/60 p-4 dark:border-brand-500/40 dark:bg-brand-500/10">
+      <p className="flex items-center gap-2 font-semibold"><History size={18} className="text-brand-600" /> Ada tes yang belum selesai</p>
+      <p className="text-sm text-slate-700 dark:text-slate-200">{filled} dari {total} soal sudah diisi · disimpan {when}. {status}</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn-primary" onClick={onResume}>{expired || reviewExpired ? 'Lihat hasil' : 'Lanjutkan tes'}</button>
+        <button type="button" className="btn-ghost" onClick={onRestart}><RotateCcw size={16} /> Mulai ulang{isFull ? ' dari awal' : ''}</button>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- Runner ---------- */
 
 /**
@@ -251,6 +276,19 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
   const [results, setResults] = useState(null)
   const submittingRef = useRef(false)
   const isFull = test.mode === 'full_test'
+  const isMock = Boolean(onComplete)
+  const duration = test.durationMin * 60
+  // Tes yang sedang dikerjakan disimpan di perangkat agar tidak hilang saat halaman dimuat ulang
+  const storeKey = sessionKey(test.id, { mock: isMock })
+  const [saved, setSaved] = useState(() => loadSession(storeKey, test.id))
+  const [endAt, setEndAt] = useState(null) // tes penuh/mock: jam selesai yang terkunci
+  const [practiceLeft, setPracticeLeft] = useState(duration) // latihan: sisa waktu awal timer
+  const leftRef = useRef(null)
+  const startedAtRef = useRef(null)
+  // Listening mode ujian: audio sekali jalan + 2 menit cek jawaban. Selalu aktif di mock test.
+  const canExam = skill === 'listening' && isFull
+  const [examChoice, setExamChoice] = useState(isMock)
+  const [exam, setExam] = useState(null) // { part, line, time, phase: 'audio' | 'review', reviewEndAt }
   // Fitur ala computer-delivered IELTS: highlight teks, tandai soal, navigasi nomor soal
   const [highlights, setHighlights] = useState({}) // { [passageId]: { [paraIdx]: [[start, end]] } }
   const [flags, setFlags] = useState(() => new Set())
@@ -280,14 +318,35 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
     return n + filled
   }, 0)
 
-  const start = () => {
+  /** Mulai tes baru, atau lanjutkan sesi tersimpan (resume). */
+  const start = (resume = null) => {
     submittingRef.current = false
-    setAnswers({})
     setScore(null)
     setResults(null)
-    setActive(0)
-    setHighlights({})
-    setFlags(new Set())
+    if (resume) {
+      setAnswers(resume.answers)
+      setActive(Math.min(resume.active, blocks.length - 1))
+      setHighlights(resume.highlights)
+      setFlags(new Set(resume.flags))
+      setExam(resume.exam ?? null)
+      setEndAt(resume.endAt ?? null)
+      setPracticeLeft(Math.max(0, resume.left ?? duration))
+      startedAtRef.current = resume.startedAt ?? Date.now()
+    } else {
+      clearSession(storeKey)
+      const examMode = canExam && (isMock || examChoice)
+      setAnswers({})
+      setActive(0)
+      setHighlights({})
+      setFlags(new Set())
+      setExam(examMode ? { part: 0, line: 0, time: 0, phase: 'audio' } : null)
+      // Mode ujian Listening: waktu mengikuti audio, bukan timer 30 menit
+      setEndAt(isFull && !examMode ? Date.now() + duration * 1000 : null)
+      setPracticeLeft(duration)
+      startedAtRef.current = Date.now()
+    }
+    leftRef.current = null
+    setSaved(null)
     setRunId((n) => n + 1)
     setStage('running')
     window.scrollTo(0, 0)
@@ -296,18 +355,70 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
   const submit = () => {
     if (submittingRef.current) return
     submittingRef.current = true
+    clearSession(storeKey)
     const s = scoreTest(test, answers, skill)
     const r = {}
     for (const { group, question } of items) r[question.id] = checkAnswer(group, question, answers[question.id])
-    addAttempt({ skill, module: test.title, testId: test.id, mode: onComplete ? 'mock' : test.mode, score: s.raw, total: s.max, band: s.band, byType: s.byType })
+    const durationSec = startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : undefined
+    addAttempt({ skill, module: test.title, testId: test.id, mode: onComplete ? 'mock' : test.mode, score: s.raw, total: s.max, band: s.band, byType: s.byType, durationSec, ...(exam ? { examMode: true } : {}) })
     // Mode mock test: hasil tidak ditampilkan dulu, langsung lanjut ke bagian berikutnya
     if (onComplete) return onComplete({ band: s.band, score: s.raw, total: s.max })
     setScore(s)
     setResults(r)
     setStage('done')
+    setExam(null)
     setActive(0)
     window.scrollTo(0, 0)
   }
+
+  /* ---------- Penyimpanan sesi ---------- */
+  const running = stage === 'running'
+  const snapshot = useRef(null)
+  useEffect(() => {
+    snapshot.current = running ? { testId: test.id, startedAt: startedAtRef.current, endAt, practiceLeft, answers, flags: [...flags], highlights, active, exam } : null
+  })
+  const persist = useCallback(() => {
+    // Jangan simpan lagi setelah jawaban dikirim (mis. waktu habis tepat saat tes dilanjutkan)
+    if (!snapshot.current || submittingRef.current) return
+    const { practiceLeft: initial, ...rest } = snapshot.current
+    saveSession(storeKey, { ...rest, left: leftRef.current ?? initial })
+  }, [storeKey])
+
+  // Simpan setiap kali jawaban, tanda, highlight, bagian aktif, atau posisi audio berubah
+  useEffect(() => { if (running) persist() }, [running, persist, answers, flags, highlights, active, exam, endAt])
+
+  // Simpan saat tab disembunyikan/ditutup, dan minta konfirmasi sebelum meninggalkan halaman
+  useEffect(() => {
+    if (!running) return undefined
+    const onHide = () => { if (document.visibilityState === 'hidden') persist() }
+    const onLeave = (e) => {
+      persist()
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('pagehide', persist)
+    window.addEventListener('beforeunload', onLeave)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('pagehide', persist)
+      window.removeEventListener('beforeunload', onLeave)
+    }
+  }, [running, persist])
+
+  // Timer latihan: catat sisa waktu (disimpan tiap 10 detik)
+  const onTick = useCallback((left) => {
+    leftRef.current = left
+    if (left % 10 === 0) persist()
+  }, [persist])
+
+  // Listening mode ujian
+  const onExamPosition = useCallback((pos) => setExam((e) => (e ? { ...e, ...pos } : e)), [])
+  const onExamPart = useCallback((part) => {
+    setActive(part)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+  const onExamFinished = useCallback(() => setExam((e) => (e ? { ...e, phase: 'review', reviewEndAt: Date.now() + REVIEW_SECONDS * 1000 } : e)), [])
 
   const Icon = skill === 'listening' ? Headphones : BookOpen
   const header = (
@@ -323,6 +434,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
       <div className="space-y-4">
         {header}
         <div className="card space-y-4">
+          {saved && <ResumeOffer saved={saved} isFull={isFull} total={totalQuestions} onResume={() => start(saved)} onRestart={() => start()} />}
           <div className="flex flex-wrap gap-2 text-sm">
             <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">{isFull ? 'Tes penuh' : 'Latihan'}</span>
             <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{MODULE_LABEL[test.module]}</span>
@@ -340,6 +452,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
               <>
                 <li>• Audio diputar per part. Bila file MP3 belum tersedia, transkrip dibacakan oleh suara browser.</li>
                 <li>• Baca soal sebelum audio diputar dan perhatikan batas kata pada setiap instruksi.</li>
+                {canExam && (isMock || examChoice) && <li>• <strong>Mode ujian</strong>: audio Part 1–4 diputar satu kali tanpa jeda, ada waktu membaca soal sesuai arahan narator, lalu 2 menit mengecek jawaban sebelum dikirim otomatis.</li>}
               </>
             ) : (
               <>
@@ -348,10 +461,18 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
                 <li>• Untuk soal isian, gunakan kata persis dari teks dan patuhi batas kata.</li>
               </>
             )}
-            <li>• {isFull ? 'Jawaban otomatis dikirim saat waktu habis.' : 'Timer hanya sebagai panduan; Anda dapat mengirim kapan saja.'}</li>
+            <li>• {isFull ? 'Timer tidak bisa dijeda dan tetap berjalan walau halaman ditutup. Jawaban otomatis dikirim saat waktu habis.' : 'Timer hanya sebagai panduan; Anda dapat mengirim kapan saja.'}</li>
+            <li>• Jawaban tersimpan otomatis di perangkat ini. Bila halaman tertutup atau dimuat ulang, Anda bisa melanjutkan tes.</li>
             {isFull && <li>• Hasil tes penuh 40 soal menghasilkan <strong>estimasi band</strong> (bukan skor resmi).</li>}
           </ul>
-          <button type="button" className="btn-primary" onClick={start}>Mulai tes</button>
+          {canExam && !isMock && !saved && (
+            <label className="flex items-start gap-2 rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700">
+              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={examChoice} onChange={(e) => setExamChoice(e.target.checked)} />
+              <span><span className="flex items-center gap-1.5 font-medium"><GraduationCap size={16} className="text-brand-600" /> Mode ujian</span>
+                <span className="text-slate-600 dark:text-slate-300">Audio diputar sekali tanpa henti seperti tes sungguhan. Matikan untuk latihan dengan tombol putar per part.</span></span>
+            </label>
+          )}
+          {!saved && <button type="button" className="btn-primary" onClick={() => start()}>Mulai tes</button>}
         </div>
       </div>
     )
@@ -388,10 +509,19 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
     <div className="space-y-4">
       {header}
       <div className="sticky top-16 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-        {!done && (
-          <Timer key={runId} seconds={test.durationMin * 60} autoStart compact allowReset={!isFull} stopped={done}
-            onComplete={isFull ? submit : undefined} />
+        {!done && exam?.phase === 'review' && (
+          <span className="flex items-center gap-1.5 text-sm font-medium text-brand-800 dark:text-brand-100">Cek jawaban
+            <Timer key={`review-${runId}`} endAt={exam.reviewEndAt} compact onComplete={submit} />
+          </span>
         )}
+        {!done && exam?.phase === 'audio' && (
+          <span className="flex items-center gap-1.5 text-sm font-medium text-brand-800 dark:text-brand-100"><GraduationCap size={16} /> Mode ujian · Part {blocks[exam.part]?.part}</span>
+        )}
+        {!done && !exam && (endAt != null ? (
+          <Timer key={runId} endAt={endAt} compact onComplete={submit} />
+        ) : (
+          <Timer key={runId} seconds={practiceLeft} autoStart compact allowReset onTick={onTick} />
+        ))}
         <span className="text-sm text-slate-600 dark:text-slate-300">{done ? `Skor ${score.raw}/${score.max}` : `${answered}/${totalQuestions} terjawab`}</span>
         {!done && (
           <button type="button" className="btn-primary ml-auto" onClick={submit}><Send size={16} /> Kirim jawaban</button>
@@ -401,7 +531,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
         )}
       </div>
 
-      {done && <ResultSummary test={test} score={score} onRetry={start} />}
+      {done && <ResultSummary test={test} score={score} onRetry={() => start()} />}
       {tabs}
 
       {skill === 'reading' ? (
@@ -414,7 +544,20 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
         </div>
       ) : (
         <div className="card space-y-6">
-          <ListeningSection key={block.id} section={block} submitted={done} />
+          {exam ? (
+            <>
+              {exam.phase === 'audio' ? (
+                <ExamAudio key={runId} sections={blocks} position={exam} onPosition={onExamPosition} onPartStart={onExamPart} onFinished={onExamFinished} />
+              ) : (
+                <p className="rounded-xl bg-brand-50 p-3 text-sm text-brand-800 dark:bg-brand-500/10 dark:text-brand-100">Audio sudah selesai. Periksa kembali jawaban Anda; jawaban dikirim otomatis saat waktu cek habis.</p>
+              )}
+              {blocks[exam.part]?.id !== block.id && exam.phase === 'audio' && (
+                <p className="text-xs text-slate-500 dark:text-slate-400">Anda sedang melihat Part {block.part}, sementara audio memutar Part {blocks[exam.part]?.part}.</p>
+              )}
+            </>
+          ) : (
+            <ListeningSection key={block.id} section={block} submitted={done} />
+          )}
           {groups}
         </div>
       )}
