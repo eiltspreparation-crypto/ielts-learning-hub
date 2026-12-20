@@ -23,6 +23,8 @@ const defaultState = () => ({
     theme: 'light', // 'light' | 'dark'
     lastBackupAt: null, // ISO, diisi saat backup diunduh
     backupSnoozeUntil: null, // ISO, pengingat backup disembunyikan sampai tanggal ini
+    // AI Feedback: provider 'auto' | 'chrome' | 'gemini' | 'off'. API key TIDAK disimpan di sini.
+    ai: { provider: 'auto', model: 'gemini-flash-latest', language: 'id' },
   },
   // Riwayat latihan: { id, skill, module, score, total, band, durationSec, date }
   attempts: [],
@@ -58,7 +60,7 @@ function read() {
       ...base,
       ...parsed,
       profile: { ...base.profile, ...parsed.profile },
-      settings: { ...base.settings, ...parsed.settings },
+      settings: { ...base.settings, ...parsed.settings, ai: { ...base.settings.ai, ...parsed.settings?.ai } },
       lessons: parsed.lessons ?? {},
       vocab: parsed.vocab ?? {},
       writing: parsed.writing ?? {},
@@ -197,6 +199,14 @@ export function saveWritingSubmission(topicId, last) {
     ...s,
     writing: { ...s.writing, [topicId]: { last: { ...last, date: new Date().toISOString() } } },
   }))
+}
+
+/** Simpan umpan balik AI untuk kiriman terakhir topik ini. */
+export function saveWritingAi(topicId, ai) {
+  return updateState((s) => {
+    const entry = s.writing[topicId] ?? {}
+    return { ...s, writing: { ...s.writing, [topicId]: { ...entry, last: { ...entry.last, ai } } } }
+  })
 }
 
 /* ---------- Mock test ---------- */

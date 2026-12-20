@@ -14,6 +14,7 @@ import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
+import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
 import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
 import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
 
@@ -380,3 +381,38 @@ console.log('✓ Uji Progress lulus (akurasi tipe soal, rata-rata kriteria, ring
   assert.notEqual(shortHash('a'), shortHash('b'));
 }
 console.log('✓ Uji tautan penilaian guru lulus (kompresi, validasi, tautan rusak)');
+
+// ── Uji AI Feedback (tanpa jaringan: fetch palsu) ──
+{
+  const t2 = writingTopics.find((t) => t.task === 'task2');
+  const t1 = writingTopics.find((t) => t.task === 'task1' && t.visual);
+  const p1 = buildPrompt(t1, 'The graph shows…', { language: 'id' });
+  assert.match(p1.system, /TA = Task Achievement/); assert.match(p1.system, /Bahasa Indonesia/);
+  assert.match(p1.user, /Data shown in the visual/, 'data grafik ikut dikirim');
+  assert.deepEqual(feedbackSchema('task2').properties.criteria.required, ['TR', 'CC', 'LR', 'GRA']);
+  const gs = toGeminiSchema(feedbackSchema('task1'));
+  assert.equal(gs.type, 'OBJECT'); assert.equal(gs.properties.criteria.properties.TA.properties.strengths.items.type, 'STRING');
+  const raw = { criteria: { TR: { band: 6.3, strengths: ['Clear position'], improvements: ['Develop examples'] }, CC: { band: 7, strengths: [], improvements: [] }, LR: { band: 5.75, strengths: [], improvements: [] }, GRA: { band: 12, strengths: [], improvements: [] } },
+    summary: 'Solid.', corrections: [{ original: 'courses is', corrected: 'courses are', explanation: 'Agreement' }, { original: 'same', corrected: 'same', explanation: '' }] };
+  const fb = parseFeedback('```json\n' + JSON.stringify(raw) + '\n```', 'task2');
+  assert.deepEqual(fb.criteria, { TR: 6.5, CC: 7, LR: 6, GRA: 9 }, 'dibulatkan ke 0.5 dan dibatasi 0–9');
+  assert.equal(fb.overall, 7); assert.equal(fb.corrections.length, 1, 'koreksi identik dibuang');
+  assert.equal(parseFeedback(raw, 'task2', { words: 80, minWords: 250 }).criteria.CC, 4, 'teks terlalu pendek dibatasi band 4');
+  assert.throws(() => parseFeedback({ criteria: { TR: {} } }, 'task2'), /tidak ada/);
+  const okFetch = async (url, init) => {
+    assert.match(url, /models\/gemini-flash-latest:generateContent$/);
+    assert.equal(init.headers['x-goog-api-key'], 'K'); assert.ok(!url.includes('K'), 'key tidak di URL');
+    const body = JSON.parse(init.body); assert.equal(body.generationConfig.responseMimeType, 'application/json');
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(raw) }] } }] }) };
+  };
+  const txt = await runGemini(buildPrompt(t2, 'x'), feedbackSchema('task2'), { apiKey: 'K', fetchImpl: okFetch });
+  assert.equal(parseFeedback(txt, 'task2').criteria.TR, 6.5);
+  const errFetch = (status, message) => async () => ({ ok: false, status, json: async () => ({ error: { message } }) });
+  await assert.rejects(runGemini(p1, {}, { apiKey: 'K', fetchImpl: errFetch(400, 'API key not valid') }), /tidak valid/);
+  await assert.rejects(runGemini(p1, {}, { apiKey: 'K', fetchImpl: errFetch(429, 'quota') }), /Kuota/);
+  await assert.rejects(runGemini(p1, {}, { apiKey: '', fetchImpl: okFetch }), /API key/);
+  assert.equal((await resolveProvider('auto', { hasKey: true })).id, 'gemini', 'ada key → Gemini');
+  assert.equal((await resolveProvider('auto', { hasKey: false })).id, null);
+  assert.equal((await resolveProvider('off', { hasKey: true })).id, null);
+}
+console.log('✓ Uji AI Feedback lulus (prompt, skema, pembulatan band, galat Gemini, pemilihan penyedia)');

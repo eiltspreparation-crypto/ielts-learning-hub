@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, Upload, Trash2, Save, FlaskConical } from 'lucide-react'
 import { useAppState } from '../hooks/useAppState'
+import AiSettings from '../components/settings/AiSettings'
 import { saveProfile, importData, resetAll, addAttempt, downloadBackup, requestPersistentStorage } from '../utils/storage'
 
 const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
@@ -99,6 +100,8 @@ export default function Settings() {
         </div>
         <button className="btn-primary"><Save size={16} /> Simpan profil</button>
       </form>
+
+      <AiSettings />
 
       <div className="card space-y-3">
         <h2 className="font-semibold">Data & backup</h2>

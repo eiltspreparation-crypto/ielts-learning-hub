@@ -10,6 +10,7 @@ import LevelBadge from '../LevelBadge'
 import Timer from '../Timer'
 import WritingVisual from './WritingVisual'
 import TeacherRequest from '../review/TeacherRequest'
+import AiFeedbackPanel from './AiFeedbackPanel'
 
 const TASK_LABEL = { task1: 'Task 1', task2: 'Task 2' }
 const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 'Academic & General' }
@@ -259,6 +260,7 @@ export default function WritingEditor({ topic, onComplete }) {
       {stage === 'done' && bands ? (
         <>
           <Result bands={bands} topic={topic} text={text} />
+          <AiFeedbackPanel topic={topic} text={text} words={wordCount(text)} />
           <TeacherRequest topic={topic} text={text} selfBands={bands} />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary" onClick={restart}><RotateCcw size={16} /> Perbaiki dan nilai ulang</button>
