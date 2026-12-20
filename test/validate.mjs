@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { LEVELS, MODULES, QUESTION_TYPES } from '../src/data/schema.js';
 import { listeningTests } from '../src/data/listeningQuestions.js';
 import { readingTests } from '../src/data/readingQuestions.js';
-import { writingTopics, writingChecklists, grammarRules } from '../src/data/writingTopics.js';
+import { existsSync } from 'node:fs';
+import { writingTopics, writingChecklists, grammarRules, writingLessons } from '../src/data/writingTopics.js';
+import { wordCount, checkGrammar, analyzeWriting, resolveChecklist, estimateBands, checkLetterTone } from '../src/utils/writing.js';
 import { speakingTopics, speakingFullTests } from '../src/data/speakingTopics.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
@@ -86,13 +88,71 @@ grammarModules.forEach((m) => {
 });
 
 // Writing
+const VISUAL_KINDS = ['line', 'bar', 'pie', 'table', 'process', 'map'];
+for (const l of writingLessons) {
+  uniq(l.id, 'writing-lesson');
+  if (!l.objectives?.length) fail(`${l.id}: objectives kosong`);
+  if (!l.sections?.length) fail(`${l.id}: sections kosong`);
+}
+for (const [key, crits] of Object.entries(writingChecklists)) {
+  const need = key === 'task2' ? ['TR', 'CC', 'LR', 'GRA'] : ['TA', 'CC', 'LR', 'GRA'];
+  assert.deepEqual(Object.keys(crits), need, `${key}: kriteria harus ${need}`);
+  for (const [c, items] of Object.entries(crits)) {
+    const seen = new Set();
+    for (const it of items) {
+      if (seen.has(it.id)) fail(`${key}.${c}: item ganda ${it.id}`); seen.add(it.id);
+      if (it.auto && !['overview', 'words', 'paragraphs', 'linking', 'grammar', 'letterTone'].includes(it.auto)) fail(`${key}.${c}.${it.id}: auto tidak dikenal`);
+    }
+  }
+}
 for (const w of writingTopics) {
   uniq(w.id, 'writing');
   if (!writingChecklists[w.checklist]) fail(`${w.id}: checklist "${w.checklist}" tidak ada`);
   if (!['task1', 'task2'].includes(w.task)) fail(`${w.id}: task tidak valid`);
-  if (w.visual) for (const row of w.visual.data) for (const s of w.visual.series) if (typeof row[s] !== 'number') fail(`${w.id}: data ${s} kosong`);
+  if (!LEVELS[w.level]) fail(`${w.id}: level tidak valid`);
+  if (!w.objectives?.length) fail(`${w.id}: objectives kosong`);
+  if (!w.prompt || !w.timeMin || !w.minWords) fail(`${w.id}: prompt/timeMin/minWords kosong`);
+  const expected = w.task === 'task2' ? 'task2' : w.module === 'general' ? 'task1_general' : 'task1_academic';
+  if (w.checklist !== expected) fail(`${w.id}: checklist harus ${expected}`);
+  if (w.module === 'general' && w.task === 'task1') {
+    if (w.bulletPoints?.length !== 3) fail(`${w.id}: surat GT perlu 3 bullet point`);
+    if (!['formal', 'semi_formal', 'informal'].includes(w.tone)) fail(`${w.id}: tone tidak valid`);
+  }
+  if (w.task === 'task1' && w.module === 'academic' && !w.visual) fail(`${w.id}: Task 1 Academic perlu visual`);
+  const v = w.visual;
+  if (v) {
+    if (!VISUAL_KINDS.includes(v.kind)) fail(`${w.id}: visual.kind "${v.kind}" tidak dikenal`);
+    if (v.kind === 'line' || v.kind === 'bar') {
+      for (const row of v.data) for (const s of v.series) if (typeof row[s] !== 'number') fail(`${w.id}: data ${s} kosong`);
+      if (v.series.length > 5) fail(`${w.id}: maksimal 5 seri`);
+    }
+    if (v.kind === 'pie') for (const c of v.charts) {
+      if (c.values.length !== v.categories.length) fail(`${w.id}: pie ${c.label} jumlah nilai ≠ kategori`);
+      if (c.values.reduce((a, b) => a + b, 0) !== 100) fail(`${w.id}: pie ${c.label} tidak berjumlah 100`);
+    }
+    if (v.kind === 'table') for (const r of v.rows) if (r.length !== v.head.length) fail(`${w.id}: baris tabel tidak sepanjang header`);
+    if (v.kind === 'process' && !(v.steps?.length >= 3)) fail(`${w.id}: process perlu ≥3 langkah`);
+    if (v.kind === 'map') for (const img of v.images) {
+      if (!img.alt) fail(`${w.id}: peta tanpa alt`);
+      if (!existsSync(new URL(`../public/${img.src}`, import.meta.url))) fail(`${w.id}: file ${img.src} tidak ada`);
+    }
+  }
+  if (w.modelAnswer) {
+    const words = wordCount(w.modelAnswer.paragraphs.join('\n\n'));
+    if (words < w.minWords) fail(`${w.id}: model answer hanya ${words} kata (< ${w.minWords})`);
+    if (!w.modelAnswer.whyBand) fail(`${w.id}: whyBand kosong`);
+    const hits = checkGrammar(w.modelAnswer.paragraphs.join('\n\n'), grammarRules);
+    if (hits.length) fail(`${w.id}: model answer memicu ${hits.map((h) => `${h.rule.id} "${h.match}"`).join(', ')}`);
+  }
 }
-for (const r of grammarRules) { try { new RegExp(r.pattern, r.flags); } catch { fail(`${r.id}: regex rusak`); } }
+for (const r of grammarRules) {
+  uniq(r.id, 'grammar-rule');
+  try { new RegExp(r.pattern, r.flags); } catch { fail(`${r.id}: regex rusak`); continue; }
+  if (r.moduleRef && !grammarModules.some((m) => m.id === r.moduleRef)) fail(`${r.id}: moduleRef ${r.moduleRef} tidak ada`);
+  if (!checkGrammar(r.examples.bad, [r]).length) fail(`${r.id}: contoh salah tidak terdeteksi`);
+  const good = checkGrammar(r.examples.good, grammarRules);
+  if (good.length) fail(`${r.id}: contoh benar memicu ${good.map((h) => h.rule.id).join(', ')}`);
+}
 
 // Speaking: semua referensi harus ada
 const spIds = new Set([...speakingTopics.part1, ...speakingTopics.part2, ...speakingTopics.part3].map((x) => x.id));
@@ -146,3 +206,33 @@ assert.equal(overallBand({ listening: 7, reading: 7, writing: 6.5, speaking: 6.5
 assert.equal(overallBand({ listening: 6, reading: 6, writing: 6, speaking: 6.5 }), 6); // 6.125 → 6
 
 console.log('✓ Uji penilaian lulus (skor mentah, band, batas kata, alias TFNG, mcq_multi, overall band)');
+
+// ── Uji analisis Writing ──
+{
+  const t2 = writingTopics.find((w) => w.id === 'W-T2-001');
+  const model = t2.modelAnswer.paragraphs.join('\n\n');
+  const a = analyzeWriting(model, t2, grammarRules);
+  assert.ok(a.auto.words.ok && a.auto.paragraphs.ok && a.auto.linking.ok && a.auto.grammar.ok, 'model answer lolos cek otomatis');
+  const all = Object.fromEntries(Object.entries(writingChecklists.task2).flatMap(([c, items]) => items.map((i) => [`${c}.${i.id}`, true])));
+  const full = estimateBands(resolveChecklist(writingChecklists.task2, a, all), { words: a.words, minWords: 250 });
+  assert.equal(full.overall, 8, 'semua centang = 8 (batas atas estimasi)');
+  const none = estimateBands(resolveChecklist(writingChecklists.task2, a, {}), { words: a.words, minWords: 250 });
+  assert.ok(none.overall < full.overall && none.overall >= 4);
+  const noAll = { ...all, 'TR.all': false };
+  assert.equal(estimateBands(resolveChecklist(writingChecklists.task2, a, noAll), { words: a.words, minWords: 250 }).criteria.TR, 5, 'cap 5 bila tidak semua bagian dijawab');
+  const short = analyzeWriting('People is busy. Because traffic.', t2, grammarRules);
+  assert.equal(short.words, 5);
+  assert.deepEqual(short.grammar.map((h) => h.rule.id), ['GR-001', 'GR-011']);
+  assert.equal(estimateBands(resolveChecklist(writingChecklists.task2, short, all), { words: short.words, minWords: 250 }).overall, 4, 'teks sangat pendek dibatasi band 4');
+  const t1 = writingTopics.find((w) => w.id === 'W-T1-A-001');
+  assert.ok(analyzeWriting(t1.modelAnswer.paragraphs.join('\n\n'), t1, grammarRules).auto.overview.ok, 'overview terdeteksi');
+  assert.ok(!analyzeWriting('The graph shows recycling rates.', t1, grammarRules).auto.overview.ok);
+  for (const g of writingTopics.filter((w) => w.tone && w.modelAnswer)) {
+    const tone = checkLetterTone(g.modelAnswer.paragraphs.join('\n'), g);
+    assert.ok(tone.ok, `${g.id}: model answer lolos cek nada (${tone.issues.join('; ')})`);
+  }
+  const formal = writingTopics.find((w) => w.tone === 'formal');
+  assert.ok(!checkLetterTone('Dear Sir or Madam,\nI can\'t wait, I\'m happy.\nBest wishes,\nAndi', formal).ok, 'penutup informal di surat formal ditandai');
+  assert.equal(wordCount('In 2024, 52% of waste — £32 per tonne.'), 8);
+}
+console.log('✓ Uji analisis Writing lulus (cek otomatis, cap band, nada surat, word count)');
