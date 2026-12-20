@@ -1,0 +1,318 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, Send, RotateCcw, Target, Lock, CheckCircle2, XCircle, AlertTriangle, Lightbulb, ChevronDown, ChevronUp, Award, Save, PencilLine } from 'lucide-react'
+import { WRITING_CRITERIA } from '../../data/schema'
+import { writingChecklists, grammarRules } from '../../data/writingTopics'
+import { analyzeWriting, resolveChecklist, estimateBands, wordCount } from '../../utils/writing'
+import { bandLabel } from '../../utils/scoring'
+import { addAttempt, getWritingEntry, saveWritingDraft, saveWritingSubmission } from '../../utils/storage'
+import LevelBadge from '../LevelBadge'
+import Timer from '../Timer'
+import WritingVisual from './WritingVisual'
+
+const TASK_LABEL = { task1: 'Task 1', task2: 'Task 2' }
+const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 'Academic & General' }
+const TONE_LABEL = { formal: 'Formal', semi_formal: 'Semi-formal', informal: 'Informal' }
+
+function Collapsible({ title, icon: Icon, children, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen)
+  return (
+    <div className="rounded-xl border border-slate-200 dark:border-slate-700">
+      <button type="button" className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm font-semibold" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        <Icon size={16} className="text-brand-600" /> {title}
+        {open ? <ChevronUp size={16} className="ml-auto" /> : <ChevronDown size={16} className="ml-auto" />}
+      </button>
+      {open && <div className="border-t border-slate-200 px-3 py-2 text-sm dark:border-slate-700">{children}</div>}
+    </div>
+  )
+}
+
+function Prompt({ topic }) {
+  return (
+    <div className="space-y-3">
+      <div className="rounded-xl border-l-4 border-brand-500 bg-brand-50/60 p-4 text-sm leading-relaxed dark:bg-slate-800/50">
+        <p>{topic.prompt}</p>
+        {topic.bulletPoints && (
+          <>
+            <p className="mt-2">In your letter:</p>
+            <ul className="list-disc pl-6">{topic.bulletPoints.map((b) => <li key={b}>{b}</li>)}</ul>
+          </>
+        )}
+        <p className="mt-2 font-medium">
+          Write at least {topic.minWords} words.
+          {topic.tone && <> You do NOT need to write any addresses. Begin your letter as follows: <em>Dear …,</em></>}
+        </p>
+      </div>
+      {topic.visual && <WritingVisual visual={topic.visual} />}
+      {topic.planningHints && (
+        <Collapsible title="Panduan perencanaan" icon={Lightbulb} defaultOpen={topic.level === 'beginner'}>
+          <ol className="list-decimal space-y-0.5 pl-5">{topic.planningHints.map((h) => <li key={h}>{h}</li>)}</ol>
+        </Collapsible>
+      )}
+      {topic.usefulLanguage && (
+        <Collapsible title="Bahasa yang berguna" icon={PencilLine}>
+          <div className="flex flex-wrap gap-1.5">{topic.usefulLanguage.map((u) => <span key={u} className="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">{u}</span>)}</div>
+          {topic.tone && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Nada: {TONE_LABEL[topic.tone]} · contoh salam <em>{topic.salutation}</em> · penutup <em>{topic.signOff}</em></p>}
+        </Collapsible>
+      )}
+    </div>
+  )
+}
+
+function snippet(text, index, len) {
+  const start = Math.max(0, index - 30)
+  const end = Math.min(text.length, index + len + 30)
+  return { before: (start > 0 ? '…' : '') + text.slice(start, index), hit: text.slice(index, index + len), after: text.slice(index + len, end) + (end < text.length ? '…' : '') }
+}
+
+function AnalysisPanel({ analysis, text }) {
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-3 gap-2 text-center">
+        {[['Kata', analysis.words], ['Paragraf', analysis.paragraphs], ['Kalimat', analysis.sentences]].map(([l, v]) => (
+          <div key={l} className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60"><p className="text-lg font-bold tabular-nums">{v}</p><p className="text-xs text-slate-500 dark:text-slate-400">{l}</p></div>
+        ))}
+      </div>
+      <div>
+        <p className="mb-1 text-sm font-semibold">Penghubung yang dipakai ({analysis.linkers.length})</p>
+        {analysis.linkers.length ? (
+          <div className="flex flex-wrap gap-1">{analysis.linkers.map((l) => <span key={l} className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">{l}</span>)}</div>
+        ) : <p className="text-sm text-slate-500">Belum ada. Coba However, In addition, For example, Overall …</p>}
+      </div>
+      {analysis.tone && !analysis.tone.ok && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-500/30 dark:bg-amber-500/10">
+          <p className="mb-1 flex items-center gap-1.5 font-semibold text-amber-800 dark:text-amber-200"><AlertTriangle size={16} /> Nada surat</p>
+          <ul className="list-disc pl-5">{analysis.tone.issues.map((i) => <li key={i}>{i}</li>)}</ul>
+        </div>
+      )}
+      <div>
+        <p className="mb-1 text-sm font-semibold">Grammar checker ({analysis.grammar.length} temuan)</p>
+        {analysis.grammar.length === 0 ? (
+          <p className="text-sm text-emerald-700 dark:text-emerald-300">Tidak ada kesalahan umum yang terdeteksi. Pemeriksa ini berbasis aturan sederhana, jadi tetap baca ulang tulisan Anda.</p>
+        ) : (
+          <ul className="space-y-2">
+            {analysis.grammar.map((h, i) => {
+              const s = snippet(text, text.indexOf(h.match, h.index), h.match.length)
+              return (
+                <li key={`${h.rule.id}-${i}`} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700">
+                  <p className="text-slate-600 dark:text-slate-300">{s.before}<mark className="rounded bg-rose-100 px-0.5 text-rose-800 dark:bg-rose-500/25 dark:text-rose-100">{s.hit}</mark>{s.after}</p>
+                  <p className="mt-1 font-medium">{h.rule.message}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Saran: {h.rule.suggestion} · Contoh benar: <em>{h.rule.examples.good}</em>
+                    {h.rule.moduleRef && <> · <Link to={`/grammar/${h.rule.moduleRef}`} className="text-brand-700 underline dark:text-brand-200">Pelajari modul {h.rule.moduleRef}</Link></>}
+                  </p>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Checklist({ resolved, analysis, manual, onToggle, locked }) {
+  return (
+    <div className="space-y-3">
+      {Object.entries(resolved).map(([crit, items]) => (
+        <fieldset key={crit} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+          <legend className="px-1 text-sm font-semibold">{WRITING_CRITERIA[crit].label} ({crit})</legend>
+          <ul className="space-y-1.5">
+            {items.map((it) => {
+              const key = `${crit}.${it.id}`
+              return (
+                <li key={key}>
+                  {it.auto ? (
+                    <div className="flex items-start gap-2 text-sm">
+                      {it.checked ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" /> : <XCircle size={18} className="mt-0.5 shrink-0 text-rose-600" />}
+                      <span>{it.text} <span className="text-xs text-slate-500 dark:text-slate-400"><Lock size={11} className="inline" /> otomatis: {analysis.auto[it.auto].detail}</span>
+                        {it.cap && !it.checked && <span className="ml-1 text-xs font-medium text-rose-700 dark:text-rose-300">(band kriteria maks. {it.cap})</span>}</span>
+                    </div>
+                  ) : (
+                    <label className="flex cursor-pointer items-start gap-2 text-sm">
+                      <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(manual[key])} disabled={locked} onChange={() => onToggle(key)} />
+                      <span>{it.text}{it.cap && !it.checked && <span className="ml-1 text-xs font-medium text-rose-700 dark:text-rose-300">(bila tidak, maks. {it.cap})</span>}</span>
+                    </label>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </fieldset>
+      ))}
+    </div>
+  )
+}
+
+function Result({ bands, topic, text }) {
+  const [showModel, setShowModel] = useState(true)
+  return (
+    <div className="space-y-4">
+      <div className="card space-y-3">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white">
+            <div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{bands.overall.toFixed(1)}</p></div>
+          </div>
+          <div>
+            <p className="text-lg font-semibold">Estimasi band {TASK_LABEL[topic.task]}: {bands.overall.toFixed(1)} · {bandLabel(bands.overall)}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">Estimasi dari cek otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.</p>
+            {wordCount(text) < topic.minWords * 0.5 && <p className="mt-1 text-sm font-medium text-rose-700 dark:text-rose-300">Jawaban kurang dari setengah batas minimum ({topic.minWords} kata), jadi semua kriteria dibatasi band 4.</p>}
+          </div>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-4">
+          {Object.entries(bands.criteria).map(([c, b]) => (
+            <div key={c} className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <p className="text-xs text-slate-500 dark:text-slate-400">{WRITING_CRITERIA[c].label}</p>
+              <p className="text-xl font-bold tabular-nums">{b.toFixed(1)}</p>
+              <div className="mt-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${(b / 9) * 100}%` }} /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="card">
+          <p className="mb-2 font-semibold">Jawaban Anda ({wordCount(text)} kata)</p>
+          <div className="whitespace-pre-wrap text-sm leading-relaxed">{text}</div>
+        </div>
+        <div className="card">
+          <button type="button" className="mb-2 flex w-full items-center gap-2 text-left font-semibold" onClick={() => setShowModel((s) => !s)} aria-expanded={showModel}>
+            Model answer {topic.modelAnswer && <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">contoh band {topic.modelAnswer.band}</span>}
+            {showModel ? <ChevronUp size={16} className="ml-auto" /> : <ChevronDown size={16} className="ml-auto" />}
+          </button>
+          {showModel && (topic.modelAnswer ? (
+            <>
+              <div className="space-y-2 text-sm leading-relaxed">{topic.modelAnswer.paragraphs.map((p) => <p key={p} className="whitespace-pre-line">{p}</p>)}</div>
+              <p className="mt-3 rounded-xl bg-brand-50/70 p-3 text-sm dark:bg-slate-800/60"><strong>Mengapa band {topic.modelAnswer.band}?</strong> {topic.modelAnswer.whyBand}</p>
+            </>
+          ) : <p className="text-sm text-slate-500">Topik ini belum punya model answer. Bandingkan jawaban Anda dengan checklist di atas dan materi Writing.</p>)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Editor Writing: tulis → periksa (cek otomatis + checklist) → estimasi band + model answer. */
+export default function WritingEditor({ topic }) {
+  const [text, setText] = useState(() => getWritingEntry(topic.id).draft ?? '')
+  const [stage, setStage] = useState('write') // write | review | done
+  const [manual, setManual] = useState({})
+  const [timeUp, setTimeUp] = useState(false)
+  const [savedAt, setSavedAt] = useState(null)
+  const [bands, setBands] = useState(null)
+  const submittingRef = useRef(false)
+  const startRef = useRef(0)
+  useEffect(() => { startRef.current = Date.now() }, [])
+
+  // Autosave draf (debounce) selama menulis
+  useEffect(() => {
+    if (stage !== 'write') return
+    const id = setTimeout(() => {
+      if (text === (getWritingEntry(topic.id).draft ?? '')) return
+      saveWritingDraft(topic.id, text)
+      setSavedAt(new Date())
+    }, 800)
+    return () => clearTimeout(id)
+  }, [text, stage, topic.id])
+
+  const words = wordCount(text)
+  const checklist = writingChecklists[topic.checklist]
+  const analysis = useMemo(() => (stage === 'write' ? null : analyzeWriting(text, topic, grammarRules)), [stage, text, topic])
+  const resolved = analysis ? resolveChecklist(checklist, analysis, manual) : null
+
+  const submit = () => {
+    if (submittingRef.current || stage !== 'review') return
+    submittingRef.current = true
+    const result = estimateBands(resolved, { words: analysis.words, minWords: topic.minWords })
+    setBands(result)
+    saveWritingSubmission(topic.id, { text, bands: result })
+    addAttempt({
+      skill: 'writing', module: `${TASK_LABEL[topic.task]} · ${topic.title}`, testId: topic.id, mode: topic.task,
+      band: result.overall, criteria: result.criteria, words: analysis.words, durationSec: Math.round((Date.now() - startRef.current) / 1000),
+    })
+    setStage('done')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const restart = () => {
+    submittingRef.current = false
+    setManual({}); setBands(null); setTimeUp(false); setStage('write')
+  }
+
+  const pct = Math.min(100, (words / topic.minWords) * 100)
+  return (
+    <div className="space-y-4">
+      <Link to="/writing" className="btn-ghost -ml-2 px-2"><ArrowLeft size={16} /> Kembali ke Writing</Link>
+      <div className="card space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <LevelBadge level={topic.level} showBand />
+          <span className="badge bg-brand-600 text-white">{TASK_LABEL[topic.task]} · {MODULE_LABEL[topic.module]}</span>
+          {topic.tone && <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{TONE_LABEL[topic.tone]}</span>}
+        </div>
+        <h1 className="text-xl font-bold">{topic.title}</h1>
+        <div>
+          <p className="mb-1 flex items-center gap-2 text-sm font-semibold"><Target size={16} className="text-brand-600" /> Tujuan pembelajaran</p>
+          <ul className="list-disc space-y-0.5 pl-6 text-sm">{topic.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+        </div>
+      </div>
+
+      {stage === 'done' && bands ? (
+        <>
+          <Result bands={bands} topic={topic} text={text} />
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn-primary" onClick={restart}><RotateCcw size={16} /> Perbaiki dan nilai ulang</button>
+            <Link to="/writing" className="btn-ghost">Pilih topik lain</Link>
+          </div>
+        </>
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="card"><Prompt topic={topic} /></div>
+
+          <div className="space-y-4">
+            <div className="card space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Timer seconds={topic.timeMin * 60} autoStart compact stopped={stage !== 'write'} onComplete={() => { setTimeUp(true); setStage('review') }} />
+                <span className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
+                  <Save size={13} /> {savedAt ? `Draf tersimpan ${savedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}` : 'Draf disimpan otomatis'}
+                </span>
+              </div>
+              {timeUp && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">Waktu habis. Jawaban dikunci; lanjutkan ke penilaian.</p>}
+              <label htmlFor="essay" className="sr-only">Jawaban</label>
+              <textarea id="essay" value={text} onChange={(e) => setText(e.target.value)} readOnly={stage !== 'write'} spellCheck={false}
+                placeholder={topic.tone ? `${topic.salutation}\n\n…` : 'Tulis jawaban Anda di sini. Pisahkan paragraf dengan satu baris kosong.'}
+                className="min-h-[420px] w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-sm leading-relaxed focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 read-only:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:read-only:bg-slate-800/60" />
+              <div>
+                <div className="flex justify-between text-xs">
+                  <span className={words >= topic.minWords ? 'font-medium text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-300'}>{words} kata</span>
+                  <span className="text-slate-500 dark:text-slate-400">minimal {topic.minWords}</span>
+                </div>
+                <div className="mt-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700" role="progressbar" aria-valuemin={0} aria-valuemax={topic.minWords} aria-valuenow={Math.min(words, topic.minWords)} aria-label="Jumlah kata">
+                  <div className={`h-1.5 rounded-full ${words >= topic.minWords ? 'bg-emerald-600' : 'bg-brand-600'}`} style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+              {stage === 'write' && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" className="btn-primary" disabled={words < 20} onClick={() => setStage('review')}><CheckCircle2 size={16} /> Periksa jawaban</button>
+                  {words < 20 && <span className="text-xs text-slate-500">Tulis minimal 20 kata untuk diperiksa.</span>}
+                </div>
+              )}
+            </div>
+
+            {stage === 'review' && analysis && (
+              <>
+                <div className="card"><p className="mb-3 font-semibold">1. Cek otomatis</p><AnalysisPanel analysis={analysis} text={text} /></div>
+                <div className="card">
+                  <p className="mb-1 font-semibold">2. Penilaian diri (4 kriteria)</p>
+                  <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">Centang hanya yang benar-benar terpenuhi. Item bergembok dinilai otomatis.</p>
+                  <Checklist resolved={resolved} analysis={analysis} manual={manual} onToggle={(k) => setManual((m) => ({ ...m, [k]: !m[k] }))} />
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button type="button" className="btn-primary" onClick={submit}><Send size={16} /> Lihat estimasi band</button>
+                    {!timeUp && <button type="button" className="btn-ghost" onClick={() => setStage('write')}><PencilLine size={16} /> Kembali mengedit</button>}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

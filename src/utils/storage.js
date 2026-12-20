@@ -31,6 +31,8 @@ const defaultState = () => ({
   lessons: {},
   // Status flashcard kosakata: { [wordId]: { known, reviews, updatedAt } }
   vocab: {},
+  // Writing: draf & kiriman terakhir per topik: { [topicId]: { draft, draftAt, last: { text, bands, date } } }
+  writing: {},
 })
 
 const isBrowser = typeof window !== 'undefined' && !!window.localStorage
@@ -49,6 +51,7 @@ function read() {
       settings: { ...base.settings, ...parsed.settings },
       lessons: parsed.lessons ?? {},
       vocab: parsed.vocab ?? {},
+      writing: parsed.writing ?? {},
     }
   } catch (err) {
     console.warn('[storage] Data rusak, memakai data awal.', err)
@@ -164,6 +167,22 @@ export function setWordKnown(wordId, known) {
       studyDays: withStudyDay(s),
     }
   })
+}
+
+/* ---------- Writing ---------- */
+export const getWritingEntry = (topicId) => read().writing[topicId] ?? {}
+export function saveWritingDraft(topicId, draft) {
+  return updateState((s) => ({
+    ...s,
+    writing: { ...s.writing, [topicId]: { ...s.writing[topicId], draft, draftAt: new Date().toISOString() } },
+  }))
+}
+/** Simpan kiriman terakhir dan kosongkan draf. */
+export function saveWritingSubmission(topicId, last) {
+  return updateState((s) => ({
+    ...s,
+    writing: { ...s.writing, [topicId]: { last: { ...last, date: new Date().toISOString() } } },
+  }))
 }
 
 /* ---------- Streak belajar ---------- */
