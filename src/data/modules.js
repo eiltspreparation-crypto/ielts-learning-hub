@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard, Headphones, BookOpen, PenLine, Mic, SpellCheck, Library, Timer, TrendingUp, Settings,
+  LayoutDashboard, Headphones, BookOpen, PenLine, Mic, SpellCheck, Library, Timer, TrendingUp, Settings, GraduationCap,
 } from 'lucide-react'
 
 /** Satu sumber data untuk menu sidebar, judul halaman, dan kartu dashboard. */
@@ -22,6 +22,8 @@ export const MODULES = [
     description: 'Simulasi ujian lengkap dengan batas waktu resmi.' },
   { path: '/progress', key: 'progress', label: 'Progress', icon: TrendingUp, group: 'exam', color: 'fuchsia', stage: 7,
     description: 'Riwayat latihan, grafik, dan rekomendasi materi.' },
+  { path: '/review', key: 'review', label: 'Penilaian Guru', icon: GraduationCap, group: 'other',
+    description: 'Kirim tulisan ke guru lewat tautan dan terima nilainya kembali.' },
   { path: '/settings', key: 'settings', label: 'Pengaturan', icon: Settings, group: 'other',
     description: 'Profil, target band, backup dan reset data.' },
 ]

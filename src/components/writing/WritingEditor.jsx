@@ -9,6 +9,8 @@ import { addAttempt, getWritingEntry, saveWritingDraft, saveWritingSubmission } 
 import LevelBadge from '../LevelBadge'
 import Timer from '../Timer'
 import WritingVisual from './WritingVisual'
+import TeacherRequest from '../review/TeacherRequest'
+import AiFeedbackPanel from './AiFeedbackPanel'
 
 const TASK_LABEL = { task1: 'Task 1', task2: 'Task 2' }
 const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 'Academic & General' }
@@ -27,7 +29,7 @@ function Collapsible({ title, icon: Icon, children, defaultOpen = false }) {
   )
 }
 
-function Prompt({ topic }) {
+export function Prompt({ topic }) {
   return (
     <div className="space-y-3">
       <div className="rounded-xl border-l-4 border-brand-500 bg-brand-50/60 p-4 text-sm leading-relaxed dark:bg-slate-800/50">
@@ -65,7 +67,7 @@ function snippet(text, index, len) {
   return { before: (start > 0 ? '…' : '') + text.slice(start, index), hit: text.slice(index, index + len), after: text.slice(index + len, end) + (end < text.length ? '…' : '') }
 }
 
-function AnalysisPanel({ analysis, text }) {
+export function AnalysisPanel({ analysis, text }) {
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-3 gap-2 text-center">
@@ -258,6 +260,8 @@ export default function WritingEditor({ topic, onComplete }) {
       {stage === 'done' && bands ? (
         <>
           <Result bands={bands} topic={topic} text={text} />
+          <AiFeedbackPanel topic={topic} text={text} words={wordCount(text)} />
+          <TeacherRequest topic={topic} text={text} selfBands={bands} />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary" onClick={restart}><RotateCcw size={16} /> Perbaiki dan nilai ulang</button>
             <Link to="/writing" className="btn-ghost">Pilih topik lain</Link>

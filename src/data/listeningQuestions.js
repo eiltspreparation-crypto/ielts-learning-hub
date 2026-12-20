@@ -8,6 +8,7 @@
 import listeningT2 from './fulltests/listening-t2.js';
 import listeningT3 from './fulltests/listening-t3.js';
 import listeningT4 from './fulltests/listening-t4.js';
+import listeningT5 from './fulltests/listening-t5.js';
 
 export const listeningTests = [
   {
@@ -391,6 +392,6 @@ export const listeningTests = [
   },
 ];
 
-listeningTests.push(listeningT2, listeningT3, listeningT4);
+listeningTests.push(listeningT2, listeningT3, listeningT4, listeningT5);
 
 export default listeningTests;

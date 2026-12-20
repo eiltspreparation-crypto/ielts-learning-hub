@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play, Square, Volume2, AlertCircle } from 'lucide-react'
 import { canSpeak } from '../../utils/speech'
+import { assignVoices, hasNaturalVoice } from '../../utils/voices'
 
 const BASE = import.meta.env.BASE_URL
+const ACCENT_LABEL = { 'en-GB': 'British', 'en-AU': 'Australia', 'en-US': 'Amerika', 'en-CA': 'Kanada', 'en-IE': 'Irlandia', 'en-NZ': 'Selandia Baru', 'en-IN': 'India', 'en-ZA': 'Afrika Selatan' }
 
 /** Cek apakah file MP3 benar-benar ada (bukan halaman fallback HTML). */
 async function audioExists(src) {
@@ -14,23 +16,17 @@ async function audioExists(src) {
   }
 }
 
-function pickVoices() {
-  const all = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'))
-  const gb = all.filter((v) => v.lang === 'en-GB')
-  const others = all.filter((v) => v.lang !== 'en-GB')
-  return [...gb, ...others]
-}
-
 /**
  * Pemutar audio Listening.
  * - Bila file MP3 tersedia di public/, diputar dengan <audio>.
  * - Bila tidak, transkrip dibacakan dengan Web Speech API (gratis, suara berbeda per pembicara).
  * Props: src (path MP3 relatif public), transcript [{speaker, text}], onLine(index) untuk menyorot baris.
  */
-export default function AudioPlayer({ src, transcript = [], onLine }) {
+export default function AudioPlayer({ src, transcript = [], onLine, voiceHints }) {
   const [mode, setMode] = useState(src ? 'checking' : 'tts')
   const [playing, setPlaying] = useState(false)
   const [line, setLine] = useState(-1)
+  const [accent, setAccent] = useState('')
   const timerRef = useRef(null)
   const stopRef = useRef(false)
 
@@ -60,9 +56,9 @@ export default function AudioPlayer({ src, transcript = [], onLine }) {
     const synth = window.speechSynthesis
     synth.cancel()
     stopRef.current = false
-    const voices = pickVoices()
     const speakers = [...new Set(transcript.map((t) => t.speaker))]
-    const voiceFor = (speaker) => (voices.length ? voices[speakers.indexOf(speaker) % voices.length] : null)
+    const assigned = assignVoices(speakers, synth.getVoices(), voiceHints)
+    const voiceFor = (speaker) => assigned[speaker]
     setPlaying(true)
     const sayLine = (i) => {
       if (stopRef.current) return
@@ -83,6 +79,7 @@ export default function AudioPlayer({ src, transcript = [], onLine }) {
         u.voice = v
         u.lang = v.lang
       }
+      setAccent(`${t.speaker} · ${ACCENT_LABEL[u.lang.replace('_', '-')] ?? u.lang}`)
       // jeda singkat antarbaris; lebih panjang setelah instruksi narator (waktu membaca soal)
       u.onend = () => {
         timerRef.current = setTimeout(() => sayLine(i + 1), t.speaker === 'Narrator' ? 2500 : 400)
@@ -118,8 +115,11 @@ export default function AudioPlayer({ src, transcript = [], onLine }) {
       )}
       <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
         <Volume2 size={14} />
-        {playing ? `Baris ${line + 1} dari ${transcript.length}` : 'Audio dibacakan suara browser (Web Speech API).'}
+        {playing ? `Baris ${line + 1} dari ${transcript.length} · ${accent}` : 'Audio dibacakan suara browser dengan aksen berbeda per pembicara.'}
       </span>
+      {!playing && !hasNaturalVoice(window.speechSynthesis.getVoices()) && (
+        <span className="w-full text-xs text-slate-500 dark:text-slate-400">Suara terdengar kaku? Buka aplikasi di Microsoft Edge atau Chrome desktop untuk suara neural yang lebih alami (gratis).</span>
+      )}
     </div>
   )
 }

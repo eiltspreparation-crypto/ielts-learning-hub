@@ -1,9 +1,9 @@
 import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
-import { Target, CalendarDays, Flame, CheckCircle2, ArrowRight, Sparkles, Award } from 'lucide-react'
+import { Target, CalendarDays, Flame, CheckCircle2, ArrowRight, Sparkles, Award, ShieldAlert, Download } from 'lucide-react'
 import { useAppState } from '../hooks/useAppState'
 import { MODULES, COLOR_CLASSES } from '../data/modules'
-import { getLatestBands, getStreak } from '../utils/storage'
+import { getLatestBands, getStreak, needsBackupReminder, downloadBackup, snoozeBackupReminder, daysSinceBackup } from '../utils/storage'
 import { partialBand, overallBand, bandLabel } from '../utils/scoring'
 import { daysUntil } from '../utils/timer'
 import { grammarModules } from '../data/grammar'
@@ -70,8 +70,24 @@ export default function Dashboard() {
   const skillModules = MODULES.filter((m) => m.group === 'skills')
   const otherModules = MODULES.filter((m) => m.group === 'foundation' || m.group === 'exam')
 
+  const backupDue = needsBackupReminder(state)
+  const sinceBackup = daysSinceBackup()
+
   return (
     <div className="space-y-6">
+      {backupDue && (
+        <div role="status" className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100 sm:flex-row sm:items-center">
+          <ShieldAlert size={22} className="shrink-0" />
+          <p className="flex-1 text-sm">
+            <strong>Amankan progres Anda.</strong> Data hanya tersimpan di browser ini{sinceBackup === null ? ' dan belum pernah di-backup' : `, backup terakhir ${sinceBackup} hari lalu`}.
+            Unduh file backup lalu simpan di Google Drive atau email agar tidak hilang saat cache dihapus atau ganti HP.
+          </p>
+          <div className="flex gap-2">
+            <button type="button" className="btn-primary" onClick={downloadBackup}><Download size={16} /> Unduh backup</button>
+            <button type="button" className="btn-ghost" onClick={() => snoozeBackupReminder(3)}>Nanti</button>
+          </div>
+        </div>
+      )}
       {/* Sambutan */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-sky-500 p-6 text-white sm:p-8">
         <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10" aria-hidden="true" />

@@ -1,12 +1,15 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Download, Upload, Trash2, Save, FlaskConical } from 'lucide-react'
 import { useAppState } from '../hooks/useAppState'
-import { saveProfile, exportData, importData, resetAll, addAttempt } from '../utils/storage'
+import AiSettings from '../components/settings/AiSettings'
+import { saveProfile, importData, resetAll, addAttempt, downloadBackup, requestPersistentStorage } from '../utils/storage'
 
 const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
 
 export default function Settings() {
-  const { profile } = useAppState()
+  const { profile, settings } = useAppState()
+  const [persisted, setPersisted] = useState(null)
+  useEffect(() => { requestPersistentStorage().then(setPersisted) }, [])
   const [form, setForm] = useState(profile)
   const [msg, setMsg] = useState('')
   const fileRef = useRef(null)
@@ -21,12 +24,8 @@ export default function Settings() {
   }
 
   const onExport = () => {
-    const blob = new Blob([exportData()], { type: 'application/json' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `ielts-hub-backup-${new Date().toISOString().slice(0, 10)}.json`
-    a.click()
-    URL.revokeObjectURL(a.href)
+    downloadBackup()
+    flash('Backup diunduh. Simpan file ini di Google Drive, email, atau flashdisk.')
   }
 
   const onImport = async (e) => {
@@ -102,11 +101,18 @@ export default function Settings() {
         <button className="btn-primary"><Save size={16} /> Simpan profil</button>
       </form>
 
+      <AiSettings />
+
       <div className="card space-y-3">
         <h2 className="font-semibold">Data & backup</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Semua progres tersimpan di LocalStorage browser ini. Unduh backup secara berkala agar data tidak hilang saat cache dibersihkan atau pindah perangkat.
         </p>
+        <ul className="list-disc space-y-0.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
+          <li>Backup terakhir: <strong>{settings.lastBackupAt ? new Date(settings.lastBackupAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : 'belum pernah'}</strong></li>
+          <li>Penyimpanan permanen: {persisted === true ? 'aktif (browser tidak akan menghapus data secara otomatis)' : persisted === false ? 'belum diizinkan browser; tetap rutin unduh backup' : 'tidak didukung browser ini'}</li>
+          <li>Pindah perangkat: unduh backup di perangkat lama, kirim filenya (mis. lewat Google Drive atau WhatsApp), lalu tekan <em>Pulihkan backup</em> di perangkat baru.</li>
+        </ul>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-primary" onClick={onExport}><Download size={16} /> Unduh backup</button>
           <button type="button" className="btn border border-slate-300 dark:border-slate-700" onClick={() => fileRef.current?.click()}><Upload size={16} /> Pulihkan backup</button>

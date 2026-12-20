@@ -21,6 +21,10 @@ const defaultState = () => ({
   },
   settings: {
     theme: 'light', // 'light' | 'dark'
+    lastBackupAt: null, // ISO, diisi saat backup diunduh
+    backupSnoozeUntil: null, // ISO, pengingat backup disembunyikan sampai tanggal ini
+    // AI Feedback: provider 'auto' | 'chrome' | 'gemini' | 'off'. API key TIDAK disimpan di sini.
+    ai: { provider: 'auto', model: 'gemini-flash-latest', language: 'id' },
   },
   // Riwayat latihan: { id, skill, module, score, total, band, durationSec, date }
   attempts: [],
@@ -37,6 +41,10 @@ const defaultState = () => ({
   mocks: [],
   // Sesi mock test yang sedang berjalan (agar bisa dilanjutkan): { mockId, examType, results, startedAt } | null
   mockSession: null,
+  // Permintaan penilaian guru yang sudah dikirim: { [rid]: { topicId, words, sentAt } }
+  reviewRequests: {},
+  // Penilaian guru yang sudah diterima: [{ rid, topicId, bands, overall, comments, reviewer, reviewedAt, savedAt }]
+  teacherReviews: [],
 })
 
 const isBrowser = typeof window !== 'undefined' && !!window.localStorage
@@ -52,12 +60,14 @@ function read() {
       ...base,
       ...parsed,
       profile: { ...base.profile, ...parsed.profile },
-      settings: { ...base.settings, ...parsed.settings },
+      settings: { ...base.settings, ...parsed.settings, ai: { ...base.settings.ai, ...parsed.settings?.ai } },
       lessons: parsed.lessons ?? {},
       vocab: parsed.vocab ?? {},
       writing: parsed.writing ?? {},
       mocks: parsed.mocks ?? [],
       mockSession: parsed.mockSession ?? null,
+      reviewRequests: parsed.reviewRequests ?? {},
+      teacherReviews: parsed.teacherReviews ?? [],
     }
   } catch (err) {
     console.warn('[storage] Data rusak, memakai data awal.', err)
@@ -191,6 +201,14 @@ export function saveWritingSubmission(topicId, last) {
   }))
 }
 
+/** Simpan umpan balik AI untuk kiriman terakhir topik ini. */
+export function saveWritingAi(topicId, ai) {
+  return updateState((s) => {
+    const entry = s.writing[topicId] ?? {}
+    return { ...s, writing: { ...s.writing, [topicId]: { ...entry, last: { ...entry.last, ai } } } }
+  })
+}
+
 /* ---------- Mock test ---------- */
 export const startMockSession = (mockId, examType) =>
   updateState((s) => ({ ...s, mockSession: { mockId, examType, results: {}, startedAt: new Date().toISOString() } })).mockSession
@@ -218,8 +236,71 @@ export function getStreak() {
   return streak
 }
 
+/* ---------- Penilaian guru ---------- */
+export const saveReviewRequest = (rid, info) =>
+  updateState((s) => ({ ...s, reviewRequests: { ...s.reviewRequests, [rid]: { ...info, sentAt: new Date().toISOString() } } }))
+
+export const hasTeacherReview = (rid, reviewedAt) =>
+  read().teacherReviews.some((r) => r.rid === rid && r.reviewedAt === reviewedAt)
+
+/**
+ * Simpan penilaian guru (sekali saja per tautan) dan catat sebagai attempt Writing
+ * agar ikut dihitung di Progress. Mengembalikan false bila sudah pernah disimpan.
+ */
+export function saveTeacherReview(review, attempt) {
+  if (hasTeacherReview(review.rid, review.reviewedAt)) return false
+  updateState((s) => ({ ...s, teacherReviews: [...s.teacherReviews, { ...review, savedAt: new Date().toISOString() }] }))
+  addAttempt(attempt)
+  return true
+}
+
 /* ---------- Backup & reset ---------- */
 export const exportData = () => JSON.stringify(read(), null, 2)
+
+/** Catat waktu backup terakhir (dipakai pengingat backup di Dashboard). */
+export const markBackup = () => saveSettings({ lastBackupAt: new Date().toISOString(), backupSnoozeUntil: null })
+
+/** Hari sejak backup terakhir; null bila belum pernah backup. */
+export function daysSinceBackup(now = new Date()) {
+  const at = read().settings.lastBackupAt
+  return at ? Math.floor((now - new Date(at)) / 86400000) : null
+}
+
+/** Pengingat muncul bila sudah ada >= 3 latihan dan belum backup dalam 7 hari terakhir. */
+export function needsBackupReminder(state = read(), now = new Date()) {
+  const { lastBackupAt, backupSnoozeUntil } = state.settings
+  if (state.attempts.length < 3) return false
+  if (backupSnoozeUntil && new Date(backupSnoozeUntil) > now) return false
+  return !lastBackupAt || now - new Date(lastBackupAt) > 7 * 86400000
+}
+
+export const snoozeBackupReminder = (days = 3) =>
+  saveSettings({ backupSnoozeUntil: new Date(Date.now() + days * 86400000).toISOString() })
+
+/** Unduh seluruh data sebagai file JSON dan catat waktunya. */
+export function downloadBackup() {
+  const blob = new Blob([exportData()], { type: 'application/json' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = `ielts-hub-backup-${todayISO()}.json`
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  markBackup()
+}
+
+/**
+ * Minta browser menyimpan data secara permanen (tidak dihapus otomatis saat ruang penuh).
+ * Gratis dan tanpa izin tambahan di sebagian besar browser. Mengembalikan true/false/null (tidak didukung).
+ */
+export async function requestPersistentStorage() {
+  try {
+    if (!navigator.storage?.persist) return null
+    if (await navigator.storage.persisted()) return true
+    return await navigator.storage.persist()
+  } catch {
+    return null
+  }
+}
 
 export function importData(json) {
   const parsed = typeof json === 'string' ? JSON.parse(json) : json

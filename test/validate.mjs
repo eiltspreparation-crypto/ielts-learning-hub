@@ -14,6 +14,10 @@ import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
+import { assignVoices, voiceGender, voiceQuality, hasNaturalVoice } from '../src/utils/voices.js';
+import { mergeRanges, segmentText } from '../src/utils/highlight.js';
+import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
+import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
 import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
 
 const errors = [];
@@ -68,6 +72,13 @@ function validateTest(t, blockKey) {
     uniq(b.id, t.id);
     if (b.level && !LEVELS[b.level]) fail(`${b.id}: level tidak valid`);
     b.groups.forEach((g) => validateGroup(g, b.id));
+    // Reading: kunci isian "from the passage" harus benar-benar ada di teks
+    if (b.paragraphs) {
+      const text = b.paragraphs.map((p) => p.text ?? p.heading).join(' ').toLowerCase().replace(/[’]/g, "'");
+      for (const g of b.groups) if (g.fromPassage && g.answerMode === 'text') {
+        for (const q of g.questions) if (!q.answer.some((a) => text.includes(a.toLowerCase()))) fail(`${q.id}: kunci "${q.answer[0]}" tidak ditemukan di teks`);
+      }
+    }
   }
   if (t.mode === 'full_test' && !t.sampleOnly) {
     const nums = flattenTest(t).flatMap(({ question }) => question.numbers ?? [question.number]).sort((a, b) => a - b);
@@ -202,8 +213,10 @@ for (const m of mockTests) {
     if (r.listening?.mode !== 'full_test' || r.reading?.mode !== 'full_test') fail(`${m.id}/${exam}: L/R harus tes penuh`);
     if (r.writing1 && (r.writing1.task !== 'task1' || r.writing1.module !== exam)) fail(`${m.id}/${exam}: Writing Task 1 harus ${exam}`);
     if (r.writing2 && r.writing2.task !== 'task2') fail(`${m.id}/${exam}: Writing Task 2 tidak valid`);
+    if (exam === 'general' && !r.readingFallback && r.reading?.module !== 'general') fail(`${m.id}: Reading GT harus modul general`);
   }
 }
+const usedR = mockTests.map((m) => m.reading.general).filter(Boolean); if (new Set(usedR).size !== usedR.length) fail('mock: Reading GT dipakai ganda');
 const usedL = mockTests.map((m) => m.listening); if (new Set(usedL).size !== usedL.length) fail('mock: Listening dipakai ganda');
 
 // Vocabulary
@@ -332,7 +345,9 @@ console.log('✓ Uji analisis Speaking lulus (susunan giliran, metrik otomatis, 
   assert.equal(mockReport({ listening: { band: 7 }, reading: { band: 7 }, writing1: { band: 6 }, writing2: { band: 6 }, speaking: { band: 6.5 } }).overall, 6.5, '6.625 → 6.5');
   assert.equal(mockReport({ listening: { band: 7 } }).overall, null, 'overall null bila belum lengkap');
   const g = resolveMock(mockTests[0], 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
-  assert.ok(g.readingFallback && g.writing1.module === 'general');
+  assert.ok(!g.readingFallback && g.reading.module === 'general' && g.writing1.module === 'general', 'MOCK-1 GT memakai Reading GT');
+  const fb = resolveMock({ ...mockTests[0], reading: { academic: 'R-T1', general: null } }, 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
+  assert.ok(fb.readingFallback && fb.reading.module === 'academic', 'tanpa Reading GT → fallback Academic');
 }
 console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, overall band, fallback Reading GT)');
 
@@ -358,3 +373,90 @@ console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, o
   assert.equal(cal.weeks[1].find((d) => d.date === '2026-12-03').count, 2);
 }
 console.log('✓ Uji Progress lulus (akurasi tipe soal, rata-rata kriteria, ringkasan skill, kalender)');
+
+// ── Uji tautan penilaian guru (share.js) ──
+{
+  const essay = 'Some people believe that university education should be free. '.repeat(40) + 'Café ✓';
+  const req = { kind: 'writing-request', rid: 'r1', topicId: 'W2-01', text: essay, hash: shortHash(essay), student: 'Ani' };
+  const code = await encodeShare(req);
+  assert.equal(code[0], 'z', 'memakai kompresi');
+  assert.ok(code.length < essay.length, `tautan terkompresi lebih pendek (${code.length} < ${essay.length})`);
+  assert.match(code, /^[A-Za-z0-9_-]+$/, 'aman untuk URL');
+  const back = validateRequest(await decodeShare(code));
+  assert.equal(back.text, essay); assert.equal(back.hash, shortHash(essay));
+  await assert.rejects(decodeShare(code.slice(0, 40)), /rusak/, 'tautan terpotong ditolak');
+  await assert.rejects(decodeShare('xabc'), /rusak/);
+  assert.throws(() => validateRequest({ kind: 'writing-review' }), /bukan permintaan/);
+  const review = { kind: 'writing-review', rid: 'r1', topicId: 'W2-01', bands: { TR: 6, CC: 7, LR: 6, GRA: 5 }, reviewedAt: 'x' };
+  assert.deepEqual(validateReview(await decodeShare(await encodeShare(review))).bands, review.bands);
+  assert.throws(() => validateReview({ ...review, bands: { TR: 10, CC: 7, LR: 6, GRA: 5 } }), /tidak valid/);
+  assert.throws(() => validateReview({ ...review, bands: { TR: 6, CC: 7, LR: 6 } }), /4 kriteria/);
+  assert.notEqual(shortHash('a'), shortHash('b'));
+}
+console.log('✓ Uji tautan penilaian guru lulus (kompresi, validasi, tautan rusak)');
+
+// ── Uji AI Feedback (tanpa jaringan: fetch palsu) ──
+{
+  const t2 = writingTopics.find((t) => t.task === 'task2');
+  const t1 = writingTopics.find((t) => t.task === 'task1' && t.visual);
+  const p1 = buildPrompt(t1, 'The graph shows…', { language: 'id' });
+  assert.match(p1.system, /TA = Task Achievement/); assert.match(p1.system, /Bahasa Indonesia/);
+  assert.match(p1.user, /Data shown in the visual/, 'data grafik ikut dikirim');
+  assert.deepEqual(feedbackSchema('task2').properties.criteria.required, ['TR', 'CC', 'LR', 'GRA']);
+  const gs = toGeminiSchema(feedbackSchema('task1'));
+  assert.equal(gs.type, 'OBJECT'); assert.equal(gs.properties.criteria.properties.TA.properties.strengths.items.type, 'STRING');
+  const raw = { criteria: { TR: { band: 6.3, strengths: ['Clear position'], improvements: ['Develop examples'] }, CC: { band: 7, strengths: [], improvements: [] }, LR: { band: 5.75, strengths: [], improvements: [] }, GRA: { band: 12, strengths: [], improvements: [] } },
+    summary: 'Solid.', corrections: [{ original: 'courses is', corrected: 'courses are', explanation: 'Agreement' }, { original: 'same', corrected: 'same', explanation: '' }] };
+  const fb = parseFeedback('```json\n' + JSON.stringify(raw) + '\n```', 'task2');
+  assert.deepEqual(fb.criteria, { TR: 6.5, CC: 7, LR: 6, GRA: 9 }, 'dibulatkan ke 0.5 dan dibatasi 0–9');
+  assert.equal(fb.overall, 7); assert.equal(fb.corrections.length, 1, 'koreksi identik dibuang');
+  assert.equal(parseFeedback(raw, 'task2', { words: 80, minWords: 250 }).criteria.CC, 4, 'teks terlalu pendek dibatasi band 4');
+  assert.throws(() => parseFeedback({ criteria: { TR: {} } }, 'task2'), /tidak ada/);
+  const okFetch = async (url, init) => {
+    assert.match(url, /models\/gemini-flash-latest:generateContent$/);
+    assert.equal(init.headers['x-goog-api-key'], 'K'); assert.ok(!url.includes('K'), 'key tidak di URL');
+    const body = JSON.parse(init.body); assert.equal(body.generationConfig.responseMimeType, 'application/json');
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(raw) }] } }] }) };
+  };
+  const txt = await runGemini(buildPrompt(t2, 'x'), feedbackSchema('task2'), { apiKey: 'K', fetchImpl: okFetch });
+  assert.equal(parseFeedback(txt, 'task2').criteria.TR, 6.5);
+  const errFetch = (status, message) => async () => ({ ok: false, status, json: async () => ({ error: { message } }) });
+  await assert.rejects(runGemini(p1, {}, { apiKey: 'K', fetchImpl: errFetch(400, 'API key not valid') }), /tidak valid/);
+  await assert.rejects(runGemini(p1, {}, { apiKey: 'K', fetchImpl: errFetch(429, 'quota') }), /Kuota/);
+  await assert.rejects(runGemini(p1, {}, { apiKey: '', fetchImpl: okFetch }), /API key/);
+  assert.equal((await resolveProvider('auto', { hasKey: true })).id, 'gemini', 'ada key → Gemini');
+  assert.equal((await resolveProvider('auto', { hasKey: false })).id, null);
+  assert.equal((await resolveProvider('off', { hasKey: true })).id, null);
+}
+console.log('✓ Uji AI Feedback lulus (prompt, skema, pembulatan band, galat Gemini, pemilihan penyedia)');
+
+// ── Uji highlight teks (mode ujian komputer) ──
+{
+  assert.deepEqual(mergeRanges([[5, 8], [0, 2], [1, 4], [8, 10], [3, 3]]), [[0, 4], [5, 10]]);
+  const segs = segmentText('Hello brave new world', [[6, 11], [16, 21]]);
+  assert.deepEqual(segs.map((s) => [s.text, !!s.mark]), [['Hello ', false], ['brave', true], [' new ', false], ['world', true]]);
+  assert.equal(segs.map((s) => s.text).join(''), 'Hello brave new world');
+  assert.deepEqual(segmentText('abc').map((s) => s.text), ['abc']);
+}
+console.log('✓ Uji highlight lulus (gabung rentang, segmen teks)');
+
+// ── Uji pemilihan suara Listening (aksen beragam) ──
+{
+  const V = (name, lang, localService = true) => ({ name, lang, voiceURI: name, localService });
+  const voices = [
+    V('Google UK English Female', 'en-GB', false), V('Google UK English Male', 'en-GB', false), V('Microsoft Natasha Online (Natural) - English (Australia)', 'en-AU', false),
+    V('Microsoft William Online (Natural) - English (Australia)', 'en-AU', false), V('Google US English', 'en-US', false), V('Microsoft Zira', 'en-US'), V('eSpeak English', 'en'), V('Indonesian', 'id-ID'),
+  ];
+  assert.equal(voiceGender(voices[0]), 'female'); assert.equal(voiceGender(voices[1]), 'male'); assert.equal(voiceGender(voices[4]), null);
+  assert.ok(voiceQuality(voices[2]) > voiceQuality(voices[5])); assert.ok(voiceQuality(voices[6]) < 0);
+  const a = assignVoices(['Narrator', 'Officer', 'Laura'], voices);
+  assert.equal(a.Narrator.lang, 'en-GB'); assert.equal(a.Officer.lang, 'en-AU', 'pembicara kedua beraksen Australia');
+  assert.equal(new Set(Object.values(a).map((v) => v.name)).size, 3, 'suara tidak dipakai ulang');
+  const h = assignVoices(['Narrator', 'Daniel'], voices, { Daniel: { gender: 'male', accent: 'en-AU' } });
+  assert.equal(h.Daniel.name, 'Microsoft William Online (Natural) - English (Australia)');
+  assert.equal(assignVoices(['A'], [V('Indonesian', 'id-ID')]).A, null, 'tanpa suara Inggris');
+  assert.equal(hasNaturalVoice([V('Microsoft Zira', 'en-US')]), false);
+  for (const t of listeningTests) for (const s of t.sections) for (const sp of Object.keys(s.voices ?? {}))
+    if (!s.transcript.some((l) => l.speaker === sp)) fail(`${s.id}: voices.${sp} tidak ada di transkrip`);
+}
+console.log('✓ Uji suara Listening lulus (kualitas, gender, aksen beragam, petunjuk per pembicara)');

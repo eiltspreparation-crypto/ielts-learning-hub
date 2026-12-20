@@ -5,7 +5,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Dashboard from './pages/Dashboard'
 import { useAppState } from './hooks/useAppState'
-import { saveSettings, getStreak } from './utils/storage'
+import { saveSettings, getStreak, requestPersistentStorage } from './utils/storage'
 import { usePwa } from './hooks/usePwa'
 import { WifiOff } from 'lucide-react'
 
@@ -19,6 +19,7 @@ const Vocabulary = lazy(() => import('./pages/Vocabulary'))
 const MockTest = lazy(() => import('./pages/MockTest'))
 const Progress = lazy(() => import('./pages/Progress'))
 const Settings = lazy(() => import('./pages/Settings'))
+const Review = lazy(() => import('./pages/Review'))
 
 export default function App() {
   const { profile, settings } = useAppState()
@@ -30,6 +31,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
+
+  // Minta penyimpanan permanen agar progres tidak dihapus otomatis oleh browser
+  useEffect(() => { requestPersistentStorage() }, [])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -73,6 +77,7 @@ export default function App() {
             <Route path="/mock-test/:mockId" element={<MockTest />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/review" element={<Review />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Suspense>
