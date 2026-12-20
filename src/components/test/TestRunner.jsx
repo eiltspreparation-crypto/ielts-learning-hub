@@ -133,7 +133,9 @@ function PassageView({ passage }) {
   return (
     <article className="space-y-3 text-[15px] leading-relaxed">
       <h3 className="text-lg font-bold">{passage.title}</h3>
-      {passage.paragraphs.map((p, i) => (
+      {passage.paragraphs.map((p, i) => p.heading ? (
+        <h4 key={i} className="border-t border-slate-200 pt-4 font-semibold text-brand-700 first:border-0 first:pt-0 dark:border-slate-700 dark:text-brand-200">{p.heading}</h4>
+      ) : (
         <p key={i}>
           {p.label && <span className="mr-2 inline-grid h-6 w-6 place-items-center rounded bg-brand-100 text-xs font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-100">{p.label}</span>}
           {p.text}
@@ -355,7 +357,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
         return (
           <button key={b.id} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}
             className={`rounded-xl border px-3 py-1.5 text-sm font-medium ${i === active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'}`}>
-            {skill === 'listening' ? `Part ${b.part}` : `Passage ${b.number}`}
+            {skill === 'listening' ? `Part ${b.part}` : `${test.module === 'general' ? 'Section' : 'Passage'} ${b.number}`}
             <span className={`ml-2 text-xs ${i === active ? 'text-brand-100' : 'text-slate-500'}`}>{filled}/{total}</span>
           </button>
         )
@@ -406,7 +408,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
       {blocks.length > 1 && active < blocks.length - 1 && (
         <div className="flex justify-end">
           <button type="button" className="btn-ghost" onClick={() => { setActive(active + 1); window.scrollTo(0, 0) }}>
-            Lanjut ke {skill === 'listening' ? `Part ${blocks[active + 1].part}` : `Passage ${blocks[active + 1].number}`} →
+            Lanjut ke {skill === 'listening' ? `Part ${blocks[active + 1].part}` : `${test.module === 'general' ? 'Section' : 'Passage'} ${blocks[active + 1].number}`} →
           </button>
         </div>
       )}

@@ -25,3 +25,6 @@ export const lettered = (...texts) => texts.map((text, i) => ({ label: 'ABCDEFGH
 
 /** Baris transkrip: [speaker, text] → {speaker, text}. */
 export const script = (...lines) => lines.map(([speaker, text]) => ({ speaker, text }))
+
+/** Judul teks pendek di dalam satu section (General Training memuat beberapa teks per section). */
+export const heading = (text) => ({ heading: text })

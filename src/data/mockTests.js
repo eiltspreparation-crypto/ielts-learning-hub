@@ -1,20 +1,20 @@
 /**
  * Paket mock test: satu tes penuh Listening, Reading, Writing (Task 1 + Task 2) dan Speaking.
- * Semua bagian diambil dari bank soal orisinal yang sudah ada. reading.general = null berarti
- * tes penuh Reading General Training belum tersedia, sehingga dipakai Reading Academic (ditandai di rapor).
+ * Semua bagian diambil dari bank soal orisinal yang sudah ada. reading.general berisi tes penuh
+ * Reading General Training; bila null, dipakai Reading Academic (ditandai di rapor).
  */
 export const mockTests = [
   {
     id: 'MOCK-1', title: 'Mock Test 1', level: 'intermediate',
     listening: 'L-T1',
-    reading: { academic: 'R-T1', general: null },
+    reading: { academic: 'R-T1', general: 'R-GT-T1' },
     writing: { academic: ['W-T1-A-002', 'W-T2-003'], general: ['W-T1-G-002', 'W-T2-003'] },
     speaking: 'S-T1',
   },
   {
     id: 'MOCK-2', title: 'Mock Test 2', level: 'upper_intermediate',
     listening: 'L-T2',
-    reading: { academic: 'R-T2', general: null },
+    reading: { academic: 'R-T2', general: 'R-GT-T2' },
     writing: { academic: ['W-T1-A-001', 'W-T2-001'], general: ['W-T1-G-003', 'W-T2-001'] },
     speaking: 'S-T2',
   },

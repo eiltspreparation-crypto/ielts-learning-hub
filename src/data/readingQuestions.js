@@ -10,6 +10,8 @@ import readingT3 from './fulltests/reading-t3.js';
 import readingT4 from './fulltests/reading-t4.js';
 import readingT5 from './fulltests/reading-t5.js';
 import readingT6 from './fulltests/reading-t6.js';
+import readingGtT1 from './fulltests/reading-gt-t1.js';
+import readingGtT2 from './fulltests/reading-gt-t2.js';
 
 export const readingTests = [
   {
@@ -342,6 +344,6 @@ export const readingTests = [
   },
 ];
 
-readingTests.push(readingT2, readingT3, readingT4, readingT5, readingT6);
+readingTests.push(readingT2, readingT3, readingT4, readingT5, readingT6, readingGtT1, readingGtT2);
 
 export default readingTests;
