@@ -65,7 +65,9 @@ export default function PassageHighlighter({ passage, highlights = {}, onChange,
       )}
       <article ref={ref} className={`space-y-3 leading-relaxed ${SIZES[fontSize] ?? SIZES[1]}`} onMouseUp={() => auto && !readOnly && apply()} onTouchEnd={() => auto && !readOnly && setTimeout(apply, 0)}>
         <h3 className="text-lg font-bold">{passage.title}</h3>
-        {passage.paragraphs.map((p, i) => (
+        {passage.paragraphs.map((p, i) => p.heading ? (
+          <h4 key={i} className="border-t border-slate-200 pt-4 font-semibold text-brand-700 first:border-0 first:pt-0 dark:border-slate-700 dark:text-brand-200">{p.heading}</h4>
+        ) : (
           <p key={i}>
             {p.label && <span className="mr-2 inline-grid h-6 w-6 select-none place-items-center rounded bg-brand-100 text-xs font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-100">{p.label}</span>}
             <span data-para={i}>

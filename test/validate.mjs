@@ -72,6 +72,13 @@ function validateTest(t, blockKey) {
     uniq(b.id, t.id);
     if (b.level && !LEVELS[b.level]) fail(`${b.id}: level tidak valid`);
     b.groups.forEach((g) => validateGroup(g, b.id));
+    // Reading: kunci isian "from the passage" harus benar-benar ada di teks
+    if (b.paragraphs) {
+      const text = b.paragraphs.map((p) => p.text ?? p.heading).join(' ').toLowerCase().replace(/[’]/g, "'");
+      for (const g of b.groups) if (g.fromPassage && g.answerMode === 'text') {
+        for (const q of g.questions) if (!q.answer.some((a) => text.includes(a.toLowerCase()))) fail(`${q.id}: kunci "${q.answer[0]}" tidak ditemukan di teks`);
+      }
+    }
   }
   if (t.mode === 'full_test' && !t.sampleOnly) {
     const nums = flattenTest(t).flatMap(({ question }) => question.numbers ?? [question.number]).sort((a, b) => a - b);
@@ -206,8 +213,10 @@ for (const m of mockTests) {
     if (r.listening?.mode !== 'full_test' || r.reading?.mode !== 'full_test') fail(`${m.id}/${exam}: L/R harus tes penuh`);
     if (r.writing1 && (r.writing1.task !== 'task1' || r.writing1.module !== exam)) fail(`${m.id}/${exam}: Writing Task 1 harus ${exam}`);
     if (r.writing2 && r.writing2.task !== 'task2') fail(`${m.id}/${exam}: Writing Task 2 tidak valid`);
+    if (exam === 'general' && !r.readingFallback && r.reading?.module !== 'general') fail(`${m.id}: Reading GT harus modul general`);
   }
 }
+const usedR = mockTests.map((m) => m.reading.general).filter(Boolean); if (new Set(usedR).size !== usedR.length) fail('mock: Reading GT dipakai ganda');
 const usedL = mockTests.map((m) => m.listening); if (new Set(usedL).size !== usedL.length) fail('mock: Listening dipakai ganda');
 
 // Vocabulary
@@ -336,7 +345,9 @@ console.log('✓ Uji analisis Speaking lulus (susunan giliran, metrik otomatis, 
   assert.equal(mockReport({ listening: { band: 7 }, reading: { band: 7 }, writing1: { band: 6 }, writing2: { band: 6 }, speaking: { band: 6.5 } }).overall, 6.5, '6.625 → 6.5');
   assert.equal(mockReport({ listening: { band: 7 } }).overall, null, 'overall null bila belum lengkap');
   const g = resolveMock(mockTests[0], 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
-  assert.ok(g.readingFallback && g.writing1.module === 'general');
+  assert.ok(!g.readingFallback && g.reading.module === 'general' && g.writing1.module === 'general', 'MOCK-1 GT memakai Reading GT');
+  const fb = resolveMock({ ...mockTests[0], reading: { academic: 'R-T1', general: null } }, 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
+  assert.ok(fb.readingFallback && fb.reading.module === 'academic', 'tanpa Reading GT → fallback Academic');
 }
 console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, overall band, fallback Reading GT)');
 

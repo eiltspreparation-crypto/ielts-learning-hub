@@ -370,7 +370,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
         return (
           <button key={b.id} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}
             className={`rounded-xl border px-3 py-1.5 text-sm font-medium ${i === active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'}`}>
-            {skill === 'listening' ? `Part ${b.part}` : `Passage ${b.number}`}
+            {skill === 'listening' ? `Part ${b.part}` : `${test.module === 'general' ? 'Section' : 'Passage'} ${b.number}`}
             <span className={`ml-2 text-xs ${i === active ? 'text-brand-100' : 'text-slate-500'}`}>{filled}/{total}</span>
           </button>
         )
@@ -424,7 +424,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
       {blocks.length > 1 && active < blocks.length - 1 && (
         <div className="flex justify-end">
           <button type="button" className="btn-ghost" onClick={() => { setActive(active + 1); window.scrollTo(0, 0) }}>
-            Lanjut ke {skill === 'listening' ? `Part ${blocks[active + 1].part}` : `Passage ${blocks[active + 1].number}`} →
+            Lanjut ke {skill === 'listening' ? `Part ${blocks[active + 1].part}` : `${test.module === 'general' ? 'Section' : 'Passage'} ${blocks[active + 1].number}`} →
           </button>
         </div>
       )}
