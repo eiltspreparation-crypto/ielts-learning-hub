@@ -1,0 +1,346 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, Mic, Square, Volume2, RotateCcw, ChevronRight, Target, CheckCircle2, XCircle, Lock, Send, Award, AlertTriangle, Info, ChevronDown, ChevronUp } from 'lucide-react'
+import { SPEAKING_CRITERIA } from '../../data/schema'
+import { speakingConfig, speakingTopics, speakingChecklist, part3Frame } from '../../data/speakingTopics'
+import { grammarRules } from '../../data/writingTopics'
+import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands } from '../../utils/speaking'
+import { bandLabel } from '../../utils/scoring'
+import { addAttempt } from '../../utils/storage'
+import { speak, canSpeak } from '../../utils/speech'
+import { formatTime } from '../../utils/timer'
+import { useSpeechRecorder } from '../../hooks/useSpeechRecorder'
+import LevelBadge from '../LevelBadge'
+import AudioPlayer from '../test/AudioPlayer'
+
+const KIND_LABEL = { part1: 'Part 1', part2: 'Part 2', part3: 'Part 3', test: 'Tes penuh' }
+
+function SayButton({ text, label = 'Dengarkan' }) {
+  if (!canSpeak()) return null
+  return <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => speak(text)}><Volume2 size={14} /> {label}</button>
+}
+
+function CueCard({ card }) {
+  return (
+    <div className="rounded-xl border-2 border-brand-200 bg-white p-4 text-sm dark:border-brand-500/40 dark:bg-slate-900">
+      <p className="font-semibold">{card.title}</p>
+      <p className="mt-2 text-slate-600 dark:text-slate-300">You should say:</p>
+      <ul className="list-disc pl-6">{card.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+      <p className="mt-1">{card.explain}</p>
+    </div>
+  )
+}
+
+/* ---------- Satu giliran ---------- */
+function TurnView({ turn, index, total, onDone, autoStart }) {
+  const rec = useSpeechRecorder({ longPauseSec: speakingConfig.autoMetrics.longPauseSec })
+  const [phase, setPhase] = useState(turn.prepSec ? 'prep' : 'ready') // prep | ready | recording | recorded
+  const [prepLeft, setPrepLeft] = useState(turn.prepSec ?? 0)
+  const [notes, setNotes] = useState('')
+  const [result, setResult] = useState(null)
+  const stoppingRef = useRef(false)
+  const phaseRef = useRef(phase)
+  useEffect(() => { phaseRef.current = phase }, [phase])
+
+  const begin = async () => { stoppingRef.current = false; setPhase('recording'); await rec.start() }
+  const finish = async () => {
+    if (stoppingRef.current) return
+    stoppingRef.current = true
+    const res = await rec.stop()
+    setResult(res); setPhase('recorded')
+  }
+
+  // Examiner membacakan pertanyaan; dalam tes, rekaman mulai otomatis setelah pertanyaan selesai dibacakan
+  useEffect(() => {
+    const auto = () => { if (autoStart && phaseRef.current === 'ready') begin() }
+    if (!speak(turn.say, 'en-GB', { onEnd: () => setTimeout(auto, 300) }) && autoStart) {
+      const id = setTimeout(auto, 1500)
+      return () => clearTimeout(id)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // hitung mundur persiapan Part 2 lalu mulai merekam
+  useEffect(() => {
+    if (phase !== 'prep') return
+    if (prepLeft <= 0) { begin(); return } // eslint-disable-line
+    const id = setTimeout(() => setPrepLeft((t) => t - 1), 1000)
+    return () => clearTimeout(id)
+  }, [phase, prepLeft]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // berhenti otomatis di batas waktu
+  useEffect(() => {
+    if (phase === 'recording' && rec.elapsed >= turn.maxSec) finish()
+  }, [phase, rec.elapsed, turn.maxSec]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pct = Math.min(100, (rec.elapsed / turn.maxSec) * 100)
+  const minReached = !turn.minSec || rec.elapsed >= turn.minSec
+  return (
+    <div className="card space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="badge bg-brand-600 text-white">Part {turn.part} · {index + 1}/{total}</span>
+        <SayButton text={turn.say} label="Ulangi pertanyaan" />
+      </div>
+      {turn.cueCard ? <CueCard card={turn.cueCard} /> : <p className="text-lg font-semibold">{turn.prompt}</p>}
+      {turn.part === 3 && <p className="text-xs text-slate-500 dark:text-slate-400">Kerangka: {part3Frame.join(' → ')}</p>}
+
+      {phase === 'prep' && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-semibold">Waktu persiapan</p>
+            <span className="font-mono text-xl font-bold tabular-nums" role="timer">{formatTime(prepLeft)}</span>
+          </div>
+          <label htmlFor="notes" className="text-sm text-slate-600 dark:text-slate-300">Catatan kata kunci (tidak dinilai)</label>
+          <textarea id="notes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:border-slate-700 dark:bg-slate-900" placeholder={turn.ideaPrompts?.join(' · ')} />
+          <button type="button" className="btn-primary" onClick={() => setPrepLeft(0)}><Mic size={16} /> Mulai bicara sekarang</button>
+        </div>
+      )}
+
+      {phase === 'ready' && (
+        <button type="button" className="btn-primary" onClick={begin}><Mic size={16} /> Mulai menjawab</button>
+      )}
+
+      {phase === 'recording' && (
+        <div className="space-y-3">
+          {notes && <p className="whitespace-pre-wrap rounded-lg bg-slate-50 p-2 text-xs dark:bg-slate-800/60">{notes}</p>}
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-rose-600" /></span>
+            <span className="text-sm font-medium">Merekam</span>
+            <span className="ml-auto font-mono text-lg font-bold tabular-nums" role="timer">{formatTime(rec.elapsed)} / {formatTime(turn.maxSec)}</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"><div className={`h-1.5 rounded-full ${minReached ? 'bg-brand-600' : 'bg-amber-500'}`} style={{ width: `${pct}%` }} /></div>
+          {turn.minSec && <p className="text-xs text-slate-500 dark:text-slate-400">{minReached ? 'Sudah lebih dari 1 menit. Lanjutkan sampai mendekati 2 menit.' : `Usahakan bicara minimal ${turn.minSec / 60} menit.`}</p>}
+          <p className="min-h-12 rounded-lg border border-dashed border-slate-300 p-2 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-300" aria-live="polite">
+            {rec.liveText || (rec.support.stt ? 'Transkrip akan muncul di sini…' : 'Browser ini tidak mendukung transkrip otomatis; rekaman tetap berjalan.')}
+          </p>
+          <button type="button" className="btn-primary" onClick={finish}><Square size={16} /> Selesai menjawab</button>
+        </div>
+      )}
+
+      {phase === 'recorded' && result && (
+        <div className="space-y-3">
+          {result.blobUrl ? <audio controls src={result.blobUrl} className="w-full" /> : <p className="text-sm text-slate-500">Tidak ada rekaman audio (mikrofon tidak tersedia).</p>}
+          <p className="rounded-lg bg-slate-50 p-2 text-sm dark:bg-slate-800/60">
+            <span className="font-medium">Transkrip ({formatTime(Math.round(result.durationSec))}): </span>
+            {result.transcript || <span className="text-slate-500">— tidak ada transkrip —</span>}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn-primary" onClick={() => onDone({ ...turn, ...result, notes })}>
+              {index + 1 < total ? <>Lanjut <ChevronRight size={16} /></> : <>Selesai, lihat hasil <ChevronRight size={16} /></>}
+            </button>
+            <button type="button" className="btn-ghost" onClick={() => { if (result.blobUrl) URL.revokeObjectURL(result.blobUrl); setResult(null); setPhase('ready') }}><RotateCcw size={16} /> Rekam ulang</button>
+          </div>
+        </div>
+      )}
+      {rec.error === 'mic' && <p className="flex items-center gap-1.5 text-sm text-amber-700 dark:text-amber-300"><AlertTriangle size={16} /> Mikrofon tidak bisa dipakai. Izinkan akses mikrofon di browser, atau lanjut berlatih tanpa rekaman.</p>}
+    </div>
+  )
+}
+
+/* ---------- Ulasan & hasil ---------- */
+function MetricTile({ label, value }) {
+  return <div className="rounded-xl bg-slate-50 p-2 text-center dark:bg-slate-800/60"><p className="text-lg font-bold tabular-nums">{value}</p><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p></div>
+}
+
+function TurnReview({ t, i }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <li className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+      <p className="text-sm font-semibold">{i + 1}. Part {t.part}: {t.prompt}</p>
+      {t.blobUrl && <audio controls src={t.blobUrl} className="mt-2 h-9 w-full" />}
+      <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{t.transcript || <span className="text-slate-500">— tidak ada transkrip — ({Math.round(t.durationSec)} detik)</span>}</p>
+      {t.sample && (
+        <div className="mt-2">
+          <button type="button" className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-200" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            Contoh jawaban (band 7) {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+          {open && <div className="mt-1 rounded-lg bg-brand-50/70 p-2 text-sm dark:bg-slate-800/60"><p>{t.sample}</p><SayButton text={t.sample} /></div>}
+        </div>
+      )}
+    </li>
+  )
+}
+
+function Review({ recorded, onSubmit }) {
+  const analysis = useMemo(() => analyzeSpeaking(recorded, { config: speakingConfig, grammarRules }), [recorded])
+  const [manual, setManual] = useState({})
+  const resolved = resolveSpeakingChecklist(speakingChecklist, analysis, manual)
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <div className="space-y-4">
+        <div className="card space-y-3">
+          <p className="font-semibold">1. Cek otomatis</p>
+          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"><Info size={16} className="mt-0.5 shrink-0" /> Transkrip tidak tersedia, jadi hanya durasi yang dinilai otomatis. Item lain dinilai dengan mendengarkan rekaman Anda.</p>}
+          <div className="grid grid-cols-3 gap-2">
+            <MetricTile label="Durasi bicara" value={formatTime(Math.round(analysis.speakSec))} />
+            <MetricTile label="Kata" value={analysis.stt ? analysis.words : '–'} />
+            <MetricTile label="Kata/menit" value={analysis.stt ? analysis.wpm : '–'} />
+          </div>
+          {analysis.stt && analysis.grammar.length > 0 && (
+            <div>
+              <p className="mb-1 text-sm font-semibold">Grammar ({analysis.grammar.length})</p>
+              <ul className="space-y-1 text-sm">
+                {analysis.grammar.map((h, i) => (
+                  <li key={i}><mark className="rounded bg-rose-100 px-0.5 text-rose-800 dark:bg-rose-500/25 dark:text-rose-100">{h.match}</mark> {h.rule.message} <span className="text-xs text-slate-500">({h.rule.suggestion}{h.rule.moduleRef && <>, <Link className="underline" to={`/grammar/${h.rule.moduleRef}`}>modul {h.rule.moduleRef}</Link></>})</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {analysis.stt && analysis.linkers.length > 0 && <p className="text-sm">Penghubung: {analysis.linkers.join(', ')}</p>}
+        </div>
+        <div className="card">
+          <p className="mb-2 font-semibold">Rekaman dan transkrip</p>
+          <ol className="space-y-2">{recorded.map((t, i) => <TurnReview key={t.id} t={t} i={i} />)}</ol>
+        </div>
+      </div>
+      <div className="card h-fit space-y-3">
+        <p className="font-semibold">2. Penilaian diri (4 kriteria)</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Putar ulang rekaman, lalu centang hanya yang benar-benar terpenuhi. Item bergembok dinilai otomatis.</p>
+        {Object.entries(resolved).map(([crit, items]) => (
+          <fieldset key={crit} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+            <legend className="px-1 text-sm font-semibold">{SPEAKING_CRITERIA[crit].label}</legend>
+            <ul className="space-y-1.5">
+              {items.map((it) => {
+                const key = `${crit}.${it.id}`
+                return (
+                  <li key={key} className="text-sm">
+                    {it.isAuto ? (
+                      <div className="flex items-start gap-2">
+                        {it.checked ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" /> : <XCircle size={18} className="mt-0.5 shrink-0 text-rose-600" />}
+                        <span>{it.text} <span className="text-xs text-slate-500 dark:text-slate-400"><Lock size={11} className="inline" /> {it.detail}</span>{it.cap && !it.checked && <span className="ml-1 text-xs font-medium text-rose-700 dark:text-rose-300">(maks. {it.cap})</span>}</span>
+                      </div>
+                    ) : (
+                      <label className="flex cursor-pointer items-start gap-2">
+                        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(manual[key])} onChange={() => setManual((m) => ({ ...m, [key]: !m[key] }))} />
+                        <span>{it.text}</span>
+                      </label>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </fieldset>
+        ))}
+        <button type="button" className="btn-primary" onClick={() => onSubmit(estimateSpeakingBands(resolved), analysis)}><Send size={16} /> Lihat estimasi band</button>
+      </div>
+    </div>
+  )
+}
+
+function SampleAudio({ item, kind }) {
+  if (kind !== 'test' || !item.sampleAudio) return null
+  const turns = buildTurns('full', item, speakingTopics, speakingConfig)
+  const script = (part) => turns.filter((t) => t.part === part && t.sample).flatMap((t) => (part === 2 ? [{ speaker: 'Candidate', text: t.sample }] : [{ speaker: 'Examiner', text: t.say }, { speaker: 'Candidate', text: t.sample }]))
+  return (
+    <div className="card space-y-3">
+      <p className="font-semibold">Contoh jawaban lengkap (band 7)</p>
+      {[1, 2, 3].map((p) => (
+        <div key={p}><p className="mb-1 text-sm font-medium">Part {p}</p><AudioPlayer src={item.sampleAudio[`part${p}`]} transcript={script(p)} /></div>
+      ))}
+    </div>
+  )
+}
+
+/** Alur latihan Speaking: intro → giliran (rekam) → ulasan + checklist → estimasi band. */
+export default function SpeakingRunner({ kind, item, title, objectives, backTo }) {
+  const turns = useMemo(() => buildTurns(kind === 'test' ? 'full' : kind, item, speakingTopics, speakingConfig), [kind, item])
+  const [stage, setStage] = useState('intro') // intro | turns | review | done
+  const [recorded, setRecorded] = useState([])
+  const [result, setResult] = useState(null)
+  const [micOk, setMicOk] = useState(null)
+  const submittingRef = useRef(false)
+  const urlsRef = useRef([])
+  const rec = useSpeechRecorder()
+
+  useEffect(() => () => { urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); if (canSpeak()) window.speechSynthesis.cancel() }, [])
+
+  const onTurnDone = (res) => {
+    if (res.blobUrl) urlsRef.current.push(res.blobUrl)
+    const next = [...recorded, res]
+    setRecorded(next)
+    if (next.length >= turns.length) setStage('review')
+  }
+
+  const submit = (bands, analysis) => {
+    if (submittingRef.current) return
+    submittingRef.current = true
+    setResult(bands)
+    addAttempt({
+      skill: 'speaking', module: `${KIND_LABEL[kind]} · ${title}`, testId: item.id, mode: kind,
+      band: bands.overall, criteria: bands.criteria, words: analysis.words, durationSec: Math.round(analysis.speakSec),
+    })
+    setStage('done')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const restart = () => {
+    urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); urlsRef.current = []
+    submittingRef.current = false
+    setRecorded([]); setResult(null); setStage('intro')
+  }
+
+  return (
+    <div className="space-y-4">
+      <Link to={backTo} className="btn-ghost -ml-2 px-2"><ArrowLeft size={16} /> Kembali ke Speaking</Link>
+      <div className="card space-y-2">
+        <div className="flex flex-wrap items-center gap-2"><LevelBadge level={item.level} showBand /><span className="badge bg-brand-600 text-white">{KIND_LABEL[kind]}</span></div>
+        <h1 className="text-xl font-bold">{title}</h1>
+        <div>
+          <p className="mb-1 flex items-center gap-2 text-sm font-semibold"><Target size={16} className="text-brand-600" /> Tujuan pembelajaran</p>
+          <ul className="list-disc space-y-0.5 pl-6 text-sm">{objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+        </div>
+      </div>
+
+      {stage === 'intro' && (
+        <div className="card space-y-3">
+          <p className="text-sm">{turns.length} pertanyaan. Examiner membacakan setiap pertanyaan (suara browser), lalu Anda menjawab dan rekaman berhenti otomatis di batas waktu{kind === 'part2' || kind === 'test' ? '; Part 2 diawali 1 menit persiapan' : ''}.</p>
+          <ul className="list-disc space-y-0.5 pl-6 text-sm text-slate-600 dark:text-slate-300">
+            <li>Rekaman hanya disimpan di memori browser dan hilang saat halaman ditutup. Aplikasi tidak mengunggahnya.</li>
+            <li>Transkrip dibuat oleh fitur pengenalan suara bawaan browser{rec.support.stt ? ' (di Chrome diproses oleh server Google)' : ''}.</li>
+            {!rec.support.stt && <li className="text-amber-700 dark:text-amber-300">Browser ini tidak mendukung transkrip otomatis. Coba Chrome atau Edge untuk metrik kecepatan bicara, filler dan kosakata.</li>}
+          </ul>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className="btn-ghost border border-slate-200 dark:border-slate-700" onClick={async () => setMicOk(await rec.requestMic())}><Mic size={16} /> Tes mikrofon</button>
+            {micOk === true && <span className="text-sm text-emerald-700 dark:text-emerald-300">Mikrofon siap.</span>}
+            {micOk === false && <span className="text-sm text-amber-700 dark:text-amber-300">Mikrofon tidak tersedia; Anda tetap bisa berlatih dengan timer.</span>}
+            <button type="button" className="btn-primary" onClick={() => setStage('turns')}>Mulai</button>
+          </div>
+        </div>
+      )}
+
+      {stage === 'turns' && recorded.length < turns.length && (
+        <TurnView key={turns[recorded.length].id} turn={turns[recorded.length]} index={recorded.length} total={turns.length} onDone={onTurnDone} autoStart={recorded.length > 0 && !turns[recorded.length].prepSec} />
+      )}
+
+      {stage === 'review' && <Review recorded={recorded} onSubmit={submit} />}
+
+      {stage === 'done' && result && (
+        <>
+          <div className="card space-y-3">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white"><div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{result.overall.toFixed(1)}</p></div></div>
+              <div>
+                <p className="text-lg font-semibold">Estimasi band Speaking: {result.overall.toFixed(1)} · {bandLabel(result.overall)}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300">Estimasi dari metrik otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.</p>
+              </div>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-4">
+              {Object.entries(result.criteria).map(([c, b]) => (
+                <div key={c} className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{SPEAKING_CRITERIA[c].label}</p>
+                  <p className="text-xl font-bold tabular-nums">{b.toFixed(1)}</p>
+                  <div className="mt-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${(b / 9) * 100}%` }} /></div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <SampleAudio item={item} kind={kind} />
+          <div className="card"><p className="mb-2 font-semibold">Rekaman Anda dan contoh jawaban</p><ol className="space-y-2">{recorded.map((t, i) => <TurnReview key={t.id} t={t} i={i} />)}</ol></div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn-primary" onClick={restart}><RotateCcw size={16} /> Ulangi latihan</button>
+            <Link to={backTo} className="btn-ghost">Pilih latihan lain</Link>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
