@@ -14,6 +14,7 @@ import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
 import { grammarModules } from '../src/data/grammar.js';
+import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
 import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
 
 const errors = [];
@@ -358,3 +359,24 @@ console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, o
   assert.equal(cal.weeks[1].find((d) => d.date === '2026-12-03').count, 2);
 }
 console.log('✓ Uji Progress lulus (akurasi tipe soal, rata-rata kriteria, ringkasan skill, kalender)');
+
+// ── Uji tautan penilaian guru (share.js) ──
+{
+  const essay = 'Some people believe that university education should be free. '.repeat(40) + 'Café ✓';
+  const req = { kind: 'writing-request', rid: 'r1', topicId: 'W2-01', text: essay, hash: shortHash(essay), student: 'Ani' };
+  const code = await encodeShare(req);
+  assert.equal(code[0], 'z', 'memakai kompresi');
+  assert.ok(code.length < essay.length, `tautan terkompresi lebih pendek (${code.length} < ${essay.length})`);
+  assert.match(code, /^[A-Za-z0-9_-]+$/, 'aman untuk URL');
+  const back = validateRequest(await decodeShare(code));
+  assert.equal(back.text, essay); assert.equal(back.hash, shortHash(essay));
+  await assert.rejects(decodeShare(code.slice(0, 40)), /rusak/, 'tautan terpotong ditolak');
+  await assert.rejects(decodeShare('xabc'), /rusak/);
+  assert.throws(() => validateRequest({ kind: 'writing-review' }), /bukan permintaan/);
+  const review = { kind: 'writing-review', rid: 'r1', topicId: 'W2-01', bands: { TR: 6, CC: 7, LR: 6, GRA: 5 }, reviewedAt: 'x' };
+  assert.deepEqual(validateReview(await decodeShare(await encodeShare(review))).bands, review.bands);
+  assert.throws(() => validateReview({ ...review, bands: { TR: 10, CC: 7, LR: 6, GRA: 5 } }), /tidak valid/);
+  assert.throws(() => validateReview({ ...review, bands: { TR: 6, CC: 7, LR: 6 } }), /4 kriteria/);
+  assert.notEqual(shortHash('a'), shortHash('b'));
+}
+console.log('✓ Uji tautan penilaian guru lulus (kompresi, validasi, tautan rusak)');
