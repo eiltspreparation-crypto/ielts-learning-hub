@@ -1,13 +1,24 @@
 {
+  "id": "./",
   "name": "IELTS Learning Hub",
   "short_name": "IELTS Hub",
-  "description": "Platform persiapan IELTS Academic dan General Training: materi, latihan, simulasi ujian, dan pemantauan progres.",
+  "description": "Platform persiapan IELTS Academic dan General Training: materi, latihan, simulasi ujian, dan pemantauan progres. Gratis dan bisa dipakai offline.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
+  "categories": ["education"],
   "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Progress", "url": "./#/progress", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mock Test", "url": "./#/mock-test", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
