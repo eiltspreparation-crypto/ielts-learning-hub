@@ -8,6 +8,7 @@ import { bandLabel } from '../../utils/scoring'
 import { addAttempt, getWritingEntry, saveWritingDraft, saveWritingSubmission } from '../../utils/storage'
 import LevelBadge from '../LevelBadge'
 import Timer from '../Timer'
+import { sessionKey, loadSession, saveSession, clearSession } from '../../utils/testSession'
 import WritingVisual from './WritingVisual'
 import TeacherRequest from '../review/TeacherRequest'
 import AiFeedbackPanel from './AiFeedbackPanel'
@@ -203,6 +204,16 @@ export default function WritingEditor({ topic, onComplete }) {
   const submittingRef = useRef(false)
   const startRef = useRef(0)
   useEffect(() => { startRef.current = Date.now() }, [])
+  // Mock test: jam selesai terkunci (tanpa jeda) dan disimpan, sehingga tetap berjalan setelah halaman dimuat ulang
+  const mockKey = onComplete ? sessionKey(topic.id, { mock: true }) : null
+  const [mockEndAt] = useState(() => {
+    if (!mockKey) return null
+    const saved = loadSession(mockKey, topic.id)
+    if (saved?.endAt) return saved.endAt
+    const endAt = Date.now() + topic.timeMin * 60 * 1000
+    saveSession(mockKey, { testId: topic.id, endAt, startedAt: Date.now() })
+    return endAt
+  })
 
   // Autosave draf (debounce) selama menulis
   useEffect(() => {
@@ -223,6 +234,7 @@ export default function WritingEditor({ topic, onComplete }) {
   const submit = () => {
     if (submittingRef.current || stage !== 'review') return
     submittingRef.current = true
+    if (mockKey) clearSession(mockKey)
     const result = estimateBands(resolved, { words: analysis.words, minWords: topic.minWords })
     setBands(result)
     saveWritingSubmission(topic.id, { text, bands: result })
@@ -274,7 +286,11 @@ export default function WritingEditor({ topic, onComplete }) {
           <div className="space-y-4">
             <div className="card space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Timer seconds={topic.timeMin * 60} autoStart compact stopped={stage !== 'write'} onComplete={() => { setTimeUp(true); setStage('review') }} />
+                {mockEndAt != null ? (
+                  <Timer endAt={mockEndAt} compact stopped={stage !== 'write'} onComplete={() => { setTimeUp(true); setStage('review') }} />
+                ) : (
+                  <Timer seconds={topic.timeMin * 60} autoStart compact stopped={stage !== 'write'} onComplete={() => { setTimeUp(true); setStage('review') }} />
+                )}
                 <span className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
                   <Save size={13} /> {savedAt ? `Draf tersimpan ${savedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}` : 'Draf disimpan otomatis'}
                 </span>

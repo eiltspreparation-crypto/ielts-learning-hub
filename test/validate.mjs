@@ -494,3 +494,55 @@ console.log('✓ Uji suara Listening lulus (kualitas, gender, aksen beragam, pet
   assert.equal(hasProgress(E), false); assert.equal(hasProgress(L), true);
 }
 console.log('✓ Uji sinkronisasi akun lulus (gabung riwayat, item terbaru, reset, idempoten)');
+
+/* ---------- Sesi tes tersimpan & Listening mode ujian ---------- */
+{
+  const { sessionKey, parseSession, loadSession, saveSession, clearSession, clearAllSessions, secondsLeft, countFilled, MAX_AGE_MS } = await import('../src/utils/testSession.js');
+  const { pauseAfterLine, nextPart, transcriptOf, READING_PAUSE_SECONDS } = await import('../src/utils/listeningExam.js');
+  // LocalStorage tiruan
+  const mem = new Map();
+  globalThis.window = { localStorage: {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k),
+    key: (i) => [...mem.keys()][i] ?? null, get length() { return mem.size; },
+  } };
+  const kR = sessionKey('R-T1'), kM = sessionKey('R-T1', { mock: true });
+  assert.notEqual(kR, kM, 'sesi mock terpisah dari latihan');
+  const now = 1_700_000_000_000;
+  saveSession(kR, { testId: 'R-T1', endAt: now + 90_000, answers: { a: 'x', b: '', c: ['A'] }, flags: ['a'], highlights: {}, active: 2 }, now);
+  const back = loadSession(kR, 'R-T1', now + 1000);
+  assert.equal(back.active, 2); assert.deepEqual(back.flags, ['a']); assert.equal(back.answers.a, 'x');
+  assert.equal(countFilled(back.answers), 2, 'jawaban kosong tidak dihitung');
+  assert.equal(secondsLeft(back.endAt, now + 30_500), 60, 'sisa waktu dari jam selesai, dibulatkan ke atas');
+  assert.equal(secondsLeft(back.endAt, now + 999_999), 0);
+  assert.equal(loadSession(kR, 'R-T2', now), null, 'sesi tes lain ditolak');
+  assert.equal(mem.has(kR), false, 'sesi tidak cocok dihapus');
+  saveSession(kR, { testId: 'R-T1', answers: {} }, now);
+  assert.equal(loadSession(kR, 'R-T1', now + MAX_AGE_MS + 1), null, 'sesi basi diabaikan');
+  assert.equal(parseSession('{rusak', 'R-T1', now), null, 'JSON rusak diabaikan');
+  assert.equal(parseSession({ v: 1, testId: 'R-T1', savedAt: now, active: -3, answers: null }, 'R-T1', now).active, 0, 'data aneh dinormalkan');
+  saveSession(kR, { testId: 'R-T1' }, now); saveSession(kM, { testId: 'R-T1' }, now); mem.set('ielts-hub:v1', '{}');
+  clearSession(kR); assert.equal(mem.has(kR), false);
+  clearAllSessions(); assert.equal(mem.has(kM), false, 'semua sesi dihapus'); assert.equal(mem.has('ielts-hub:v1'), true, 'data utama tidak ikut terhapus');
+  delete globalThis.window;
+
+  // Jeda narator: waktu membaca soal hanya di mode ujian
+  const look = { speaker: 'Narrator', text: 'First, you have some time to look at questions one to six.' };
+  const check = { speaker: 'Narrator', text: 'You now have thirty seconds to check your answers to part one.' };
+  const plain = { speaker: 'Narrator', text: 'Now listen carefully and answer questions one to six.' };
+  assert.equal(pauseAfterLine(look, { exam: true }), READING_PAUSE_SECONDS);
+  assert.equal(pauseAfterLine(check, { exam: true }), READING_PAUSE_SECONDS);
+  assert.equal(pauseAfterLine(plain, { exam: true }), 2.5);
+  assert.equal(pauseAfterLine(look), 2.5, 'mode latihan tetap jeda pendek');
+  assert.equal(pauseAfterLine({ speaker: 'Anna', text: 'Hi' }, { exam: true }), 0.4);
+  assert.deepEqual(nextPart(0, 4), { part: 1, line: 0, time: 0 }); assert.equal(nextPart(3, 4), null);
+  // Setiap part tes penuh Listening punya transkrip dan setidaknya satu jeda membaca soal
+  for (const t of listeningTests.filter((x) => x.mode === 'full_test')) {
+    for (const sec of t.sections) {
+      const lines = transcriptOf(sec, listeningTests);
+      if (!lines.length) fail(`${sec.id}: transkrip kosong (mode ujian butuh transkrip atau MP3)`);
+      else if (!lines.some((l) => pauseAfterLine(l, { exam: true }) === READING_PAUSE_SECONDS)) fail(`${sec.id}: tidak ada jeda membaca soal dari narator`);
+    }
+  }
+  if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+}
+console.log('✓ Uji sesi tes & Listening mode ujian lulus (simpan/lanjut, sisa waktu, sesi basi, jeda baca soal)');
