@@ -1,6 +1,6 @@
 /* eslint-disable react/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { isCloudConfigured, watchAuth, syncState, signOut as cloudSignOut, friendlyError } from '../utils/cloud'
+import { isCloudConfigured, watchAuth, syncState, signOut as cloudSignOut, deleteAccount as cloudDeleteAccount, friendlyError } from '../utils/cloud'
 import { mergeStates } from '../utils/sync'
 import { getState, replaceState, clearDevice, defaultState } from '../utils/storage'
 
@@ -143,13 +143,34 @@ export function AuthProvider({ children }) {
     if (clearLocal) { clearDevice(); writeAccount(null) }
   }, [runSync])
 
+  /**
+   * Hapus akun dan semua datanya di cloud, lalu bersihkan progres di perangkat ini.
+   * Sinkronisasi dihentikan dulu agar data tidak terkirim lagi setelah dihapus.
+   */
+  const deleteAccount = useCallback(async ({ password } = {}) => {
+    const u = userRef.current
+    if (!u) throw new Error('Anda belum masuk.')
+    userRef.current = null
+    clearTimeout(timer.current)
+    while (running.current) await new Promise((r) => setTimeout(r, 100))
+    try {
+      await cloudDeleteAccount({ password })
+    } catch (err) {
+      userRef.current = u
+      throw err
+    }
+    clearDevice()
+    writeAccount(null)
+    setSync({ state: 'idle', lastSyncAt: null, error: '' })
+  }, [])
+
   const value = useMemo(
-    () => ({ configured, status, user, sync, syncNow: runSync, signOut }),
-    [configured, status, user, sync, runSync, signOut],
+    () => ({ configured, status, user, sync, syncNow: runSync, signOut, deleteAccount }),
+    [configured, status, user, sync, runSync, signOut, deleteAccount],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
-  return useContext(AuthContext) ?? { configured: false, status: 'disabled', user: null, sync: { state: 'idle' }, syncNow: () => {}, signOut: async () => {} }
+  return useContext(AuthContext) ?? { configured: false, status: 'disabled', user: null, sync: { state: 'idle' }, syncNow: () => {}, signOut: async () => {}, deleteAccount: async () => {} }
 }

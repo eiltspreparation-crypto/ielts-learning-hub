@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LogIn, LogOut, UserPlus, KeyRound, RefreshCw, Cloud, CloudOff, CheckCircle2, AlertTriangle, Loader2, ShieldCheck } from 'lucide-react'
+import { LogIn, LogOut, UserPlus, KeyRound, RefreshCw, Cloud, CloudOff, CheckCircle2, AlertTriangle, Loader2, ShieldCheck, Trash2 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { useAppState } from '../hooks/useAppState'
 import { signIn, signUp, signInWithGoogle, resetPassword, friendlyError } from '../utils/cloud'
@@ -38,6 +38,71 @@ export function SyncStatus({ sync, compact = false }) {
       <Icon size={16} className={s.spin ? 'animate-spin' : ''} /> {s.text}
       {!compact && sync.lastSyncAt && sync.state !== 'syncing' && <span className="text-slate-500 dark:text-slate-400">· terakhir {fmt(sync.lastSyncAt)}</span>}
     </p>
+  )
+}
+
+const PRIVACY_URL = `${import.meta.env.BASE_URL}privacy.html`
+const CONFIRM_WORD = 'HAPUS'
+
+function DeleteAccount() {
+  const { user, deleteAccount } = useAuth()
+  const [open, setOpen] = useState(false)
+  const [word, setWord] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const needsPassword = user.providers?.includes('password')
+  const ready = word.trim().toUpperCase() === CONFIRM_WORD && (!needsPassword || password)
+
+  const onDelete = async (e) => {
+    e.preventDefault()
+    if (busy || !ready) return
+    if (navigator.onLine === false) return setError('Butuh koneksi internet untuk menghapus akun.')
+    setBusy(true)
+    setError('')
+    try {
+      await deleteAccount({ password })
+    } catch (err) {
+      setError(friendlyError(err))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="card space-y-3 border-rose-200 dark:border-rose-500/30">
+      <h2 className="font-semibold text-rose-700 dark:text-rose-300">Hapus akun</h2>
+      <p className="text-sm text-slate-600 dark:text-slate-300">
+        Menghapus akun secara permanen: akun login, seluruh progres yang tersimpan di cloud, dan progres di perangkat ini.
+        Tindakan ini tidak bisa dibatalkan. Bila ingin menyimpan salinan, unduh dulu <Link to="/settings" className="text-brand-700 underline dark:text-brand-200">backup di Pengaturan</Link>.
+      </p>
+      {!open ? (
+        <button type="button" className="btn border border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-500/40 dark:text-rose-300 dark:hover:bg-rose-500/10" onClick={() => setOpen(true)}>
+          <Trash2 size={16} /> Hapus akun saya
+        </button>
+      ) : (
+        <form onSubmit={onDelete} className="space-y-3" noValidate>
+          <label className="block text-sm font-medium">Ketik <strong>{CONFIRM_WORD}</strong> untuk konfirmasi
+            <input className={field} value={word} onChange={(e) => setWord(e.target.value)} autoComplete="off" />
+          </label>
+          {needsPassword ? (
+            <label className="block text-sm font-medium">Password akun
+              <input className={field} type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+            </label>
+          ) : (
+            <p className="text-sm text-slate-500 dark:text-slate-400">Anda akan diminta memilih akun Google sekali lagi untuk verifikasi.</p>
+          )}
+          {error && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
+          <div className="flex flex-wrap gap-2">
+            <button className="btn bg-rose-600 text-white hover:bg-rose-700 disabled:opacity-50" disabled={busy || !ready}>
+              <Trash2 size={16} /> {busy ? 'Menghapus…' : 'Hapus akun permanen'}
+            </button>
+            <button type="button" className="btn border border-slate-300 dark:border-slate-700" onClick={() => { setOpen(false); setWord(''); setPassword(''); setError('') }} disabled={busy}>
+              Batal
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
   )
 }
 
@@ -103,6 +168,8 @@ function SignedIn() {
           <LogOut size={16} /> {busy ? 'Keluar…' : 'Keluar'}
         </button>
       </div>
+
+      <DeleteAccount />
     </div>
   )
 }
@@ -210,6 +277,12 @@ function SignedOut() {
         </button>
       </form>
 
+      {mode === 'register' && (
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Dengan membuat akun, Anda menyetujui <a href={PRIVACY_URL} className="text-brand-700 underline dark:text-brand-200">Kebijakan Privasi</a>.
+        </p>
+      )}
+
       <p className="text-center text-sm">
         {mode === 'reset' ? (
           <button type="button" className="text-brand-700 hover:underline dark:text-brand-200" onClick={() => setMode('login')}>Kembali ke halaman masuk</button>
@@ -245,7 +318,8 @@ export default function Account() {
       <p className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
         <ShieldCheck size={14} className="mt-0.5 shrink-0" />
         Data akun hanya bisa dibaca oleh pemilik akun. Password dikelola Firebase Authentication (Google) dan tidak pernah disimpan oleh aplikasi ini.
-        API key AI Feedback tidak ikut disinkronkan.
+        API key AI Feedback tidak ikut disinkronkan.{' '}
+        <a href={PRIVACY_URL} className="underline">Kebijakan Privasi</a>
       </p>
     </div>
   )

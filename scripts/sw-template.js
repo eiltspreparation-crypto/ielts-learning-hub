@@ -23,11 +23,18 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/audio/')) return
 
   // Halaman: jaringan dulu (agar rilis baru cepat terpakai), cadangan dari cache saat offline
+  // Hanya halaman aplikasi (index.html) yang menimpa cache index.html; halaman statis lain
+  // (privacy.html, hapus-akun.html) disimpan dengan namanya sendiri.
   if (request.mode === 'navigate') {
+    const isShell = /\/(index\.html)?$/.test(url.pathname)
     event.respondWith(
       fetch(request)
-        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('index.html', copy)); return res })
-        .catch(() => caches.match('index.html', { ignoreVary: true })),
+        .then((res) => {
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(isShell ? 'index.html' : request, copy)) }
+          return res
+        })
+        .catch(() => caches.match(isShell ? 'index.html' : request, { ignoreSearch: true, ignoreVary: true })
+          .then((hit) => hit || caches.match('index.html', { ignoreVary: true }))),
     )
     return
   }

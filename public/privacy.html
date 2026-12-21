@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi · IELTS Learning Hub</title>
+<meta name="description" content="Kebijakan privasi IELTS Learning Hub: data apa yang disimpan, untuk apa, dan cara menghapusnya.">
+<link rel="icon" type="image/svg+xml" href="./icons/logo.svg">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{color-scheme:light dark;--fg:#0f172a;--muted:#475569;--bg:#fff;--card:#f8fafc;--line:#e2e8f0;--brand:#2563eb}
+@media (prefers-color-scheme:dark){:root{--fg:#e2e8f0;--muted:#94a3b8;--bg:#0f172a;--card:#1e293b;--line:#334155;--brand:#93c5fd}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;color:var(--fg);background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem}header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+header img{width:44px;height:44px;border-radius:12px}header span{font-weight:700}h1{font-size:1.75rem;line-height:1.25;margin:.25rem 0}
+h2{font-size:1.15rem;margin-top:2rem}a{color:var(--brand)}.muted{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:var(--card)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;margin:1rem 0}.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:.6rem 1rem;border-radius:10px;font-weight:600}
+ol li,ul li{margin:.3rem 0}footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<header><img src="./icons/icon-192.png" alt=""><span>IELTS Learning Hub</span></header>
+<h1>Kebijakan Privasi</h1>
+<p class="muted">Berlaku sejak 21 Desember 2026</p>
+
+<p>IELTS Learning Hub ("aplikasi") adalah platform belajar IELTS gratis dan open source, tersedia sebagai situs web di
+<a href="https://eiltspreparation-crypto.github.io/ielts-learning-hub/">eiltspreparation-crypto.github.io/ielts-learning-hub</a>
+dan sebagai aplikasi Android yang menampilkan situs yang sama. Kebijakan ini menjelaskan data apa yang diproses aplikasi, untuk apa, dan bagaimana Anda mengendalikannya.</p>
+
+<div class="box"><strong>Ringkasnya:</strong> semua fitur bisa dipakai tanpa akun, dan tanpa akun data Anda hanya tersimpan di perangkat Anda sendiri.
+Aplikasi tidak menampilkan iklan, tidak memakai pelacak analitik, dan tidak menjual atau membagikan data Anda untuk tujuan pemasaran.</div>
+
+<h2>1. Data yang disimpan di perangkat Anda</h2>
+<p>Progres belajar disimpan di penyimpanan lokal browser (LocalStorage) perangkat Anda: nama profil dan target band yang Anda isi, hasil latihan dan mock test,
+materi yang sudah selesai, kosakata yang ditandai, draf dan jawaban Writing, transkrip Speaking, serta pengaturan seperti tema. Data ini tidak dikirim ke mana pun kecuali Anda login (bagian 2).
+Anda bisa menghapusnya kapan saja lewat <em>Pengaturan &gt; Reset semua data</em> atau dengan menghapus data situs di browser.</p>
+
+<h2>2. Akun (opsional)</h2>
+<p>Bila Anda mendaftar atau masuk, aplikasi memakai <a href="https://firebase.google.com/support/privacy">Firebase Authentication dan Cloud Firestore</a> (layanan Google) untuk:</p>
+<table>
+<tr><th>Data</th><th>Tujuan</th></tr>
+<tr><td>Alamat email, nama tampilan, dan foto profil (bila masuk dengan Google)</td><td>Membuat akun dan menampilkan siapa yang sedang masuk</td></tr>
+<tr><td>Password (akun email)</td><td>Login. Password dikelola Firebase dan tidak pernah bisa dibaca oleh pengembang aplikasi</td></tr>
+<tr><td>Salinan progres belajar dari bagian 1</td><td>Sinkronisasi progres antar-perangkat</td></tr>
+</table>
+<p>Data akun hanya bisa dibaca dan diubah oleh pemilik akun itu sendiri (dijaga oleh aturan keamanan database). Data dikirim melalui koneksi terenkripsi (HTTPS).
+API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
+
+<h2>3. Mikrofon dan suara</h2>
+<ul>
+<li><strong>Rekaman suara</strong> di modul Speaking hanya disimpan sementara di memori perangkat agar Anda bisa memutarnya kembali, dan hilang saat halaman ditutup. Rekaman tidak diunggah ke server aplikasi.</li>
+<li><strong>Speech-to-Text</strong> memakai fitur pengenalan suara bawaan browser (Web Speech API). Di sebagian browser, termasuk Google Chrome, suara diproses oleh server penyedia browser sesuai kebijakan privasi penyedia tersebut. Fitur ini hanya aktif saat Anda menekan tombol rekam, dan izin mikrofon bisa dicabut kapan saja di pengaturan browser atau perangkat.</li>
+<li><strong>Suara pembaca</strong> (text-to-speech) memakai suara bawaan perangkat; teks yang dibacakan adalah materi latihan aplikasi.</li>
+</ul>
+
+<h2>4. AI Feedback Writing (opsional)</h2>
+<p>Fitur ini hanya berjalan bila Anda mengaktifkannya sendiri:</p>
+<ul>
+<li><strong>AI bawaan Chrome</strong>: tulisan diproses di perangkat Anda dan tidak dikirim ke server.</li>
+<li><strong>API key Gemini milik Anda</strong>: saat Anda meminta feedback, teks soal dan tulisan Anda dikirim langsung dari perangkat ke Google Gemini API memakai key Anda, dan tunduk pada <a href="https://ai.google.dev/gemini-api/terms">ketentuan Gemini API</a>. Key disimpan hanya di perangkat Anda.</li>
+</ul>
+
+<h2>5. Penilaian guru lewat tautan</h2>
+<p>Bila Anda membagikan tulisan ke guru, isi tulisan dan nilai dimasukkan ke dalam tautan itu sendiri (bukan disimpan di server). Tautan hanya diterima oleh orang yang Anda kirimi, lewat aplikasi pesan pilihan Anda.</p>
+
+<h2>6. Hosting</h2>
+<p>Aplikasi di-hosting di GitHub Pages. Seperti semua situs web, GitHub dapat mencatat data teknis kunjungan (misalnya alamat IP) untuk keamanan dan operasional, sesuai <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">pernyataan privasi GitHub</a>.</p>
+
+<h2>7. Penyimpanan dan penghapusan data</h2>
+<p>Data akun disimpan selama akun Anda ada. Anda bisa menghapus akun dan semua data cloud-nya kapan saja langsung di aplikasi lewat menu <em>Akun &gt; Hapus akun</em>.
+Penghapusan berlaku segera dan permanen. Panduan lengkap ada di halaman <a href="./hapus-akun.html">Hapus akun</a>.</p>
+
+<h2>8. Anak-anak</h2>
+<p>Aplikasi ditujukan untuk pengguna berusia 13 tahun ke atas. Kami tidak dengan sengaja mengumpulkan data pribadi anak di bawah 13 tahun. Pengguna di bawah umur sebaiknya memakai aplikasi dengan persetujuan orang tua atau wali. Tanpa akun, tidak ada data pribadi yang dikirim ke server.</p>
+
+<h2>9. Perubahan kebijakan</h2>
+<p>Bila kebijakan ini berubah, versi terbaru beserta tanggal berlakunya dipublikasikan di halaman ini.</p>
+
+<h2>10. Kontak</h2>
+<p>Pertanyaan tentang privasi dapat diajukan melalui <a href="https://github.com/eiltspreparation-crypto/ielts-learning-hub/issues">halaman Issues proyek di GitHub</a>.</p>
+
+<p class="muted">IELTS Learning Hub adalah aplikasi latihan independen. Estimasi band di aplikasi bukan skor resmi IELTS.</p>
+<footer class="muted">
+<p><a href="./">Kembali ke aplikasi</a> · <a href="./privacy.html">Kebijakan Privasi</a> · <a href="./hapus-akun.html">Hapus akun</a></p>
+</footer>
+</main>
+</body>
+</html>
