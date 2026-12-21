@@ -77,6 +77,11 @@ dan bisa dilanjutkan di perangkat lain. Tanpa login, aplikasi tetap berjalan pen
   `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`
   (atau `.env.production` lokal, lihat `.env.example`). Bila kosong, menu Akun menampilkan "Login belum diaktifkan".
 
+- **Hapus akun**: menu Akun > Hapus akun (verifikasi password atau akun Google) menghapus dokumen `users/{uid}`,
+  akun Firebase, dan progres di perangkat. Panduan web untuk Google Play ada di `public/hapus-akun.html`.
+- **Kebijakan privasi**: `public/privacy.html` (URL publik untuk Google Play:
+  https://eiltspreparation-crypto.github.io/ielts-learning-hub/privacy.html).
+
 ### Menyiapkan Firebase (sekali saja, tanpa kartu kredit)
 
 1. Buka https://console.firebase.google.com, **Create a project** (Google Analytics boleh dimatikan). Paket Spark gratis.

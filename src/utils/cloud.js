@@ -52,6 +52,7 @@ const MESSAGES = {
   'auth/unauthorized-domain': 'Domain ini belum diizinkan di Firebase (Authentication > Settings > Authorized domains).',
   'auth/operation-not-allowed': 'Metode login ini belum diaktifkan di Firebase Console.',
   'auth/account-exists-with-different-credential': 'Email ini sudah terdaftar dengan metode login lain.',
+  'auth/user-mismatch': 'Akun Google yang dipilih berbeda dengan akun yang sedang masuk.',
   'auth/requires-recent-login': 'Demi keamanan, keluar lalu masuk lagi sebelum melakukan ini.',
   'permission-denied': 'Akses data ditolak. Pastikan Firestore Security Rules sudah dipasang.',
   unavailable: 'Server tidak dapat dihubungi. Progres tetap tersimpan di perangkat dan akan dikirim nanti.',
@@ -63,7 +64,9 @@ export function friendlyError(err) {
   return MESSAGES[code] ?? err?.message ?? 'Terjadi kesalahan. Coba lagi.'
 }
 
-const pickUser = (u) => (u ? { uid: u.uid, email: u.email, name: u.displayName || '', photo: u.photoURL || '' } : null)
+const pickUser = (u) => (u
+  ? { uid: u.uid, email: u.email, name: u.displayName || '', photo: u.photoURL || '', providers: (u.providerData ?? []).map((p) => p.providerId) }
+  : null)
 
 /** Pantau status login. Mengembalikan fungsi untuk berhenti memantau. */
 export function watchAuth(callback, onError) {
@@ -152,6 +155,30 @@ export async function syncState(uid, merge) {
 export async function deleteCloudData(uid) {
   const ctx = await sdk()
   await ctx.fs.deleteDoc(userDoc(ctx, uid))
+}
+
+/**
+ * Hapus akun secara permanen: data progres di Firestore lalu akun Firebase Authentication.
+ * Firebase mewajibkan login ulang sebelum menghapus akun, jadi pengguna diverifikasi dulu:
+ * password untuk akun email, jendela Google untuk akun Google. Verifikasi dilakukan sebelum
+ * data dihapus agar akun tidak tertinggal tanpa data bila verifikasi gagal.
+ */
+export async function deleteAccount({ password } = {}) {
+  const ctx = await sdk()
+  const { auth, a } = ctx
+  const u = a.currentUser
+  if (!u) throw new Error('Anda belum masuk.')
+  const providers = (u.providerData ?? []).map((p) => p.providerId)
+  if (providers.includes('password')) {
+    if (!password) throw Object.assign(new Error('Masukkan password untuk konfirmasi.'), { code: 'auth/missing-password' })
+    await auth.reauthenticateWithCredential(u, auth.EmailAuthProvider.credential(u.email, password))
+  } else if (providers.includes('google.com')) {
+    const provider = new auth.GoogleAuthProvider()
+    provider.setCustomParameters({ prompt: 'select_account', login_hint: u.email ?? '' })
+    await auth.reauthenticateWithPopup(u, provider)
+  }
+  await ctx.fs.deleteDoc(userDoc(ctx, u.uid))
+  await auth.deleteUser(u)
 }
 
 export { isCloudConfigured }
