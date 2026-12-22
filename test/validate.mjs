@@ -362,6 +362,12 @@ console.log('✓ Uji analisis Writing lulus (cek otomatis, cap band, nada surat,
   const resolvedNo = resolveSpeakingChecklist(speakingChecklist, noStt, {});
   assert.ok(resolvedNo.FC.find((i) => i.id === 'pace').isAuto === false);
   assert.ok(!resolvedNo.P.some((i) => i.id === 'clarity'), 'item khusus STT disembunyikan tanpa transkrip');
+  // Tanpa transkrip dan tanpa bukti: belum bisa dinilai, bukan band 4–5
+  const none = estimateSpeakingBands(resolvedNo);
+  assert.equal(none.overall, null); assert.deepEqual(none.missing, ['FC', 'LR', 'GRA', 'P']); assert.deepEqual(none.criteria, {});
+  const some = estimateSpeakingBands(resolveSpeakingChecklist(speakingChecklist, noStt, { 'FC.pace': true, 'LR.topic': true, 'GRA.tenses': true }));
+  assert.equal(typeof some.overall, 'number'); assert.deepEqual(some.missing, ['P'], 'Pronunciation boleh kosong');
+  assert.equal(estimateSpeakingBands(resolveSpeakingChecklist(speakingChecklist, a, {})).overall != null, true, 'dengan transkrip tetap ada estimasi');
   assert.equal(countFillers('Um, I think, you know, it was er fine. Summer!', speakingConfig.autoMetrics.fillerWords), 3, '"summer" bukan filler');
   for (const kind of ['part1', 'part2', 'part3']) for (const item of speakingTopics[kind]) assert.ok(buildTurns(kind, item, speakingTopics, speakingConfig).length >= 1);
   for (const t of speakingFullTests) buildTurns('full', t, speakingTopics, speakingConfig).forEach((x) => assert.ok(x.prompt && x.say, `${t.id}: giliran tanpa prompt`));
@@ -677,6 +683,19 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
   assert.deepEqual(feedbackSchema('speaking').properties.criteria.required, ['FC', 'LR', 'GRA']);
   const c = (band) => ({ band, strengths: [], improvements: [] });
   assert.equal(parseFeedback({ criteria: { FC: c(6), LR: c(6), GRA: c(5) }, summary: '', corrections: [] }, 'speaking').overall, 5.5);
+  // Dari rekaman: Pronunciation ikut dinilai, transkrip wajib, tanpa ucapan tidak ada nilai
+  const pa = buildSpeakingPrompt([{ part: 2, prompt: 'Describe a gift', bullets: [], transcript: 'RAHASIA', durationSec: 61 }], { audio: true });
+  assert.match(pa.system, /P = Pronunciation/); assert.doesNotMatch(pa.system, /Do not judge pronunciation/); assert.doesNotMatch(pa.user, /RAHASIA/);
+  assert.deepEqual(feedbackSchema('speaking-audio').properties.criteria.required, ['FC', 'LR', 'GRA', 'P']);
+  const heard = { speechHeard: true, transcripts: ['It was a gift', ''], criteria: { FC: c(6), LR: c(6), GRA: c(5), P: c(7) }, summary: '', corrections: [] };
+  assert.deepEqual(parseFeedback(heard, 'speaking-audio').transcripts, ['It was a gift', '']); assert.equal(parseFeedback(heard, 'speaking-audio').criteria.P, 7);
+  assert.throws(() => parseFeedback({ ...heard, speechHeard: false }, 'speaking-audio'), /tidak mendengar/);
+  assert.throws(() => parseFeedback({ ...heard, transcripts: [''] }, 'speaking-audio'), /tidak mendengar/);
+  let sent; await runGemini({ system: 's', user: 'u', audio: { mimeType: 'audio/wav', data: 'AA' } }, {}, { apiKey: 'k', fetchImpl: async (_, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{}' }] } }] }) }; } });
+  assert.deepEqual(sent.contents[0].parts, [{ inlineData: { mimeType: 'audio/wav', data: 'AA' } }, { text: 'u' }]);
+  const { wavRateFor } = await import('../src/utils/recordings.js');
+  const longest = 7 * speakingConfig.part1.maxSec + speakingConfig.part2.speakMaxSec + 5 * speakingConfig.part3.maxSec + 13 * 0.8;
+  assert.equal(wavRateFor(120), 16000); assert.ok(wavRateFor(longest) >= 8000, 'tes penuh terpanjang tetap muat'); assert.equal(wavRateFor(3600), null);
   const mem = new Map();
   globalThis.window = { localStorage: { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) } };
   await assert.rejects(runShared(p, {}, { run: async () => { throw new Error('[429] quota exceeded'); } }), /Kuota gratis/);

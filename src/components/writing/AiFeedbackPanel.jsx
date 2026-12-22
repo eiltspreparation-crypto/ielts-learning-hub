@@ -11,12 +11,11 @@ const PROVIDER_LABEL = { chrome: 'AI bawaan Chrome (di perangkat)', gemini: 'Gem
 const TASK_LABEL = { task1: 'Task 1', task2: 'Task 2' }
 
 /**
- * Panel AI Feedback untuk Writing (text) atau Speaking (turns = giliran bertranskrip).
+ * Panel AI Feedback untuk Writing (text) atau Speaking (turns = giliran; recordings = rekaman sejajar dengan turns).
  * Tidak menggantikan penilaian diri; hanya pendapat kedua. topic: { id, title, … }.
  */
-export default function AiFeedbackPanel({ topic, text, turns, words }) {
+export default function AiFeedbackPanel({ topic, text, turns, recordings, words }) {
   const criteria = turns ? SPEAKING_CRITERIA : WRITING_CRITERIA
-  const what = turns ? 'Transkrip jawaban' : 'Tulisan'
 
   const { settings } = useAppState()
   const ai = settings.ai ?? { provider: 'auto' }
@@ -30,6 +29,7 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
     return prev && prev.text === text ? prev : null
   })
   const [saved, setSaved] = useState(() => Boolean(result?.savedToProgress))
+  const [mode, setMode] = useState('audio') // audio | transcript, hanya bila keduanya tersedia
   const abortRef = useRef(null)
 
   useEffect(() => {
@@ -38,6 +38,13 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
     return () => { live = false; abortRef.current?.abort() }
   }, [ai.provider])
 
+  // AI bawaan Chrome hanya membaca teks; Gemini juga bisa mendengar rekaman
+  const hasTranscript = Boolean(turns?.some((t) => t.transcript))
+  const hasAudio = Boolean(recordings?.some(Boolean))
+  const canHear = hasAudio && needsAdult(provider?.id)
+  const useAudio = canHear && (mode === 'audio' || !hasTranscript)
+  const what = useAudio ? 'Rekaman suara' : turns ? 'Transkrip jawaban' : 'Tulisan'
+
   const run = async () => {
     if (status === 'running' || !provider?.id) return
     setStatus('running'); setError(''); setProgress(null)
@@ -45,7 +52,7 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
     abortRef.current = ctrl
     try {
       const fb = await getAiFeedback({
-        topic, text, turns, words, provider: provider.id, apiKey: getGeminiKey(), model: ai.model, language: ai.language,
+        topic, text, turns, recordings: useAudio ? recordings : undefined, words, provider: provider.id, apiKey: getGeminiKey(), model: ai.model, language: ai.language,
         onProgress: (p) => setProgress(p), signal: ctrl.signal,
       })
       const record = { ...fb, text }
@@ -69,14 +76,15 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
     setSaved(true)
   }
 
-  const gated = provider?.id && needsAdult(provider.id) && !ai.adult
-  if (turns && !turns.some((t) => t.transcript)) return null // tanpa transkrip tidak ada yang bisa dibaca AI
+  const gated = provider?.id && needsAdult(provider.id) && !(ai.adult && (!useAudio || ai.audio))
+  const unreadable = provider?.id && turns && !hasTranscript && !canHear
+  if (turns && !hasTranscript && !hasAudio) return null // tidak ada yang bisa dinilai AI
   return (
     <div className="card space-y-3">
       <div className="flex flex-wrap items-start gap-2">
         <div className="flex-1">
           <p className="flex items-center gap-2 font-semibold"><Sparkles size={18} className="text-brand-600" /> AI Feedback <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">estimasi</span></p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Pendapat kedua dari AI berdasarkan band descriptor IELTS. Tetap estimasi, bukan skor resmi, dan bisa keliru.{turns && ' AI hanya membaca transkrip, jadi Pronunciation tidak dinilai.'}</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Pendapat kedua dari AI berdasarkan band descriptor IELTS. Tetap estimasi, bukan skor resmi, dan bisa keliru.{turns && (useAudio ? ' AI mendengarkan rekaman Anda dan menilai keempat kriteria, termasuk Pronunciation.' : ' AI hanya membaca transkrip, jadi Pronunciation tidak dinilai.')}</p>
         </div>
         {provider?.id && <span className="text-xs text-slate-500 dark:text-slate-400">{PROVIDER_LABEL[provider.id]}</span>}
       </div>
@@ -88,14 +96,30 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
         </div>
       )}
 
-      {gated && (
+      {unreadable && (
+        <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+          <p>Jawaban ini tidak punya transkrip, dan AI bawaan Chrome tidak bisa mendengar rekaman. Pilih Gemini di Pengaturan, atau minta penilaian guru.</p>
+          <Link to="/settings" className="btn-ghost -ml-2 mt-1 px-2">Atur AI Feedback <ArrowRight size={14} /></Link>
+        </div>
+      )}
+
+      {canHear && hasTranscript && status !== 'running' && (
+        <fieldset className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <legend className="mb-1 font-medium">Yang dinilai AI</legend>
+          {[['audio', 'Rekaman suara (termasuk Pronunciation)'], ['transcript', 'Transkrip saja']].map(([id, label]) => (
+            <label key={id} className="flex cursor-pointer items-center gap-2"><input type="radio" name="ai-mode" checked={mode === id} onChange={() => setMode(id)} /> {label}</label>
+          ))}
+        </fieldset>
+      )}
+
+      {gated && !unreadable && (
         <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
-          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={false} onChange={() => saveSettings({ ai: { ...ai, adult: true } })} />
-          <span>Saya berusia 18 tahun ke atas dan setuju {what.toLowerCase()} saya dikirim ke Google Gemini. Google mewajibkan batas usia ini, dan pada layanan gratis isinya bisa dibaca peninjau Google. Jika tidak setuju, gunakan penilaian guru.</span>
+          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={false} onChange={() => saveSettings({ ai: { ...ai, adult: true, ...(useAudio && { audio: true }) } })} />
+          <span>Saya berusia 18 tahun ke atas dan setuju {what.toLowerCase()} saya dikirim ke Google Gemini. Google mewajibkan batas usia ini, dan pada layanan gratis isinya bisa {useAudio ? 'didengar' : 'dibaca'} peninjau Google. Jika tidak setuju, gunakan penilaian guru.</span>
         </label>
       )}
 
-      {provider?.id && !gated && status !== 'running' && (
+      {provider?.id && !gated && !unreadable && status !== 'running' && (
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="btn-primary" onClick={run}><Sparkles size={16} /> {result ? 'Minta ulang AI Feedback' : 'Minta AI Feedback'}</button>
           {provider.id === 'chrome' && provider.chrome !== 'available' && <span className="text-xs text-slate-500">Pertama kali, Chrome akan mengunduh model AI (sekali saja, butuh Wi-Fi).</span>}
@@ -107,7 +131,7 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
       {status === 'running' && (
         <div className="flex flex-wrap items-center gap-3 text-sm" aria-live="polite">
           <Loader2 size={18} className="animate-spin text-brand-600" />
-          {progress != null && progress < 1 ? `Mengunduh model AI… ${Math.round(progress * 100)}%` : 'AI sedang membaca jawaban Anda… (bisa 10–60 detik)'}
+          {progress != null && progress < 1 ? `Mengunduh model AI… ${Math.round(progress * 100)}%` : `AI sedang ${useAudio ? 'mendengarkan rekaman' : 'membaca jawaban'} Anda… (bisa 10–60 detik)`}
           <button type="button" className="btn-ghost px-2" onClick={() => abortRef.current?.abort()}><X size={14} /> Batal</button>
         </div>
       )}
@@ -136,6 +160,13 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
               </div>
             ))}
           </div>
+          {result.transcripts?.length > 0 && (
+            <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+              <p className="font-semibold">Yang didengar AI</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Bila teks ini jauh berbeda dari ucapan Anda, abaikan nilainya dan rekam ulang.</p>
+              <ol className="mt-1 max-h-60 space-y-1 overflow-y-auto">{result.transcripts.map((t, i) => <li key={i}>{result.prompts.length > 1 && <span className="block text-xs font-medium">{result.prompts[i]}</span>}{t || '(tidak terdengar ucapan)'}</li>)}</ol>
+            </div>
+          )}
           {result.corrections.length > 0 && (
             <div>
               <p className="mb-1 text-sm font-semibold">Koreksi dari AI</p>

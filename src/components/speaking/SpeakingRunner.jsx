@@ -4,12 +4,12 @@ import { ArrowLeft, Mic, Square, Volume2, RotateCcw, ChevronRight, Target, Check
 import { SPEAKING_CRITERIA } from '../../data/schema'
 import { speakingConfig, speakingTopics, speakingChecklist, part3Frame } from '../../data/speakingTopics'
 import { grammarRules } from '../../data/writingTopics'
-import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, OFF_TOPIC_CAP } from '../../utils/speaking'
+import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, missingText, OFF_TOPIC_CAP } from '../../utils/speaking'
 import { bandLabel } from '../../utils/scoring'
 import { addAttempt } from '../../utils/storage'
 import { speak, canSpeak } from '../../utils/speech'
 import { formatTime } from '../../utils/timer'
-import { useSpeechRecorder } from '../../hooks/useSpeechRecorder'
+import { useSpeechRecorder, sttReason } from '../../hooks/useSpeechRecorder'
 import LevelBadge from '../LevelBadge'
 import AudioPlayer from '../test/AudioPlayer'
 import EvidenceItem from '../EvidenceItem'
@@ -116,7 +116,7 @@ function TurnView({ turn, index, total, onDone, autoStart }) {
           <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"><div className={`h-1.5 rounded-full ${minReached ? 'bg-brand-600' : 'bg-amber-500'}`} style={{ width: `${pct}%` }} /></div>
           {turn.minSec && <p className="text-xs text-slate-500 dark:text-slate-400">{minReached ? 'Sudah lebih dari 1 menit. Lanjutkan sampai mendekati 2 menit.' : `Usahakan bicara minimal ${turn.minSec / 60} menit.`}</p>}
           <p className="min-h-12 rounded-lg border border-dashed border-slate-300 p-2 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-300" aria-live="polite">
-            {rec.liveText || (rec.support.stt ? 'Transkrip akan muncul di sini…' : 'Browser ini tidak mendukung transkrip otomatis; rekaman tetap berjalan.')}
+            {rec.liveText || (rec.sttError ? `Transkrip belum berjalan: ${sttReason(rec.sttError)}. Rekaman suara tetap berjalan, jadi lanjutkan saja berbicara. Setelah selesai, AI bisa menilai dari rekaman.` : rec.support.stt ? 'Transkrip akan muncul di sini…' : 'Browser ini tidak mendukung transkrip otomatis; rekaman tetap berjalan.')}
           </p>
           <button type="button" className="btn-primary" onClick={finish}><Square size={16} /> Selesai menjawab</button>
         </div>
@@ -129,6 +129,7 @@ function TurnView({ turn, index, total, onDone, autoStart }) {
             <span className="font-medium">Transkrip ({formatTime(Math.round(result.durationSec))}): </span>
             {result.transcript || <span className="text-slate-500">— tidak ada transkrip —</span>}
           </p>
+          {!result.transcript && result.sttError && <p className="flex items-start gap-1.5 text-sm text-amber-700 dark:text-amber-300"><AlertTriangle size={16} className="mt-0.5 shrink-0" /> <span>Transkrip gagal karena {sttReason(result.sttError)} (kode: {result.sttError}). {result.blob ? 'Jawaban Anda tetap bisa dinilai AI atau guru dari rekaman ini.' : 'Periksa izin mikrofon, lalu rekam ulang.'}</span></p>}
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary" onClick={() => onDone({ ...turn, ...result, notes })}>
               {index + 1 < total ? <>Lanjut <ChevronRight size={16} /></> : <>Selesai, lihat hasil <ChevronRight size={16} /></>}
@@ -185,7 +186,7 @@ function Review({ recorded, onSubmit }) {
       <div className="space-y-4">
         <div className="card space-y-3">
           <p className="font-semibold">1. Cek otomatis</p>
-          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"><Info size={16} className="mt-0.5 shrink-0" /> Transkrip tidak tersedia, jadi hanya durasi yang dinilai otomatis. Item lain dinilai dengan mendengarkan rekaman Anda.</p>}
+          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"><Info size={16} className="mt-0.5 shrink-0" /> Transkrip tidak tersedia, jadi hanya durasi yang bisa dicek otomatis. Dengarkan rekaman Anda, lalu pilih bukti minimal satu poin untuk setiap kriteria. Di halaman berikutnya, AI juga bisa menilai langsung dari rekaman.</p>}
           <TopicMatchNotice match={analysis.topicMatch} criterion={SPEAKING_CRITERIA.FC.label} cap={OFF_TOPIC_CAP} />
           <div className="grid grid-cols-3 gap-2">
             <MetricTile label="Durasi bicara" value={formatTime(Math.round(analysis.speakSec))} />
@@ -298,7 +299,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
       skill: 'speaking', module: `${KIND_LABEL[kind]} · ${title}`, testId: item.id, mode: onComplete ? 'mock' : kind,
       band: bands.overall, criteria: bands.criteria, words: analysis.words, durationSec: Math.round(analysis.speakSec),
     })
-    if (onComplete) keepRecordings(item.id, recorded.map((t) => t.blob).filter(Boolean))
+    if (onComplete) keepRecordings(item.id, recorded.map((t) => t.blob ?? null))
     if (onComplete) return onComplete({ band: bands.overall, criteria: bands.criteria, words: analysis.words, attemptId: id, submission: { turns: turnData, bands } })
     setResult({ ...bands, turnData, attemptId: id })
     setStage('done')
@@ -327,7 +328,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
         <div className="card space-y-3">
           <p className="text-sm">{turns.length} pertanyaan. Examiner membacakan setiap pertanyaan (suara browser), lalu Anda menjawab dan rekaman berhenti otomatis di batas waktu{kind === 'part2' || kind === 'test' ? '; Part 2 diawali 1 menit persiapan' : ''}.</p>
           <ul className="list-disc space-y-0.5 pl-6 text-sm text-slate-600 dark:text-slate-300">
-            <li>Rekaman hanya disimpan di memori browser dan hilang saat halaman ditutup. Aplikasi tidak mengunggahnya.</li>
+            <li>Rekaman hanya disimpan di memori browser dan hilang saat halaman ditutup. Rekaman baru dikirim ke Google Gemini bila Anda memilih penilaian AI dari rekaman dan menyetujuinya.</li>
             <li>Transkrip dibuat oleh fitur pengenalan suara bawaan browser{rec.support.stt ? ' (di Chrome diproses oleh server Google)' : ''}.</li>
             {!rec.support.stt && <li className="text-amber-700 dark:text-amber-300">Browser ini tidak mendukung transkrip otomatis. Coba Chrome atau Edge untuk metrik kecepatan bicara, filler dan kosakata.</li>}
           </ul>
@@ -350,11 +351,20 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
         <>
           <div className="card space-y-3">
             <div className="flex flex-wrap items-center gap-4">
-              <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white"><div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{result.overall.toFixed(1)}</p></div></div>
+              <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white"><div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{result.overall?.toFixed(1) ?? '–'}</p></div></div>
               <div>
-                <p className="text-lg font-semibold">Estimasi band Speaking: {result.overall.toFixed(1)} · {bandLabel(result.overall)}</p>
-                <p className="my-1"><SourceBadge source="self" /></p>
-                <p className="text-sm text-slate-600 dark:text-slate-300">Estimasi dari metrik otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.</p>
+                {result.overall == null ? (
+                  <>
+                    <p className="text-lg font-semibold">Belum bisa dinilai</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-300">Belum ada bukti untuk {missingText(result.missing)}. Minta AI Feedback atau penilaian guru di bawah, atau ulangi latihan dan pilih bukti untuk setiap kriteria.</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-lg font-semibold">Estimasi band Speaking: {result.overall.toFixed(1)} · {bandLabel(result.overall)}</p>
+                    <p className="my-1"><SourceBadge source="self" /></p>
+                    <p className="text-sm text-slate-600 dark:text-slate-300">Estimasi dari metrik otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.{result.missing.length > 0 && ` ${missingText(result.missing)} belum punya bukti, jadi tidak ikut dihitung.`}</p>
+                  </>
+                )}
               </div>
             </div>
             <div className="grid gap-2 sm:grid-cols-4">
@@ -367,8 +377,8 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
               ))}
             </div>
           </div>
-          <AiFeedbackPanel topic={{ id: item.id, title: `${KIND_LABEL[kind]}: ${title}` }} turns={result.turnData} />
-          <TeacherRequest skill="speaking" topicId={item.id} title={`${KIND_LABEL[kind]}: ${title}`} turns={result.turnData} selfBands={{ overall: result.overall, criteria: result.criteria }} refInfo={{ attemptId: result.attemptId }} recordings={recorded.map((t) => t.blob).filter(Boolean)} />
+          <AiFeedbackPanel topic={{ id: item.id, title: `${KIND_LABEL[kind]}: ${title}` }} turns={result.turnData} recordings={recorded.map((t) => t.blob ?? null)} />
+          <TeacherRequest skill="speaking" topicId={item.id} title={`${KIND_LABEL[kind]}: ${title}`} turns={result.turnData} selfBands={result.overall == null ? undefined : { overall: result.overall, criteria: result.criteria }} refInfo={{ attemptId: result.attemptId }} recordings={recorded.map((t) => t.blob).filter(Boolean)} />
           <SampleAudio item={item} kind={kind} />
           <div className="card"><p className="mb-2 font-semibold">Rekaman Anda dan contoh jawaban</p><ol className="space-y-2">{recorded.map((t, i) => <TurnReview key={t.id} t={t} i={i} />)}</ol></div>
           <div className="flex flex-wrap gap-2">

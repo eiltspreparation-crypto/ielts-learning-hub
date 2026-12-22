@@ -25,8 +25,8 @@ const defaultState = () => ({
     theme: 'light', // 'light' | 'dark'
     lastBackupAt: null, // ISO, diisi saat backup diunduh
     backupSnoozeUntil: null, // ISO, pengingat backup disembunyikan sampai tanggal ini
-    // AI Feedback: provider 'auto' | 'chrome' | 'gemini' | 'firebase' | 'off'. adult: pengguna menyatakan berusia 18+ (syarat Gemini). API key TIDAK disimpan di sini.
-    ai: { provider: 'auto', model: 'gemini-flash-latest', language: 'id', adult: false },
+    // AI Feedback: provider 'auto' | 'chrome' | 'gemini' | 'firebase' | 'off'. adult: pengguna menyatakan berusia 18+ (syarat Gemini). audio: setuju rekaman suara dikirim ke Gemini. API key TIDAK disimpan di sini.
+    ai: { provider: 'auto', model: 'gemini-flash-latest', language: 'id', adult: false, audio: false },
   },
   // Riwayat latihan: { id, skill, module, score, total, band, durationSec, date }
   attempts: [],

@@ -27,6 +27,6 @@ export async function runAiLogic(prompt, schema, { signal } = {}) {
     systemInstruction: prompt.system,
     generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, temperature: 0.2 },
   })
-  const res = await model.generateContent(prompt.user, { signal })
+  const res = await model.generateContent(prompt.audio ? [{ inlineData: prompt.audio }, prompt.user] : prompt.user, { signal })
   return res.response.text()
 }
