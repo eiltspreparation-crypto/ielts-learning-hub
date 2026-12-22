@@ -269,9 +269,9 @@ const accountQuota = {
  * Hitungan per akun diperiksa sebelum meminta dan ditambah hanya setelah AI menjawab, jadi kegagalan tidak mengurangi jatah.
  * count: false untuk permintaan lanjutan dari penilaian yang sama.
  */
-export async function runShared(prompt, schema, { signal, run, count = true, quota = accountQuota } = {}) {
+export async function runShared(prompt, schema, { signal, run, count = true, quota = accountQuota, limit = SHARED_DAILY_LIMIT, limitText } = {}) {
   const current = count ? await quota.read() : null
-  if (current && remainingToday(current) <= 0) throw new Error(`Batas ${SHARED_DAILY_LIMIT} penilaian AI per hari untuk akun ini sudah tercapai. Coba lagi besok, pakai API key Gemini sendiri di Pengaturan, atau minta penilaian guru.`)
+  if (current && remainingToday(current, limit) <= 0) throw new Error(limitText ?? `Batas ${SHARED_DAILY_LIMIT} penilaian AI per hari untuk akun ini sudah tercapai. Coba lagi besok, pakai API key Gemini sendiri di Pengaturan, atau minta penilaian guru.`)
   try {
     run ??= (await import('./aiLogic.js')).runAiLogic
     const text = await run(prompt, schema, { signal })

@@ -8,6 +8,7 @@ export const TTS_VOICES = {
   michael: { kokoro: 'am_michael', lang: 'en-US', label: 'Michael (Amerika)' },
 }
 export const DEFAULT_EXAMINER = 'isabella'
+export const validVoice = (id) => (TTS_VOICES[id] ? id : DEFAULT_EXAMINER)
 
 /** Hash cyrb53 (53 bit) dalam basis 36. */
 function hash(text) {

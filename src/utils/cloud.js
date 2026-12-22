@@ -156,22 +156,23 @@ export async function syncState(uid, merge) {
   })
 }
 
-const usageDoc = ({ fs, db }, uid) => fs.doc(db, 'aiUsage', uid)
+/** kind: 'aiUsage' (AI Feedback) atau 'aiChatUsage' (percakapan dengan penguji AI). */
+const usageDoc = ({ fs, db }, uid, kind = 'aiUsage') => fs.doc(db, kind, uid)
 const readUsage = (snap) => (snap.exists() ? { count: snap.data().count, updatedAt: snap.data().updatedAt.toDate() } : null)
 
 async function signedInContext() {
   const ctx = await sdk()
   await ctx.a.authStateReady()
-  if (!ctx.a.currentUser) throw new Error('Masuk ke akun Anda dulu untuk memakai AI Feedback.')
+  if (!ctx.a.currentUser) throw new Error('Masuk ke akun Anda dulu untuk memakai AI.')
   return { ...ctx, uid: ctx.a.currentUser.uid }
 }
 
 /** Pemakaian AI hari ini oleh akun yang sedang masuk: { used, unlimited }. */
-export async function getAiQuota() {
+export async function getAiQuota(kind) {
   const ctx = await signedInContext()
   try {
     const [usage, unlimited] = await Promise.all([
-      ctx.fs.getDoc(usageDoc(ctx, ctx.uid)),
+      ctx.fs.getDoc(usageDoc(ctx, ctx.uid, kind)),
       ctx.fs.getDoc(ctx.fs.doc(ctx.db, 'aiUnlimited', ctx.uid)),
     ])
     return { used: usedToday(readUsage(usage)), unlimited: unlimited.exists() }
@@ -181,10 +182,10 @@ export async function getAiQuota() {
   }
 }
 
-/** Catat satu penilaian AI. Ditolak firestore.rules bila melebihi batas harian. */
-export async function addAiUsage() {
+/** Catat satu penilaian atau percakapan AI. Ditolak firestore.rules bila melebihi batas harian. */
+export async function addAiUsage(kind) {
   const ctx = await signedInContext()
-  const ref = usageDoc(ctx, ctx.uid)
+  const ref = usageDoc(ctx, ctx.uid, kind)
   await ctx.fs.runTransaction(ctx.db, async (tx) => {
     const used = usedToday(readUsage(await tx.get(ref)))
     tx.set(ref, { count: used + 1, updatedAt: ctx.fs.serverTimestamp() })
@@ -221,7 +222,7 @@ export async function deleteAccount({ password } = {}) {
   const batch = ctx.fs.writeBatch(ctx.db)
   batch.delete(userDoc(ctx, u.uid))
   batch.delete(usageDoc(ctx, u.uid))
-  batch.delete(ctx.fs.doc(ctx.db, 'aiChatUsage', u.uid))
+  batch.delete(usageDoc(ctx, u.uid, 'aiChatUsage'))
   await batch.commit()
   await auth.deleteUser(u)
 }

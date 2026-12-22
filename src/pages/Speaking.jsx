@@ -1,10 +1,11 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Target, BookOpen, Mic, MessageSquare, FileText, Users, Trophy, CheckCircle2, Clock } from 'lucide-react'
+import { Target, BookOpen, Mic, MessageSquare, FileText, Users, Trophy, CheckCircle2, Clock, MessagesSquare, ArrowRight } from 'lucide-react'
 import { LEVELS } from '../data/schema'
 import { speakingTopics, speakingFullTests, speakingLessons } from '../data/speakingTopics'
 import { useAppState } from '../hooks/useAppState'
 import LevelBadge from '../components/LevelBadge'
 import LessonPage from '../components/LessonPage'
+import ExaminerChat from '../components/speaking/ExaminerChat'
 import SpeakingRunner from '../components/speaking/SpeakingRunner'
 
 const INTRO = 'Latihan Speaking dengan examiner virtual: pertanyaan dibacakan oleh suara AI, jawaban Anda direkam dan ditranskrip otomatis. Setelah itu Anda mendapat metrik kelancaran dan kosakata, menilai diri dengan 4 kriteria, lalu membandingkan dengan contoh jawaban band 7.'
@@ -72,6 +73,15 @@ function Hub({ attempts, lessons }) {
         </div>
       </section>
 
+      <Link to={`/speaking/chat/${speakingTopics.part3[0].id}`} className="card group flex items-center gap-4 transition hover:border-brand-500">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-white"><MessagesSquare size={20} /></span>
+        <span className="flex-1">
+          <span className="block font-semibold">Percakapan dengan penguji AI</span>
+          <span className="block text-sm text-slate-600 dark:text-slate-300">Penguji mendengar jawaban Anda, lalu bertanya lagi seperti di Part 3.</span>
+        </span>
+        <ArrowRight size={18} className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
+      </Link>
+
       {SECTIONS.map(({ kind, title, icon: Icon, desc, items }) => (
         <section key={kind}>
           <div className="mb-3 flex flex-wrap items-baseline gap-x-3">
@@ -115,6 +125,10 @@ export default function Speaking() {
       ? speakingTopics.part2.filter((c) => c.sample).slice(0, 3).map((c) => ({ to: `/speaking/part2/${c.id}`, label: c.cueCard.title }))
       : [{ to: `/speaking/part1/${speakingTopics.part1[0].id}`, label: 'Latihan Part 1' }, { to: `/speaking/test/${speakingFullTests[0].id}`, label: speakingFullTests[0].title }]
     return <LessonPage lesson={lesson} done={Boolean(lessons[lesson.id]?.completed)} backTo="/speaking" backLabel="Kembali ke Speaking" practice={practice} />
+  }
+  if (kind === 'chat') {
+    const item = speakingTopics.part3.find((x) => x.id === itemId)
+    return item ? <ExaminerChat key={item.id} item={item} /> : <Navigate to="/speaking" replace />
   }
   if (kind) {
     const item = lists[kind]?.find((x) => x.id === itemId)
