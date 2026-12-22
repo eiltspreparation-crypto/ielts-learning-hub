@@ -24,7 +24,7 @@ function sdk() {
           auth.connectAuthEmulator(a, 'http://127.0.0.1:9099', { disableWarnings: true })
           fs.connectFirestoreEmulator(db, '127.0.0.1', 8080)
         }
-        return { auth, fs, a, db }
+        return { auth, fs, a, db, firebaseApp }
       })
       .catch((err) => {
         sdkPromise = null
@@ -33,6 +33,9 @@ function sdk() {
   }
   return sdkPromise
 }
+
+/** Aplikasi Firebase yang sama dipakai oleh penilaian AI (aiLogic.js). */
+export const getFirebaseApp = () => sdk().then((c) => c.firebaseApp)
 
 const MESSAGES = {
   'auth/invalid-email': 'Format email tidak valid.',

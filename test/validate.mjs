@@ -662,3 +662,28 @@ console.log('✓ Uji kesesuaian topik lulus (contoh jawaban lolos, jawaban salah
   assert.equal(wav.length, 50); assert.equal(new DataView(wav.buffer).getInt16(46, true), 32767); assert.equal(new DataView(wav.buffer).getInt16(48, true), -32768);
 }
 console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock test, tautan Speaking, WAV)');
+
+/* ---------- AI: transkrip Speaking, kuota bersama, batas usia ---------- */
+{
+  const { buildSpeakingPrompt, runShared, sharedRemaining, SHARED_DAILY_LIMIT, needsAdult } = await import('../src/utils/aiFeedback.js');
+  const { isAiLogicEnabled } = await import('../src/config/firebase.js');
+  assert.equal(isAiLogicEnabled(), false, 'AI bersama nonaktif secara bawaan');
+  assert.equal(needsAdult('gemini') && needsAdult('firebase') && !needsAdult('chrome'), true);
+  assert.equal((await resolveProvider('auto', { hasKey: false, shared: true })).id, 'firebase');
+  assert.equal((await resolveProvider('auto', { hasKey: true, shared: true })).id, 'gemini', 'key sendiri didahulukan');
+  assert.equal((await resolveProvider('firebase', { hasKey: false, shared: false })).id, null);
+  const p = buildSpeakingPrompt([{ part: 2, prompt: 'Describe a gift', bullets: ['what it was'], transcript: 'It was a pair of boots', durationSec: 61 }], { language: 'id' });
+  assert.match(p.system, /Do not judge pronunciation/); assert.match(p.system, /Bahasa Indonesia/); assert.match(p.user, /what it was[\s\S]*61 seconds[\s\S]*pair of boots/);
+  assert.deepEqual(feedbackSchema('speaking').properties.criteria.required, ['FC', 'LR', 'GRA']);
+  const c = (band) => ({ band, strengths: [], improvements: [] });
+  assert.equal(parseFeedback({ criteria: { FC: c(6), LR: c(6), GRA: c(5) }, summary: '', corrections: [] }, 'speaking').overall, 5.5);
+  const mem = new Map();
+  globalThis.window = { localStorage: { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) } };
+  await assert.rejects(runShared(p, {}, { run: async () => { throw new Error('[429] quota exceeded'); } }), /Kuota gratis/);
+  assert.equal(sharedRemaining(), SHARED_DAILY_LIMIT, 'kegagalan tidak mengurangi jatah');
+  for (let i = 0; i < SHARED_DAILY_LIMIT; i++) await runShared(p, {}, { run: async () => '{}' });
+  await assert.rejects(runShared(p, {}, { run: async () => '{}' }), /per hari/);
+  assert.equal(sharedRemaining(new Date(Date.now() + 86400000)), SHARED_DAILY_LIMIT, 'jatah kembali keesokan harinya');
+  delete globalThis.window;
+}
+console.log('✓ Uji AI lanjutan lulus (prompt Speaking, kuota bersama, batas usia, nonaktif bawaan)');

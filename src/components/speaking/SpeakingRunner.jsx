@@ -16,6 +16,7 @@ import EvidenceItem from '../EvidenceItem'
 import SourceBadge from '../SourceBadge'
 import TopicMatchNotice from '../TopicMatchNotice'
 import TeacherRequest from '../review/TeacherRequest'
+import AiFeedbackPanel from '../writing/AiFeedbackPanel'
 import { keepRecordings } from '../../utils/recordings'
 
 const KIND_LABEL = { part1: 'Part 1', part2: 'Part 2', part3: 'Part 3', test: 'Tes penuh' }
@@ -366,6 +367,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
               ))}
             </div>
           </div>
+          <AiFeedbackPanel topic={{ id: item.id, title: `${KIND_LABEL[kind]}: ${title}` }} turns={result.turnData} />
           <TeacherRequest skill="speaking" topicId={item.id} title={`${KIND_LABEL[kind]}: ${title}`} turns={result.turnData} selfBands={{ overall: result.overall, criteria: result.criteria }} refInfo={{ attemptId: result.attemptId }} recordings={recorded.map((t) => t.blob).filter(Boolean)} />
           <SampleAudio item={item} kind={kind} />
           <div className="card"><p className="mb-2 font-semibold">Rekaman Anda dan contoh jawaban</p><ol className="space-y-2">{recorded.map((t, i) => <TurnReview key={t.id} t={t} i={i} />)}</ol></div>

@@ -64,7 +64,7 @@ src/utils/         scoring.js, storage.js, timer.js
 - **Sumber nilai** (`src/utils/assessment.js`): nilai guru menggantikan penilaian mandiri untuk jawaban yang sama dan didahulukan selama 30 hari. Setiap band Writing/Speaking berlabel asalnya. Band Writing menggabungkan Task 1 dan Task 2 (Task 2 berbobot dua kali).
 - **Cek kesesuaian topik** (`src/utils/topicMatch.js`): mencocokkan kata kunci soal dan sinonimnya. Jawaban yang jelas melenceng membatasi Task Achievement/Response di 4 dan Fluency & Coherence di 5. Cek ini tidak memahami isi.
 - **Checklist berbukti**: setiap poin penilaian diri butuh kalimat atau jawaban sebagai bukti, dibandingkan dengan contoh jawaban.
-- **AI Feedback Writing**: AI bawaan Chrome desktop (Prompt API, di perangkat) atau API key Gemini milik pengguna sendiri. Key hanya disimpan di browser pengguna dan tidak ikut file backup. Hasil AI selalu berlabel estimasi.
+- **AI Feedback Writing dan Speaking** (Speaking dari transkrip, tanpa Pronunciation; pilihan Gemini hanya untuk 18+): AI bawaan Chrome desktop (Prompt API, di perangkat) atau API key Gemini milik pengguna sendiri. Key hanya disimpan di browser pengguna dan tidak ikut file backup. Hasil AI selalu berlabel estimasi.
 - **Pengecek grammar** berbasis aturan: 58 aturan, masing-masing diuji dengan contoh salah/benar dan tidak memicu temuan palsu pada teks contoh aplikasi.
 - **Mode ujian komputer**: highlight teks bacaan, tandai soal, bar navigasi nomor soal.
 - **Keamanan data**: pengingat backup di Dashboard dan permintaan penyimpanan permanen ke browser.
@@ -94,6 +94,22 @@ dan bisa dilanjutkan di perangkat lain. Tanpa login, aplikasi tetap berjalan pen
 4. **Build > Firestore Database > Create database** (mode production, lokasi `asia-southeast2` Jakarta). Di tab **Rules**, tempel isi `firestore.rules` lalu **Publish**.
 5. **Project settings > General > Your apps > Web (</>)**, daftarkan aplikasi web, lalu salin `apiKey`, `authDomain`, `projectId`, `appId`.
 6. Di GitHub: **Settings > Secrets and variables > Actions > Variables**, buat empat variable di atas, lalu jalankan ulang workflow *Deploy to GitHub Pages*.
+
+## Penilaian AI tanpa API key (Firebase AI Logic, nonaktif secara bawaan)
+
+> **Jangan aktifkan bila aplikasi dipakai pengguna di bawah 18 tahun.** [Ketentuan Gemini API](https://ai.google.dev/gemini-api/terms)
+> melarang pemakaian di aplikasi yang ditujukan untuk, atau mungkin dipakai oleh, pengguna di bawah 18 tahun.
+> Centang usia di aplikasi hanya pengaman tambahan dan tidak menghapus larangan itu. Di layanan gratis, isi jawaban bisa dibaca peninjau Google.
+
+Kuota gratis dipakai bersama semua pengguna; aplikasi membatasi 5 kali per hari per perangkat. Jangan hubungkan proyek ke akun billing bila ingin tetap gratis.
+
+1. Firebase Console > **AI Services > AI Logic > Get started**, pilih **Gemini Developer API**, selesaikan panduannya (App Check ikut diaktifkan).
+2. Google Cloud Console > **Fraud Defense (reCAPTCHA)**: aktifkan API-nya, buat key jenis **Web** untuk domain `ielts-preparation-id.github.io`, tanpa opsi *checkbox challenge*. Salin site key.
+3. Firebase Console > **Security > App Check > Apps**: daftarkan aplikasi web dengan site key itu. Di tab **APIs**, pastikan **Firebase AI Logic** berstatus *Enforced*.
+4. GitHub > **Settings > Secrets and variables > Actions > Variables**: `VITE_AI_LOGIC_ENABLED` = `1` dan `VITE_RECAPTCHA_ENTERPRISE_KEY` = site key. `VITE_AI_LOGIC_MODEL` opsional (bawaan `gemini-3.5-flash-lite`).
+5. Tambahkan layanan ini di `public/privacy.html` bagian 4, lalu jalankan ulang workflow *Deploy to GitHub Pages*.
+
+Untuk mematikan, hapus `VITE_AI_LOGIC_ENABLED` dan jalankan ulang workflow.
 
 ### Uji lokal dengan Firebase Emulator
 
