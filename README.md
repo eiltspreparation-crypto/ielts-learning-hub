@@ -129,6 +129,9 @@ Pertanyaan Speaking, cue card, dan kosakata memakai suara [Kokoro-82M](https://h
 Isabella (British) dan Michael (Amerika). Audionya sudah dibuat dan disimpan di `public/audio/tts/`, jadi tidak ada biaya atau kuota.
 Audio yang pernah diputar tersimpan untuk offline; bila belum ada, aplikasi memakai suara browser.
 
+Percakapan dengan penguji AI (Speaking) memakai Gemini, 1 percakapan sehari per akun (`src/utils/aiChat.js`, `aiChatUsage` di `firestore.rules`).
+Tanggapannya dibacakan suara browser; di Pengaturan pengguna bisa mengunduh Kokoro (sekitar 92 MB, dari Hugging Face) agar suaranya sama dengan penguji.
+
 Setelah mengubah atau menambah soal Speaking atau kosakata, jalankan `scripts/generate-tts.py` (petunjuk ada di file itu).
 Hanya audio yang teksnya baru yang dibuat. `npm test` gagal bila ada audio yang belum dibuat.
 

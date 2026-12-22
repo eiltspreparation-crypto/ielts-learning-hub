@@ -44,7 +44,7 @@ Anda bisa menghapusnya kapan saja lewat <em>Pengaturan &gt; Reset semua data</em
 <tr><td>Alamat email, nama tampilan, dan foto profil (bila masuk dengan Google)</td><td>Membuat akun dan menampilkan siapa yang sedang masuk</td></tr>
 <tr><td>Password (akun email)</td><td>Login. Password dikelola Firebase dan tidak pernah bisa dibaca oleh pengembang aplikasi</td></tr>
 <tr><td>Salinan progres belajar dari bagian 1</td><td>Sinkronisasi progres antar-perangkat</td></tr>
-<tr><td>Jumlah dan waktu terakhir pemakaian AI Feedback tanpa API key</td><td>Membatasi pemakaian harian per akun agar kuota gratis cukup untuk semua pengguna</td></tr>
+<tr><td>Jumlah dan waktu terakhir pemakaian AI Feedback dan percakapan dengan penguji AI tanpa API key</td><td>Membatasi pemakaian harian per akun agar kuota gratis cukup untuk semua pengguna</td></tr>
 </table>
 <p>Data akun hanya bisa dibaca dan diubah oleh pemilik akun itu sendiri (dijaga oleh aturan keamanan database). Data dikirim melalui koneksi terenkripsi (HTTPS).
 API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
@@ -53,11 +53,11 @@ API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
 <ul>
 <li><strong>Rekaman suara</strong> di modul Speaking hanya disimpan sementara di memori perangkat agar Anda bisa memutarnya kembali, dan hilang saat halaman ditutup. Rekaman tidak diunggah, kecuali Anda sendiri yang meminta penilaian AI dari rekaman (bagian 4).</li>
 <li><strong>Speech-to-Text</strong> memakai fitur pengenalan suara bawaan browser (Web Speech API). Di sebagian browser, termasuk Google Chrome, suara diproses oleh server penyedia browser sesuai kebijakan privasi penyedia tersebut. Fitur ini hanya aktif saat Anda menekan tombol rekam, dan izin mikrofon bisa dicabut kapan saja di pengaturan browser atau perangkat.</li>
-<li><strong>Suara pembaca</strong> (text-to-speech) memakai suara bawaan perangkat; teks yang dibacakan adalah materi latihan aplikasi.</li>
+<li><strong>Suara pembaca</strong> (text-to-speech) memakai rekaman suara AI yang tersimpan di aplikasi atau suara bawaan perangkat. Bila Anda memilih mengunduh suara Kokoro di <em>Pengaturan</em>, filenya diambil dari <a href="https://huggingface.co/privacy">Hugging Face</a> (yang menerima data teknis seperti alamat IP), lalu suara dibuat di perangkat Anda.</li>
 </ul>
 
 <h2>4. AI Feedback Writing dan Speaking (opsional)</h2>
-<p>Fitur ini hanya berjalan saat Anda memintanya. Yang dibaca adalah teks soal dan tulisan Anda, atau transkrip jawaban Speaking. Untuk Speaking, Anda juga bisa memilih agar Gemini mendengarkan <strong>rekaman suara</strong> Anda. Rekaman hanya dikirim setelah Anda menyetujuinya secara khusus dan menekan tombol AI Feedback, dan persetujuan itu bisa dicabut di <em>Pengaturan</em>. Pilihan yang memakai Gemini hanya untuk pengguna berusia 18 tahun ke atas:</p>
+<p>Fitur ini hanya berjalan saat Anda memintanya. Yang dibaca adalah teks soal dan tulisan Anda, atau transkrip jawaban Speaking. Untuk Speaking, Anda juga bisa memilih agar Gemini mendengarkan <strong>rekaman suara</strong> Anda. Rekaman hanya dikirim setelah Anda menyetujuinya secara khusus dan menekan tombol AI Feedback, dan persetujuan itu bisa dicabut di <em>Pengaturan</em>. <strong>Percakapan dengan penguji AI</strong> di Speaking mengirim rekaman setiap jawaban Anda ke Gemini dengan persetujuan yang sama. Pilihan yang memakai Gemini hanya untuk pengguna berusia 18 tahun ke atas:</p>
 <ul>
 <li><strong>AI bawaan Chrome</strong>: jawaban diproses di perangkat Anda dan tidak dikirim ke server.</li>
 <li><strong>API key Gemini milik Anda</strong>: saat Anda meminta feedback, teks soal dan jawaban Anda (tulisan, transkrip, atau rekaman suara yang Anda pilih) dikirim langsung dari perangkat ke Google Gemini API memakai key Anda, dan tunduk pada <a href="https://ai.google.dev/gemini-api/terms">ketentuan Gemini API</a>. Key disimpan hanya di perangkat Anda. Pada layanan gratis, Google dapat memakai isinya untuk mengembangkan produknya dan peninjau manusia dapat membaca atau mendengarnya, jadi jangan sertakan data pribadi.</li>

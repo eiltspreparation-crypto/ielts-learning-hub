@@ -2,14 +2,37 @@
  * speech.js — suara AI (audio Kokoro di public/audio/tts) dengan cadangan Web Speech API browser.
  * Keduanya gratis; cadangan dipakai bila audio belum tersimpan saat offline atau gagal diputar.
  */
-import { ttsPath, TTS_VOICES } from './tts.js'
+import { ttsPath, validVoice, TTS_VOICES } from './tts.js'
+import { getSettings } from './storage.js'
 
 const BASE = import.meta.env?.BASE_URL ?? '/'
+
+/** Suara penguji yang dipilih pengguna. */
+export const examinerVoice = () => validVoice(getSettings().examinerVoice)
 
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window
 
 let player = null // satu elemen audio dipakai bergantian, agar tetap boleh diputar otomatis setelah ketukan pertama
 let turn = 0 // bertambah setiap ada suara baru atau dihentikan, supaya audio yang terlambat dimuat tidak ikut terputar
+
+/** Tanda suara saat ini; berubah setiap ada suara baru atau dihentikan. */
+export const speechTurn = () => turn
+
+/** Putar satu potongan audio sampai selesai atau dihentikan. */
+export async function playBlob(blob) {
+  const mine = turn
+  const url = URL.createObjectURL(blob)
+  try {
+    player ??= new Audio()
+    player.src = url
+    await new Promise((resolve, reject) => {
+      player.onended = resolve
+      player.onerror = reject
+      player.onpause = () => { if (mine !== turn) resolve() }
+      player.play().catch(reject)
+    })
+  } finally { URL.revokeObjectURL(url) }
+}
 
 /** Hentikan semua suara yang sedang diputar. */
 export function stopSpeaking() {
@@ -37,25 +60,15 @@ export function speak(text, lang = 'en-GB', { onEnd } = {}) {
 export async function say(text, voice, { onEnd } = {}) {
   stopSpeaking()
   const mine = turn
-  let url
   try {
     // Diambil utuh (bukan Range) agar service worker bisa menyimpannya untuk offline
     const res = await fetch(BASE + ttsPath(text, voice))
     if (!res.ok || !(res.headers.get('content-type') || '').startsWith('audio')) throw new Error('audio tidak ada')
-    url = URL.createObjectURL(await res.blob())
-    if (mine !== turn) return URL.revokeObjectURL(url)
-    player ??= new Audio()
-    player.src = url
-    await new Promise((resolve, reject) => {
-      player.onended = resolve
-      player.onerror = reject
-      player.onpause = () => { if (mine !== turn) resolve() }
-      player.play().catch(reject)
-    })
-    URL.revokeObjectURL(url)
+    const blob = await res.blob()
+    if (mine !== turn) return
+    await playBlob(blob)
     if (mine === turn) onEnd?.()
   } catch {
-    if (url) URL.revokeObjectURL(url)
     if (mine !== turn) return
     if (!speak(text, TTS_VOICES[voice].lang, { onEnd }) && onEnd) setTimeout(onEnd, 1500)
   }

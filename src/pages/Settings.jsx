@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useAppState } from '../hooks/useAppState'
 import { useAuth } from '../hooks/useAuth'
 import AiSettings from '../components/settings/AiSettings'
+import LiveVoiceSettings from '../components/settings/LiveVoiceSettings'
 import { saveProfile, importData, resetAll, addAttempt, downloadBackup, requestPersistentStorage } from '../utils/storage'
 
 const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
@@ -105,6 +106,7 @@ export default function Settings() {
       </form>
 
       <AiSettings />
+      <LiveVoiceSettings />
 
       <div className="card space-y-3">
         <h2 className="font-semibold">Data & backup</h2>

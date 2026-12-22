@@ -752,3 +752,26 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
   delete globalThis.window;
 }
 console.log('✓ Uji AI lanjutan lulus (prompt Speaking, kuota bersama, batas usia, nonaktif bawaan)');
+
+// Percakapan dengan penguji AI
+{
+  const { askExaminer, buildChatPrompt, parseChat, MAX_REPLIES } = await import('../src/utils/aiChat.js');
+  const { CHAT_DAILY_LIMIT, SHARED_DAILY_LIMIT, remainingToday } = await import('../src/utils/aiQuota.js');
+  const { splitSentences } = await import('../src/utils/liveVoice.js');
+  const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  assert.match(rules, new RegExp(`match /aiUsage/[^]*?validUsage\\(${SHARED_DAILY_LIMIT}\\)[^]*?match /aiChatUsage/[^]*?validUsage\\(${CHAT_DAILY_LIMIT}\\)`), 'batas harus sama dengan firestore.rules');
+  assert.equal(remainingToday({ used: 1 }, CHAT_DAILY_LIMIT), 0); assert.equal(remainingToday({ used: 1 }), SHARED_DAILY_LIMIT - 1); assert.equal(remainingToday({ used: 9, unlimited: true }, 1), Infinity);
+  const history = [{ who: 'examiner', text: 'Why do people travel?' }];
+  assert.match(buildChatPrompt({ theme: 'Travel', history, final: false }).user, /Examiner: Why do people travel\?\nCandidate: \(attached audio\)/);
+  assert.match(buildChatPrompt({ theme: 'Travel', history, transcript: 'To relax', final: true }).system, /last answer/);
+  const ok = JSON.stringify({ speechHeard: true, transcript: 'To relax', reply: 'I see. Why?', tips: ['x'] });
+  assert.deepEqual(parseChat(ok, { final: false }).tips, []); assert.deepEqual(parseChat(ok, { final: true }).tips, ['x']);
+  assert.throws(() => parseChat('{"speechHeard":false}', {}), { code: 'no-speech' }); assert.throws(() => parseChat('oops', {}), /tidak terbaca/);
+  // Satu percakapan = satu jatah: hanya tanggapan pertama yang dihitung
+  let used = 0; const quota = { read: async () => ({ used, unlimited: false }), add: async () => { used++; } };
+  const ask = (first) => askExaminer({ theme: 'Travel', history, answer: { transcript: 'To relax' }, first, final: false, provider: 'firebase', run: async () => ok, quota });
+  for (let i = 0; i < MAX_REPLIES; i++) await ask(i === 0);
+  assert.equal(used, CHAT_DAILY_LIMIT); await assert.rejects(ask(true), /percakapan hari ini/);
+  assert.deepEqual(splitSentences("That's true. Why do you say so? Hmm"), ["That's true.", 'Why do you say so?', 'Hmm']);
+}
+console.log('✓ Uji percakapan penguji AI lulus (prompt, jatah terpisah, batas sama dengan aturan Firestore)');

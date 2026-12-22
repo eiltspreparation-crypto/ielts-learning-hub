@@ -8,4 +8,5 @@ import { generateServiceWorker } from './scripts/sw-plugin.js'
 export default defineConfig({
   base: '/ielts-learning-hub/',
   plugins: [react(), tailwindcss(), generateServiceWorker()],
+  worker: { format: 'es' },
 })

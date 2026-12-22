@@ -6,10 +6,10 @@ import { speakingConfig, speakingTopics, speakingChecklist, part3Frame } from '.
 import { grammarRules } from '../../data/writingTopics'
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, missingText, fillTranscripts, OFF_TOPIC_CAP } from '../../utils/speaking'
 import { bandLabel } from '../../utils/scoring'
-import { addAttempt, getSettings, saveSettings } from '../../utils/storage'
-import { speak, say, stopSpeaking, canSpeak } from '../../utils/speech'
-import { TTS_VOICES, DEFAULT_EXAMINER, spokenCard } from '../../utils/tts'
-import { useAppState } from '../../hooks/useAppState'
+import { addAttempt } from '../../utils/storage'
+import { speak, say, stopSpeaking, canSpeak, examinerVoice } from '../../utils/speech'
+import { spokenCard } from '../../utils/tts'
+import VoicePicker from './VoicePicker'
 import { formatTime } from '../../utils/timer'
 import { useSpeechRecorder, sttReason } from '../../hooks/useSpeechRecorder'
 import LevelBadge from '../LevelBadge'
@@ -30,27 +30,11 @@ function SayButton({ text, label = 'Dengarkan' }) {
   return <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => speak(text)}><Volume2 size={14} /> {label}</button>
 }
 
-const examinerVoice = () => { const v = getSettings().examinerVoice; return TTS_VOICES[v] ? v : DEFAULT_EXAMINER }
 const askAs = (text, opts) => say(text, examinerVoice(), opts)
 
 /** Tombol yang memutar suara penguji (audio AI). */
 function ExaminerButton({ text, label }) {
   return <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => askAs(text)}><Volume2 size={14} /> {label}</button>
-}
-
-function VoicePicker() {
-  const { settings } = useAppState()
-  const current = TTS_VOICES[settings.examinerVoice] ? settings.examinerVoice : DEFAULT_EXAMINER
-  return (
-    <fieldset className="flex flex-wrap items-center gap-2 text-sm">
-      <legend className="mb-1 font-medium">Suara penguji</legend>
-      {Object.entries(TTS_VOICES).map(([id, v]) => (
-        <label key={id} className="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700">
-          <input type="radio" name="examinerVoice" className="accent-brand-600" checked={current === id} onChange={() => saveSettings({ examinerVoice: id })} /> {v.label}
-        </label>
-      ))}
-    </fieldset>
-  )
 }
 
 function CueCard({ card }) {

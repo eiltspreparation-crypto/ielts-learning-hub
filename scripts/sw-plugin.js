@@ -7,8 +7,9 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
+// Suara Kokoro langsung (assets/kokoro*, ort-*) hanya diambil bila pengguna mengunduhnya di Pengaturan.
 // Soal dan gambar paket mock test (47+ paket) disimpan ke cache saat dibuka, bukan saat instal
-const EXCLUDE = [/^audio\//, /^images\/packages\//, /^assets\/p\d{3}-/, /^sw\.js$/, /\.map$/]
+const EXCLUDE = [/^audio\//, /^images\/packages\//, /^assets\/p\d{3}-/, /^assets\/(kokoro|ort-)/, /^sw\.js$/, /\.map$/]
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
