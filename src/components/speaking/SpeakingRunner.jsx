@@ -4,7 +4,7 @@ import { ArrowLeft, Mic, Square, Volume2, RotateCcw, ChevronRight, Target, Check
 import { SPEAKING_CRITERIA } from '../../data/schema'
 import { speakingConfig, speakingTopics, speakingChecklist, part3Frame } from '../../data/speakingTopics'
 import { grammarRules } from '../../data/writingTopics'
-import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands } from '../../utils/speaking'
+import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, OFF_TOPIC_CAP } from '../../utils/speaking'
 import { bandLabel } from '../../utils/scoring'
 import { addAttempt } from '../../utils/storage'
 import { speak, canSpeak } from '../../utils/speech'
@@ -12,6 +12,12 @@ import { formatTime } from '../../utils/timer'
 import { useSpeechRecorder } from '../../hooks/useSpeechRecorder'
 import LevelBadge from '../LevelBadge'
 import AudioPlayer from '../test/AudioPlayer'
+import EvidenceItem from '../EvidenceItem'
+import SourceBadge from '../SourceBadge'
+import TopicMatchNotice from '../TopicMatchNotice'
+import TeacherRequest from '../review/TeacherRequest'
+import AiFeedbackPanel from '../writing/AiFeedbackPanel'
+import { keepRecordings } from '../../utils/recordings'
 
 const KIND_LABEL = { part1: 'Part 1', part2: 'Part 2', part3: 'Part 3', test: 'Tes penuh' }
 
@@ -169,12 +175,18 @@ function Review({ recorded, onSubmit }) {
   const analysis = useMemo(() => analyzeSpeaking(recorded, { config: speakingConfig, grammarRules }), [recorded])
   const [manual, setManual] = useState({})
   const resolved = resolveSpeakingChecklist(speakingChecklist, analysis, manual)
+  const units = recorded.map((t, i) => ({
+    id: i, label: `${i + 1}. Part ${t.part}: ${t.prompt}`, audio: t.blobUrl, sample: t.sample, sampleBand: t.sampleBand,
+    text: t.transcript || `Rekaman ${Math.round(t.durationSec)} detik (tanpa transkrip)`,
+  }))
+  const modelFor = (u) => (u.sample ? { label: `Contoh jawaban band ${u.sampleBand ?? 7}`, text: u.sample } : null)
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="space-y-4">
         <div className="card space-y-3">
           <p className="font-semibold">1. Cek otomatis</p>
           {!analysis.stt && <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"><Info size={16} className="mt-0.5 shrink-0" /> Transkrip tidak tersedia, jadi hanya durasi yang dinilai otomatis. Item lain dinilai dengan mendengarkan rekaman Anda.</p>}
+          <TopicMatchNotice match={analysis.topicMatch} criterion={SPEAKING_CRITERIA.FC.label} cap={OFF_TOPIC_CAP} />
           <div className="grid grid-cols-3 gap-2">
             <MetricTile label="Durasi bicara" value={formatTime(Math.round(analysis.speakSec))} />
             <MetricTile label="Kata" value={analysis.stt ? analysis.words : '–'} />
@@ -199,7 +211,7 @@ function Review({ recorded, onSubmit }) {
       </div>
       <div className="card h-fit space-y-3">
         <p className="font-semibold">2. Penilaian diri (4 kriteria)</p>
-        <p className="text-sm text-slate-600 dark:text-slate-300">Putar ulang rekaman, lalu centang hanya yang benar-benar terpenuhi. Item bergembok dinilai otomatis.</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Untuk setiap poin, pilih jawaban Anda sebagai bukti, dengarkan lagi, bandingkan dengan contoh, lalu putuskan. Item bergembok dinilai otomatis.</p>
         {Object.entries(resolved).map(([crit, items]) => (
           <fieldset key={crit} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
             <legend className="px-1 text-sm font-semibold">{SPEAKING_CRITERIA[crit].label}</legend>
@@ -214,10 +226,7 @@ function Review({ recorded, onSubmit }) {
                         <span>{it.text} <span className="text-xs text-slate-500 dark:text-slate-400"><Lock size={11} className="inline" /> {it.detail}</span>{it.cap && !it.checked && <span className="ml-1 text-xs font-medium text-rose-700 dark:text-rose-300">(maks. {it.cap})</span>}</span>
                       </div>
                     ) : (
-                      <label className="flex cursor-pointer items-start gap-2">
-                        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(manual[key])} onChange={() => setManual((m) => ({ ...m, [key]: !m[key] }))} />
-                        <span>{it.text}</span>
-                      </label>
+                      <EvidenceItem item={it} units={units} unitName="jawaban" modelFor={modelFor} value={manual[key]} onChange={(v) => setManual((m) => ({ ...m, [key]: v }))} />
                     )}
                   </li>
                 )
@@ -225,7 +234,7 @@ function Review({ recorded, onSubmit }) {
             </ul>
           </fieldset>
         ))}
-        <button type="button" className="btn-primary" onClick={() => onSubmit(estimateSpeakingBands(resolved), analysis)}><Send size={16} /> Lihat estimasi band</button>
+        <button type="button" className="btn-primary" onClick={() => onSubmit(estimateSpeakingBands(resolved, { topicStatus: analysis.topicMatch?.status }), analysis)}><Send size={16} /> Lihat estimasi band</button>
       </div>
     </div>
   )
@@ -284,12 +293,14 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
   const submit = (bands, analysis) => {
     if (submittingRef.current) return
     submittingRef.current = true
-    setResult(bands)
-    addAttempt({
+    const turnData = recorded.map((t) => ({ part: t.part, prompt: t.prompt, bullets: t.cueCard?.bullets ?? [], transcript: t.transcript ?? '', durationSec: Math.round(t.durationSec || 0) }))
+    const { id } = addAttempt({
       skill: 'speaking', module: `${KIND_LABEL[kind]} · ${title}`, testId: item.id, mode: onComplete ? 'mock' : kind,
       band: bands.overall, criteria: bands.criteria, words: analysis.words, durationSec: Math.round(analysis.speakSec),
     })
-    if (onComplete) return onComplete({ band: bands.overall, criteria: bands.criteria, words: analysis.words })
+    if (onComplete) keepRecordings(item.id, recorded.map((t) => t.blob).filter(Boolean))
+    if (onComplete) return onComplete({ band: bands.overall, criteria: bands.criteria, words: analysis.words, attemptId: id, submission: { turns: turnData, bands } })
+    setResult({ ...bands, turnData, attemptId: id })
     setStage('done')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -342,6 +353,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
               <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white"><div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{result.overall.toFixed(1)}</p></div></div>
               <div>
                 <p className="text-lg font-semibold">Estimasi band Speaking: {result.overall.toFixed(1)} · {bandLabel(result.overall)}</p>
+                <p className="my-1"><SourceBadge source="self" /></p>
                 <p className="text-sm text-slate-600 dark:text-slate-300">Estimasi dari metrik otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.</p>
               </div>
             </div>
@@ -355,6 +367,8 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
               ))}
             </div>
           </div>
+          <AiFeedbackPanel topic={{ id: item.id, title: `${KIND_LABEL[kind]}: ${title}` }} turns={result.turnData} />
+          <TeacherRequest skill="speaking" topicId={item.id} title={`${KIND_LABEL[kind]}: ${title}`} turns={result.turnData} selfBands={{ overall: result.overall, criteria: result.criteria }} refInfo={{ attemptId: result.attemptId }} recordings={recorded.map((t) => t.blob).filter(Boolean)} />
           <SampleAudio item={item} kind={kind} />
           <div className="card"><p className="mb-2 font-semibold">Rekaman Anda dan contoh jawaban</p><ol className="space-y-2">{recorded.map((t, i) => <TurnReview key={t.id} t={t} i={i} />)}</ol></div>
           <div className="flex flex-wrap gap-2">

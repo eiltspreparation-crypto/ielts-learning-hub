@@ -1,16 +1,18 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { Target, Clock, Headphones, BookOpen, PenLine, Mic, Trophy, AlertTriangle, CheckCircle2, Circle, Play, LogOut, RotateCcw, Award, ArrowLeft, FileText } from 'lucide-react'
+import { GraduationCap, Target, Clock, Headphones, BookOpen, PenLine, Mic, Trophy, AlertTriangle, CheckCircle2, Circle, Play, LogOut, RotateCcw, Award, ArrowLeft, FileText } from 'lucide-react'
 import { mockTests, mockTitle, MOCK_STEPS } from '../data/mockTests'
 import { MOCK_EXAM_TYPES } from '../data/modules'
 import { LEVELS } from '../data/schema'
 import { useAppState } from '../hooks/useAppState'
 import { useMockPackage } from '../hooks/useMockPackage'
 import { mockReport } from '../utils/mock'
+import { applyReviews } from '../utils/assessment'
 import { bandLabel } from '../utils/scoring'
 import { startMockSession, saveMockStep, cancelMockSession, finishMock } from '../utils/storage'
 import { hasSession } from '../utils/testSession'
 import LevelBadge from '../components/LevelBadge'
+import SourceBadge from '../components/SourceBadge'
 import MockReview from '../components/mock/MockReview'
 import PackageStatus from '../components/mock/PackageStatus'
 import TestRunner from '../components/test/TestRunner'
@@ -148,7 +150,7 @@ function Hub({ profile, mocks, session }) {
                       <td className="px-3 py-2">{fmtDate(r.date)}</td>
                       <td className="px-3 py-2">{mockTitle(r.mockId)} <span className="text-xs text-slate-500">{EXAM_LABEL[r.examType]}</span>
                         {canReview(r) && <Link to={reviewPath(r)} className="ml-2 text-xs text-brand-700 underline dark:text-brand-200">Pembahasan</Link>}</td>
-                      {SKILLS.map((s) => <td key={s.key} className="px-3 py-2 text-right tabular-nums">{fmtBand(r.bands[s.key])}</td>)}
+                      {SKILLS.map((s) => <td key={s.key} className="px-3 py-2 text-right tabular-nums">{fmtBand(r.bands[s.key])}{['teacher', 'mixed'].includes(r.sources?.[s.key]) && <span className="mt-0.5 block"><SourceBadge source={r.sources[s.key]} /></span>}</td>)}
                       <td className="px-3 py-2 text-right font-semibold tabular-nums">{fmtBand(r.overall)}</td>
                       <td className={`px-3 py-2 text-right tabular-nums ${diff == null ? '' : diff >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}>{diff == null ? '–' : `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}`}</td>
                     </tr>
@@ -187,6 +189,7 @@ function Report({ mock, record, profile }) {
                 <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><Icon size={14} /> {label}</p>
                 <p className="text-2xl font-bold tabular-nums">{fmtBand(b)}</p>
                 <div className="mt-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${((b ?? 0) / 9) * 100}%` }} /></div>
+                {record.sources?.[key] && <p className="mt-2"><SourceBadge source={record.sources[key]} /></p>}
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{record.detail[key]}</p>
               </div>
             )
@@ -194,6 +197,15 @@ function Report({ mock, record, profile }) {
         </div>
         <Link to={reviewPath(record)} className="btn-primary"><FileText size={16} /> Lihat pembahasan dan kunci jawaban</Link>
       </div>
+      {record.submissions && (
+        <div className="card space-y-2 text-sm">
+          <p className="flex items-center gap-2 font-semibold"><GraduationCap size={18} className="text-brand-600" /> Minta guru menilai Writing dan Speaking</p>
+          <p>Nilai kedua bagian ini masih penilaian mandiri. Kirim jawaban Anda ke guru, dan nilainya akan menggantikan nilai di rapor ini. Unduh rekaman Speaking sekarang, karena rekaman hilang saat halaman ditutup.</p>
+          <div className="flex flex-wrap gap-2">
+            {[['speaking', 'Speaking'], ['writing1', 'Writing Task 1'], ['writing2', 'Writing Task 2']].map(([k, l]) => <Link key={k} to={`${reviewPath(record)}?bagian=${k}`} className="btn-ghost border border-slate-300 dark:border-slate-700">{l}</Link>)}
+          </div>
+        </div>
+      )}
       {weakest && (
         <div className="card text-sm">
           <p className="font-semibold">Langkah berikutnya</p>
@@ -219,7 +231,7 @@ function Runner({ mock, parts, profile, session }) {
   // Bagian yang sedang dikerjakan saat halaman dimuat ulang langsung dibuka lagi
   const [running, setRunning] = useState(() => Boolean(own && step && parts[step.key] && hasSession(parts[step.key].id, { mock: true })))
 
-  if (record) return <Report mock={mock} record={record} profile={profile} />
+  if (record) return <Report mock={mock} record={applyReviews(record)} profile={profile} />
 
   const complete = (key) => (res) => {
     const updated = saveMockStep(key, res)
@@ -235,7 +247,9 @@ function Runner({ mock, parts, profile, session }) {
         writing: `Task 1 ${r.writing1.band.toFixed(1)} · Task 2 ${r.writing2.band.toFixed(1)}`,
         speaking: `${Math.round((r.speaking.words ?? 0))} kata ditranskrip`,
       }
-      setRecord(finishMock({ mockId: mock.id, examType: exam, bands: rep.bands, overall: rep.overall, detail, answers: { listening: r.listening.answers ?? {}, reading: r.reading.answers ?? {} } }))
+      setRecord(finishMock({ mockId: mock.id, examType: exam, bands: rep.bands, overall: rep.overall, detail, answers: { listening: r.listening.answers ?? {}, reading: r.reading.answers ?? {} },
+        parts: { writing1: r.writing1.band, writing2: r.writing2.band, speaking: r.speaking.band },
+        submissions: Object.fromEntries(['writing1', 'writing2', 'speaking'].filter((k) => r[k].submission).map((k) => [k, { ...r[k].submission, attemptId: r[k].attemptId }])) }))
     }
   }
 
@@ -271,7 +285,7 @@ function Runner({ mock, parts, profile, session }) {
         )}
         <ul className="space-y-1 text-sm text-slate-600 dark:text-slate-300">
           <li>• Hasil Listening dan Reading tidak ditampilkan sampai semua bagian selesai, seperti ujian asli. Setelah itu kunci, pembahasan, transkrip dan contoh jawaban bisa dibuka.</li>
-          <li>• Writing dinilai dengan cek otomatis + checklist, Speaking dengan rekaman + checklist. Isi checklist dengan jujur.</li>
+          <li>• Writing dinilai dengan cek otomatis + checklist, Speaking dengan rekaman + checklist. Setiap poin checklist harus disertai bukti dari jawaban Anda. Setelah selesai, guru bisa menilai keduanya.</li>
           <li>• Anda bisa berhenti setelah satu bagian selesai dan melanjutkannya nanti dari halaman ini.</li>
         </ul>
         <div className="flex flex-wrap gap-2">
@@ -309,8 +323,8 @@ function RunnerPage({ mock, profile, session }) {
 
 export default function MockTest() {
   const { mockId, recordId } = useParams()
-  const { profile, mocks = [], mockSession } = useAppState()
-  if (!mockId) return <Hub profile={profile} mocks={mocks} session={mockSession} />
+  const { profile, mocks = [], mockSession, teacherReviews } = useAppState()
+  if (!mockId) return <Hub profile={profile} mocks={mocks.map((r) => applyReviews(r, teacherReviews))} session={mockSession} />
   const mock = mockTests.find((m) => m.id === mockId)
   if (recordId) {
     const record = mocks.find((r) => r.id === recordId)

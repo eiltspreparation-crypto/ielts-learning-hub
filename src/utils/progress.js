@@ -1,6 +1,7 @@
 /** progress.js — agregasi riwayat latihan untuk halaman Progress (semua angka = estimasi latihan). */
 import { QUESTION_TYPES } from '../data/schema.js'
 import { roundBand } from './scoring.js'
+import { currentBand, effectiveAttempts } from './assessment.js'
 
 export const SKILL_KEYS = ['listening', 'reading', 'writing', 'speaking']
 
@@ -37,7 +38,7 @@ export function typeAccuracy(attempts, { minTotal = 3 } = {}) {
 
 /** Rata-rata band per kriteria dari n percobaan terakhir (Writing/Speaking). */
 export function criteriaAverages(attempts, skill, n = 5) {
-  const recent = attempts.filter((a) => a.skill === skill && a.criteria).slice(-n)
+  const recent = effectiveAttempts(attempts).filter((a) => a.skill === skill && a.criteria).slice(-n)
   if (!recent.length) return null
   const sums = {}
   for (const a of recent) for (const [c, b] of Object.entries(a.criteria)) (sums[c] ??= []).push(b)
@@ -45,14 +46,17 @@ export function criteriaAverages(attempts, skill, n = 5) {
 }
 
 /** Ringkasan per skill: jumlah latihan, band terakhir, terbaik, rata-rata 3 terakhir. */
-export function skillSummary(attempts) {
+export function skillSummary(attempts, now = new Date()) {
   return Object.fromEntries(SKILL_KEYS.map((skill) => {
     const list = attempts.filter((a) => a.skill === skill)
-    const banded = list.filter((a) => typeof a.band === 'number')
+    const banded = effectiveAttempts(list).filter((a) => typeof a.band === 'number')
+    const current = currentBand(attempts, skill, now)
     const last3 = banded.slice(-3)
     return [skill, {
       count: list.length,
-      latest: banded.at(-1)?.band ?? null,
+      latest: current.band,
+      source: current.source,
+      note: current.note,
       best: banded.length ? Math.max(...banded.map((a) => a.band)) : null,
       recentAvg: last3.length ? roundBand(last3.reduce((s, a) => s + a.band, 0) / last3.length) : null,
     }]

@@ -23,7 +23,7 @@ ol li,ul li{margin:.3rem 0}footer{margin-top:3rem;border-top:1px solid var(--lin
 <main>
 <header><img src="./icons/icon-192.png" alt=""><span>IELTS Learning Hub</span></header>
 <h1>Kebijakan Privasi</h1>
-<p class="muted">Berlaku sejak 21 Desember 2026</p>
+<p class="muted">Berlaku sejak 22 Desember 2026</p>
 
 <p>IELTS Learning Hub ("aplikasi") adalah platform belajar IELTS gratis dan open source, tersedia sebagai situs web di
 <a href="https://ielts-preparation-id.github.io/ielts-learning-hub/">ielts-preparation-id.github.io/ielts-learning-hub</a>
@@ -55,15 +55,16 @@ API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
 <li><strong>Suara pembaca</strong> (text-to-speech) memakai suara bawaan perangkat; teks yang dibacakan adalah materi latihan aplikasi.</li>
 </ul>
 
-<h2>4. AI Feedback Writing (opsional)</h2>
-<p>Fitur ini hanya berjalan bila Anda mengaktifkannya sendiri:</p>
+<h2>4. AI Feedback Writing dan Speaking (opsional)</h2>
+<p>Fitur ini hanya berjalan saat Anda memintanya. Yang dibaca adalah teks soal dan tulisan Anda, atau transkrip jawaban Speaking (bukan rekaman suara). Pilihan yang memakai Gemini hanya untuk pengguna berusia 18 tahun ke atas:</p>
 <ul>
-<li><strong>AI bawaan Chrome</strong>: tulisan diproses di perangkat Anda dan tidak dikirim ke server.</li>
-<li><strong>API key Gemini milik Anda</strong>: saat Anda meminta feedback, teks soal dan tulisan Anda dikirim langsung dari perangkat ke Google Gemini API memakai key Anda, dan tunduk pada <a href="https://ai.google.dev/gemini-api/terms">ketentuan Gemini API</a>. Key disimpan hanya di perangkat Anda.</li>
+<li><strong>AI bawaan Chrome</strong>: jawaban diproses di perangkat Anda dan tidak dikirim ke server.</li>
+<li><strong>API key Gemini milik Anda</strong>: saat Anda meminta feedback, teks soal dan jawaban Anda dikirim langsung dari perangkat ke Google Gemini API memakai key Anda, dan tunduk pada <a href="https://ai.google.dev/gemini-api/terms">ketentuan Gemini API</a>. Key disimpan hanya di perangkat Anda. Pada layanan gratis, Google dapat memakai isinya untuk mengembangkan produknya dan peninjau manusia dapat membacanya, jadi jangan sertakan data pribadi.</li>
+<li><strong>Gemini tanpa API key</strong> (bila tersedia di aplikasi): teks soal dan jawaban Anda dikirim ke Google Gemini lewat Firebase AI Logic, layanan gratis yang sama ketentuannya dengan di atas. Untuk mencegah penyalahgunaan, Google reCAPTCHA Enterprise dan Firebase App Check memeriksa permintaan dan dapat memproses data teknis seperti alamat IP dan informasi browser, sesuai <a href="https://policies.google.com/privacy">kebijakan privasi Google</a>.</li>
 </ul>
 
 <h2>5. Penilaian guru lewat tautan</h2>
-<p>Bila Anda membagikan tulisan ke guru, isi tulisan dan nilai dimasukkan ke dalam tautan itu sendiri (bukan disimpan di server). Tautan hanya diterima oleh orang yang Anda kirimi, lewat aplikasi pesan pilihan Anda.</p>
+<p>Bila Anda membagikan jawaban ke guru, tulisan Writing atau transkrip Speaking beserta nilainya dimasukkan ke dalam tautan itu sendiri (bukan disimpan di server). Tautan hanya diterima oleh orang yang Anda kirimi, lewat aplikasi pesan pilihan Anda. Rekaman Speaking tidak ada di dalam tautan; Anda sendiri yang mengunduh dan mengirim filenya bila mau.</p>
 
 <h2>6. Hosting</h2>
 <p>Aplikasi di-hosting di GitHub Pages. Seperti semua situs web, GitHub dapat mencatat data teknis kunjungan (misalnya alamat IP) untuk keamanan dan operasional, sesuai <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">pernyataan privasi GitHub</a>.</p>
@@ -72,8 +73,8 @@ API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
 <p>Data akun disimpan selama akun Anda ada. Anda bisa menghapus akun dan semua data cloud-nya kapan saja langsung di aplikasi lewat menu <em>Akun &gt; Hapus akun</em>.
 Penghapusan berlaku segera dan permanen. Panduan lengkap ada di halaman <a href="./hapus-akun.html">Hapus akun</a>.</p>
 
-<h2>8. Anak-anak</h2>
-<p>Aplikasi ditujukan untuk pengguna berusia 13 tahun ke atas. Kami tidak dengan sengaja mengumpulkan data pribadi anak di bawah 13 tahun. Pengguna di bawah umur sebaiknya memakai aplikasi dengan persetujuan orang tua atau wali. Tanpa akun, tidak ada data pribadi yang dikirim ke server.</p>
+<h2>8. Batas usia</h2>
+<p>Aplikasi hanya ditujukan untuk pengguna berusia 18 tahun ke atas. Kami tidak dengan sengaja mengumpulkan data pribadi pengguna di bawah 18 tahun. Bila Anda mengetahui ada pengguna di bawah 18 tahun yang membuat akun, hubungi kami agar akun dan datanya dihapus. Tanpa akun, progres belajar tetap tersimpan di perangkat.</p>
 
 <h2>9. Perubahan kebijakan</h2>
 <p>Bila kebijakan ini berubah, versi terbaru beserta tanggal berlakunya dipublikasikan di halaman ini.</p>

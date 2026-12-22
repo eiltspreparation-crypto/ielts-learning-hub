@@ -46,6 +46,10 @@ jobs:
           VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          # Penilaian AI bersama; nonaktif sampai kedua variable pertama diisi (lihat README).
+          VITE_AI_LOGIC_ENABLED: ${{ vars.VITE_AI_LOGIC_ENABLED }}
+          VITE_RECAPTCHA_ENTERPRISE_KEY: ${{ vars.VITE_RECAPTCHA_ENTERPRISE_KEY }}
+          VITE_AI_LOGIC_MODEL: ${{ vars.VITE_AI_LOGIC_MODEL }}
 
       # Halaman sementara sebelum aplikasi siap.
       - name: Placeholder page

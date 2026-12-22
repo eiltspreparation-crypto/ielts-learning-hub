@@ -4,6 +4,10 @@
  */
 import { roundBand } from './scoring.js'
 import { LINKERS, checkGrammar } from './writing.js'
+import { matchSpeaking } from './topicMatch.js'
+
+/** Band maksimal Fluency & Coherence bila Part 2 atau Part 3 melenceng dari topik. */
+export const OFF_TOPIC_CAP = 5
 
 /* ---------- Susunan giliran ---------- */
 
@@ -95,7 +99,7 @@ export function analyzeSpeaking(turns, { config, grammarRules }) {
     grammar: stt ? { ok: grammar.length <= Math.max(2, Math.floor(words.length / 150)), detail: `${grammar.length} temuan` } : null,
     clarity: stt && confidence != null ? { ok: confidence >= m.minConfidence, detail: `keyakinan pengenalan ${(confidence * 100).toFixed(0)}%` } : null,
   }
-  return { words: words.length, unique, speakSec, wpm, fillers, fillerRate, longPauses, guiraud, linkers, grammar, confidence, stt, short, auto }
+  return { words: words.length, unique, speakSec, wpm, fillers, fillerRate, longPauses, guiraud, linkers, grammar, confidence, stt, short, auto, topicMatch: stt ? matchSpeaking(turns) : null }
 }
 
 /** Status centang item: otomatis bila metrik tersedia, selain itu dari pilihan pengguna. */
@@ -111,12 +115,13 @@ export function resolveSpeakingChecklist(checklist, analysis, manual) {
   )
 }
 
-/** Estimasi band: 4 + 4 × (item terpenuhi / total), dibulatkan ke 0.5, maks 8; dibatasi cap bila item cap gagal. */
-export function estimateSpeakingBands(resolved) {
+/** Estimasi band: 4 + 4 × (item terpenuhi / total), dibulatkan ke 0.5, maks 8; dibatasi cap bila item cap gagal atau topik melenceng. */
+export function estimateSpeakingBands(resolved, { topicStatus } = {}) {
   const criteria = {}
   for (const [crit, items] of Object.entries(resolved)) {
     let band = Math.min(8, roundBand(4 + (4 * items.filter((i) => i.checked).length) / items.length))
     for (const it of items) if (it.cap && !it.checked) band = Math.min(band, it.cap)
+    if (crit === 'FC' && topicStatus === 'off') band = Math.min(band, OFF_TOPIC_CAP)
     criteria[crit] = band
   }
   const values = Object.values(criteria)

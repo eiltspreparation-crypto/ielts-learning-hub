@@ -576,3 +576,114 @@ console.log('✓ Uji sinkronisasi akun lulus (gabung riwayat, item terbaru, rese
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 }
 console.log('✓ Uji sesi tes & Listening mode ujian lulus (simpan/lanjut, sisa waktu, sesi basi, jeda baca soal)');
+
+/* ---------- Kesesuaian topik, bukti, dan sumber nilai ---------- */
+{
+  const { matchWriting, matchSpeaking, matchTopic } = await import('../src/utils/topicMatch.js');
+  const { sentencesOf, OFF_TOPIC_CAP } = await import('../src/utils/writing.js');
+  const { OFF_TOPIC_CAP: SPEAKING_CAP } = await import('../src/utils/speaking.js');
+  const packs = mockTests.map((m) => JSON.parse(readFileSync(new URL(`../src/data/packages/p${m.id.slice(4)}.json`, import.meta.url))));
+  const topics = [...writingTopics, ...packs.flatMap((p) => [p.writing1, p.writing2])].filter((t) => t.modelAnswer);
+  const essay = (t) => t.modelAnswer.paragraphs.join('\n\n');
+  // Contoh jawaban harus lolos walau kosakatanya tidak ikut dipakai sebagai acuan (paling banyak 1 pengecualian)
+  const flagged = topics.filter((t) => matchWriting(essay(t), { ...t, modelAnswer: null, usefulLanguage: [] })?.status === 'off');
+  assert.ok(flagged.length <= 1, `contoh jawaban ditandai melenceng: ${flagged.map((t) => t.id)}`);
+  for (const t of topics) assert.equal(matchWriting(essay(t), t).status, 'ok', `${t.id}: contoh jawaban sesuai topik`);
+  // Laporan data (Task 1) untuk soal esai (Task 2) hampir selalu ketahuan
+  const t1 = topics.filter((t) => t.task === 'task1'), t2 = topics.filter((t) => t.task === 'task2');
+  const pairs = t2.flatMap((t) => t1.map((o) => matchWriting(essay(o), t).status));
+  assert.ok(pairs.filter((s) => s === 'off').length / pairs.length > 0.8, 'jawaban dari soal lain ditandai');
+  assert.equal(matchTopic('too short', { question: 'Should children help with housework at home?' }), null, 'teks pendek tidak dicek');
+
+  // Esai siswa sederhana dengan kata sendiri tidak boleh ditandai
+  const housework = packs[0].writing2;
+  const student = 'Nowadays many kids do not help their mother and father at home. I agree that they should wash dishes and clean their room when they are small. ' +
+    'If a boy learns to cook rice and eggs, he can live alone when he is an adult. My little brother sweeps the floor every morning and he is proud of it. In conclusion, helping parents is good for kids.';
+  assert.equal(matchWriting(student, housework).status, 'ok');
+
+  // Batas nilai: esai grafik untuk soal esai
+  const wrong = topics.find((t) => t.task === 'task1' && matchWriting(essay(t), housework).status === 'off');
+  const a = analyzeWriting(essay(wrong), housework, grammarRules);
+  const all = Object.fromEntries(Object.entries(writingChecklists.task2).flatMap(([c, items]) => items.map((i) => [`${c}.${i.id}`, { id: 0, text: 'x' }])));
+  const res = resolveChecklist(writingChecklists.task2, a, all);
+  assert.equal(estimateBands(res, { words: 300, minWords: 250, topicStatus: a.topicMatch.status }).criteria.TR, OFF_TOPIC_CAP);
+  assert.ok(estimateBands(res, { words: 300, minWords: 250, topicStatus: 'off' }).criteria.LR > OFF_TOPIC_CAP, 'hanya kriteria pertama yang dibatasi');
+
+  // Speaking: contoh jawaban sendiri lolos, Part 2 dari paket lain dibatasi
+  const spoken = (p, from = p) => { const q = buildTurns('full', p.speaking, p.speaking.bank, speakingConfig); const o = buildTurns('full', from.speaking, from.speaking.bank, speakingConfig);
+    return q.map((t) => ({ ...t, transcript: o.find((x) => x.part === t.part)?.sample ?? '', durationSec: 90, stt: true })); };
+  assert.ok(packs.every((p) => matchSpeaking(spoken(p))?.status !== 'off'));
+  assert.ok(packs.filter((p, i) => matchSpeaking(spoken(p, packs[(i + 7) % packs.length]))?.status === 'off').length > packs.length * 0.6);
+  const fcAll = Object.fromEntries(Object.entries(speakingChecklist).map(([c, items]) => [c, items.map((i) => ({ ...i, checked: true }))]));
+  assert.equal(estimateSpeakingBands(fcAll, { topicStatus: 'off' }).criteria.FC, SPEAKING_CAP);
+  assert.equal(estimateSpeakingBands(fcAll).criteria.FC, 8);
+
+  assert.deepEqual(sentencesOf('Hi. I live in Bandung now. It costs 3.5 million rupiah a month!\n\nThis is the second paragraph here'),
+    ['I live in Bandung now.', 'It costs 3.5 million rupiah a month!', 'This is the second paragraph here']);
+}
+console.log('✓ Uji kesesuaian topik lulus (contoh jawaban lolos, jawaban salah soal dibatasi, kalimat bukti)');
+{
+  const { currentBand, bandTimeline, applyReviews, effectiveAttempts } = await import('../src/utils/assessment.js');
+  const { encodeWav } = await import('../src/utils/recordings.js');
+  const now = new Date('2026-12-22T00:00:00Z');
+  const W = (id, task, band, date, extra = {}) => ({ id, skill: 'writing', mode: task, criteria: { [task === 'task1' ? 'TA' : 'TR']: band }, band, date, ...extra });
+  const h = [W('a', 'task1', 6, '2026-12-01T00:00:00Z'), W('b', 'task2', 7, '2026-12-02T00:00:00Z')];
+  assert.deepEqual(currentBand(h, 'writing', now), { band: 6.5, source: 'self', note: 'Task 1 6.0 · Task 2 7.0' }, 'Task 1 dan Task 2 digabung');
+  assert.equal(currentBand(h.slice(0, 1), 'writing', now).note, 'Baru Task 1');
+  // Nilai guru menggantikan attempt b, dan didahulukan daripada penilaian mandiri yang lebih baru selama 30 hari
+  const g = [...h, { ...W('g', 'task2', 5, '2026-12-03T00:00:00Z'), mode: 'teacher', replaces: 'b' }, W('c', 'task2', 8, '2026-12-10T00:00:00Z')];
+  assert.deepEqual(effectiveAttempts(g).map((x) => x.id), ['a', 'g', 'c']);
+  assert.deepEqual(currentBand(g, 'writing', now), { band: 5.5, source: 'mixed', note: 'Task 1 6.0 · Task 2 5.0' });
+  assert.equal(currentBand(g, 'writing', new Date('2027-02-01T00:00:00Z')).note, 'Task 1 6.0 · Task 2 8.0', 'setelah 30 hari memakai nilai terbaru');
+  assert.deepEqual(currentBand([], 'speaking', now), { band: null, source: null, note: null });
+  assert.equal(currentBand([{ id: 'r', skill: 'reading', band: 7, date: '2026-12-01T00:00:00Z' }], 'reading', now).source, null);
+  assert.deepEqual(bandTimeline(h).map((d) => d.writing), [6, 6.5], 'grafik memakai band gabungan');
+
+  const rec = { id: 'M1', bands: { listening: 7, reading: 7, writing: 6.5, speaking: 7 }, overall: 7, detail: { writing: 'Task 1 6.0 · Task 2 7.0' } };
+  const rv = (part, overall, reviewedAt = '1') => ({ ref: { recordId: 'M1', part }, overall, reviewedAt });
+  assert.equal(applyReviews(rec, []).overall, 7); assert.equal(applyReviews(rec, []).sources.writing, 'self');
+  const one = applyReviews(rec, [rv('writing2', 5), rv('speaking', 5), { ...rv('speaking', 1), ref: { recordId: 'LAIN', part: 'speaking' } }]);
+  assert.deepEqual(one.bands, { listening: 7, reading: 7, writing: 5.5, speaking: 5 }); assert.equal(one.overall, 6);
+  assert.deepEqual(one.sources, { writing: 'mixed', speaking: 'teacher' }); assert.equal(one.detail.writing, 'Task 1 6.0 · Task 2 5.0');
+  assert.equal(applyReviews(rec, [rv('speaking', 5, '2026-12-01'), rv('speaking', 6, '2026-12-02')]).bands.speaking, 6, 'penilaian guru terbaru dipakai');
+  assert.equal(rec.bands.speaking, 7, 'data tersimpan tidak diubah');
+
+  const turns = [{ part: 2, prompt: 'Describe a gift', bullets: ['what it was'], transcript: 'It was a pair of boots', durationSec: 90 }];
+  const ref = { attemptId: 'x1', recordId: 'M1', part: 'speaking', jahat: 1 };
+  const rq = validateRequest(await decodeShare(await encodeShare({ kind: 'speaking-request', rid: 'r', topicId: 'P001-S', turns, ref })));
+  assert.equal(rq.skill, 'speaking'); assert.deepEqual(rq.turns, turns); assert.deepEqual(rq.ref, { attemptId: 'x1', recordId: 'M1', part: 'speaking' });
+  assert.throws(() => validateRequest({ kind: 'speaking-request', rid: 'r', topicId: 'x', turns: [] }), /tidak lengkap/);
+  const rvw = { kind: 'speaking-review', rid: 'r', topicId: 'x', bands: { FC: 6, LR: 6, GRA: 5 } };
+  assert.equal(validateReview(rvw).skill, 'speaking', 'Pronunciation boleh kosong');
+  assert.throws(() => validateReview({ ...rvw, bands: { FC: 6, LR: 6 } }), /belum lengkap/);
+  assert.throws(() => validateReview({ ...rvw, bands: { FC: 6, LR: 6, GRA: 5, TR: 5 } }), /tidak valid/);
+
+  const wav = encodeWav(new Float32Array([0, 1, -1]), 16000);
+  assert.equal(wav.length, 50); assert.equal(new DataView(wav.buffer).getInt16(46, true), 32767); assert.equal(new DataView(wav.buffer).getInt16(48, true), -32768);
+}
+console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock test, tautan Speaking, WAV)');
+
+/* ---------- AI: transkrip Speaking, kuota bersama, batas usia ---------- */
+{
+  const { buildSpeakingPrompt, runShared, sharedRemaining, SHARED_DAILY_LIMIT, needsAdult } = await import('../src/utils/aiFeedback.js');
+  const { isAiLogicEnabled } = await import('../src/config/firebase.js');
+  assert.equal(isAiLogicEnabled(), false, 'AI bersama nonaktif secara bawaan');
+  assert.equal(needsAdult('gemini') && needsAdult('firebase') && !needsAdult('chrome'), true);
+  assert.equal((await resolveProvider('auto', { hasKey: false, shared: true })).id, 'firebase');
+  assert.equal((await resolveProvider('auto', { hasKey: true, shared: true })).id, 'gemini', 'key sendiri didahulukan');
+  assert.equal((await resolveProvider('firebase', { hasKey: false, shared: false })).id, null);
+  const p = buildSpeakingPrompt([{ part: 2, prompt: 'Describe a gift', bullets: ['what it was'], transcript: 'It was a pair of boots', durationSec: 61 }], { language: 'id' });
+  assert.match(p.system, /Do not judge pronunciation/); assert.match(p.system, /Bahasa Indonesia/); assert.match(p.user, /what it was[\s\S]*61 seconds[\s\S]*pair of boots/);
+  assert.deepEqual(feedbackSchema('speaking').properties.criteria.required, ['FC', 'LR', 'GRA']);
+  const c = (band) => ({ band, strengths: [], improvements: [] });
+  assert.equal(parseFeedback({ criteria: { FC: c(6), LR: c(6), GRA: c(5) }, summary: '', corrections: [] }, 'speaking').overall, 5.5);
+  const mem = new Map();
+  globalThis.window = { localStorage: { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) } };
+  await assert.rejects(runShared(p, {}, { run: async () => { throw new Error('[429] quota exceeded'); } }), /Kuota gratis/);
+  assert.equal(sharedRemaining(), SHARED_DAILY_LIMIT, 'kegagalan tidak mengurangi jatah');
+  for (let i = 0; i < SHARED_DAILY_LIMIT; i++) await runShared(p, {}, { run: async () => '{}' });
+  await assert.rejects(runShared(p, {}, { run: async () => '{}' }), /per hari/);
+  assert.equal(sharedRemaining(new Date(Date.now() + 86400000)), SHARED_DAILY_LIMIT, 'jatah kembali keesokan harinya');
+  delete globalThis.window;
+}
+console.log('✓ Uji AI lanjutan lulus (prompt Speaking, kuota bersama, batas usia, nonaktif bawaan)');

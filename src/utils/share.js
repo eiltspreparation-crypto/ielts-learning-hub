@@ -66,26 +66,52 @@ export const randomId = () => `${Date.now().toString(36)}${Math.random().toStrin
 const clip = (s, n = MAX_TEXT) => String(s ?? '').slice(0, n)
 const BAND_OK = (b) => typeof b === 'number' && b >= 0 && b <= 9 && (b * 2) % 1 === 0
 
-/** Validasi payload permintaan penilaian (siswa → guru). */
-export function validateRequest(p) {
-  if (p?.kind !== 'writing-request') throw new Error('Tautan ini bukan permintaan penilaian Writing.')
-  if (!p.rid || !p.topicId || typeof p.text !== 'string' || !p.text.trim()) throw new Error('Data permintaan tidak lengkap.')
-  return { ...p, text: clip(p.text), student: clip(p.student, 80), note: clip(p.note, 1000) }
+const PARTS = ['writing1', 'writing2', 'speaking']
+/** Kaitan ke jawaban asal: attempt yang digantikan dan/atau bagian mock test. */
+const cleanRef = (ref) => {
+  if (!ref || typeof ref !== 'object') return undefined
+  const out = {}
+  if (typeof ref.attemptId === 'string') out.attemptId = clip(ref.attemptId, 60)
+  if (typeof ref.recordId === 'string' && PARTS.includes(ref.part)) Object.assign(out, { recordId: clip(ref.recordId, 60), part: ref.part })
+  return Object.keys(out).length ? out : undefined
 }
 
-/** Validasi payload hasil penilaian (guru → siswa). */
+/** Teks yang dipakai untuk tanda pengenal jawaban Speaking. */
+export const turnsText = (turns) => turns.map((t) => `${t.prompt}\n${t.transcript}`).join('\n')
+
+/** Validasi payload permintaan penilaian (siswa → guru). Mengembalikan data dengan skill 'writing' | 'speaking'. */
+export function validateRequest(p) {
+  if (p?.kind !== 'writing-request' && p?.kind !== 'speaking-request') throw new Error('Tautan ini bukan permintaan penilaian.')
+  const base = { ...p, student: clip(p.student, 80), note: clip(p.note, 1000), title: clip(p.title, 200), ref: cleanRef(p.ref) }
+  if (p.kind === 'writing-request') {
+    if (!p.rid || !p.topicId || typeof p.text !== 'string' || !p.text.trim()) throw new Error('Data permintaan tidak lengkap.')
+    return { ...base, skill: 'writing', text: clip(p.text) }
+  }
+  if (!p.rid || !p.topicId || !Array.isArray(p.turns) || !p.turns.length) throw new Error('Data permintaan tidak lengkap.')
+  const turns = p.turns.slice(0, 40).map((t) => ({
+    part: [1, 2, 3].includes(t?.part) ? t.part : 1, prompt: clip(t?.prompt, 500), transcript: clip(t?.transcript, 5000),
+    durationSec: Number.isFinite(t?.durationSec) ? t.durationSec : 0, bullets: Array.isArray(t?.bullets) ? t.bullets.slice(0, 6).map((b) => clip(b, 300)) : [],
+  }))
+  return { ...base, skill: 'speaking', turns }
+}
+
+const REVIEW_KEYS = { writing: ['TA', 'TR', 'CC', 'LR', 'GRA'], speaking: ['FC', 'LR', 'GRA', 'P'] }
+
+/** Validasi payload hasil penilaian (guru → siswa). Pronunciation boleh kosong bila guru tidak menerima rekaman. */
 export function validateReview(p) {
-  if (p?.kind !== 'writing-review') throw new Error('Tautan ini bukan hasil penilaian Writing.')
+  if (p?.kind !== 'writing-review' && p?.kind !== 'speaking-review') throw new Error('Tautan ini bukan hasil penilaian.')
+  const skill = p.kind === 'speaking-review' ? 'speaking' : 'writing'
   if (!p.rid || !p.topicId || !p.bands || typeof p.bands !== 'object') throw new Error('Data penilaian tidak lengkap.')
   const bands = {}
   for (const [k, b] of Object.entries(p.bands)) {
-    if (!['TA', 'TR', 'CC', 'LR', 'GRA'].includes(k) || !BAND_OK(b)) throw new Error('Nilai band dalam tautan tidak valid.')
+    if (!REVIEW_KEYS[skill].includes(k) || !BAND_OK(b)) throw new Error('Nilai band dalam tautan tidak valid.')
     bands[k] = b
   }
-  if (Object.keys(bands).length !== 4) throw new Error('Penilaian harus berisi 4 kriteria.')
+  const complete = skill === 'writing' ? Object.keys(bands).length === 4 : ['FC', 'LR', 'GRA'].every((k) => k in bands)
+  if (!complete) throw new Error(skill === 'writing' ? 'Penilaian harus berisi 4 kriteria.' : 'Penilaian Speaking belum lengkap.')
   const comments = {}
   for (const [k, c] of Object.entries(p.comments ?? {})) comments[k] = clip(c, 3000)
-  return { ...p, bands, comments, reviewer: clip(p.reviewer, 80), reviewedAt: String(p.reviewedAt ?? '') }
+  return { ...p, skill, bands, comments, title: clip(p.title, 200), ref: cleanRef(p.ref), reviewer: clip(p.reviewer, 80), reviewedAt: String(p.reviewedAt ?? '') }
 }
 
 /** Bangun URL lengkap ke rute aplikasi (HashRouter) dengan kode data. */

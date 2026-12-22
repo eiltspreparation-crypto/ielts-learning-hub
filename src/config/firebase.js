@@ -20,3 +20,16 @@ export const firebaseConfig = {
 
 export const isCloudConfigured = () =>
   Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId)
+
+/**
+ * Penilaian AI bersama lewat Firebase AI Logic. NONAKTIF secara bawaan.
+ * Sebelum diaktifkan, baca README bagian "Penilaian AI tanpa API key": ketentuan Gemini API melarang
+ * pemakaian di aplikasi yang ditujukan untuk, atau mungkin dipakai oleh, pengguna di bawah 18 tahun.
+ */
+export const aiLogicConfig = {
+  enabled: env.VITE_AI_LOGIC_ENABLED === '1',
+  siteKey: env.VITE_RECAPTCHA_ENTERPRISE_KEY || '', // site key publik, bukan secret
+  model: env.VITE_AI_LOGIC_MODEL || 'gemini-3.5-flash-lite',
+}
+
+export const isAiLogicEnabled = () => aiLogicConfig.enabled && Boolean(aiLogicConfig.siteKey) && isCloudConfigured()

@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { Sparkles, KeyRound, Eye, EyeOff, PlugZap, Loader2 } from 'lucide-react'
 import { useAppState } from '../../hooks/useAppState'
 import { saveSettings } from '../../utils/storage'
-import { chromeAvailability, getGeminiKey, setGeminiKey, runGemini, DEFAULT_GEMINI_MODEL } from '../../utils/aiFeedback'
+import { chromeAvailability, getGeminiKey, setGeminiKey, runGemini, DEFAULT_GEMINI_MODEL, SHARED_DAILY_LIMIT } from '../../utils/aiFeedback'
+import { isAiLogicEnabled } from '../../config/firebase'
 
 const PROVIDERS = [
+  ...(isAiLogicEnabled() ? [{ id: 'firebase', label: 'Gemini (kuota bersama)', desc: `Tanpa API key. Kuota gratis dipakai bersama semua pengguna, maksimal ${SHARED_DAILY_LIMIT} kali per hari. Hanya untuk 18 tahun ke atas.` }] : []),
   { id: 'auto', label: 'Otomatis', desc: 'Pakai Gemini bila API key sudah diisi, jika tidak pakai AI bawaan Chrome bila tersedia.' },
   { id: 'chrome', label: 'AI bawaan Chrome', desc: 'Gratis, offline setelah model terunduh, tulisan tidak keluar dari perangkat. Hanya Chrome desktop; umpan balik dalam bahasa Inggris.' },
-  { id: 'gemini', label: 'Gemini (API key sendiri)', desc: 'Kualitas terbaik, bisa berbahasa Indonesia. Butuh internet; tulisan dikirim ke Google.' },
+  { id: 'gemini', label: 'Gemini (API key sendiri)', desc: 'Kualitas terbaik, bisa berbahasa Indonesia. Butuh internet; jawaban dikirim ke Google. Hanya untuk 18 tahun ke atas.' },
   { id: 'off', label: 'Matikan', desc: 'Sembunyikan tombol AI Feedback.' },
 ]
 const CHROME_STATUS = {
@@ -51,8 +53,12 @@ export default function AiSettings() {
   return (
     <div className="card space-y-4">
       <div>
-        <h2 className="flex items-center gap-2 font-semibold"><Sparkles size={18} className="text-brand-600" /> AI Feedback untuk Writing</h2>
+        <h2 className="flex items-center gap-2 font-semibold"><Sparkles size={18} className="text-brand-600" /> AI Feedback untuk Writing dan Speaking</h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Penilaian AI tetap gratis: memakai AI di perangkat atau API key Gemini milik Anda sendiri. Hasilnya estimasi, bukan skor resmi IELTS.</p>
+        <label className="mt-2 flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(ai.adult)} onChange={(e) => setAi({ adult: e.target.checked })} />
+          Saya berusia 18 tahun ke atas dan setuju jawaban saya dikirim ke Google Gemini saat saya memintanya (syarat dari Google).
+        </label>
       </div>
 
       <fieldset className="grid gap-2 sm:grid-cols-2">
@@ -96,7 +102,7 @@ export default function AiSettings() {
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn-primary" onClick={testKey} disabled={!key.trim() || test.status === 'running'}>
+          <button type="button" className="btn-primary" onClick={testKey} disabled={!key.trim() || !ai.adult || test.status === 'running'}>
             {test.status === 'running' ? <Loader2 size={16} className="animate-spin" /> : <PlugZap size={16} />} Tes koneksi
           </button>
           <button type="button" className="btn-ghost border border-slate-300 dark:border-slate-700" onClick={saveKey}>Simpan</button>

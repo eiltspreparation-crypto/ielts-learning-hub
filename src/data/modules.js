@@ -32,7 +32,7 @@ export const MODULES = [
   { path: '/progress', key: 'progress', label: 'Progress', icon: TrendingUp, group: 'exam', color: 'fuchsia', stage: 7,
     description: 'Riwayat latihan, grafik, dan rekomendasi materi.' },
   { path: '/review', key: 'review', label: 'Penilaian Guru', icon: GraduationCap, group: 'other',
-    description: 'Kirim tulisan ke guru lewat tautan dan terima nilainya kembali.' },
+    description: 'Kirim jawaban ke guru lewat tautan dan terima nilainya kembali.' },
   { path: '/akun', key: 'account', label: 'Akun', icon: UserRound, group: 'other',
     description: 'Masuk atau daftar gratis agar progres tersimpan di akun dan bisa dipakai di perangkat lain.' },
   { path: '/settings', key: 'settings', label: 'Pengaturan', icon: Settings, group: 'other',

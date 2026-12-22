@@ -1,6 +1,14 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, Award } from 'lucide-react'
+import { SPEAKING_CRITERIA } from '../../data/schema'
+import { applyReviews } from '../../utils/assessment'
+import { keptRecordings } from '../../utils/recordings'
+import { bandLabel } from '../../utils/scoring'
+import SourceBadge from '../SourceBadge'
+import AiFeedbackPanel from '../writing/AiFeedbackPanel'
+import { wordCount } from '../../utils/writing'
+import TeacherRequest from '../review/TeacherRequest'
 import { useAppState } from '../../hooks/useAppState'
 import { useMockPackage } from '../../hooks/useMockPackage'
 import TestRunner from '../test/TestRunner'
@@ -16,21 +24,69 @@ const TABS = [
   { key: 'speaking', label: 'Speaking' },
 ]
 
-/** Tulisan terakhir pengguna untuk topik ini dibandingkan dengan model answer. */
-function WritingReview({ topic }) {
+/** Kaitan ke bagian mock test ini, agar nilai guru menggantikan nilai yang tepat. */
+const refFor = (record, part) => ({ recordId: record.id, part, attemptId: record.submissions?.[part]?.attemptId })
+
+/** Tulisan pengguna di mock test ini dibandingkan dengan model answer. Hasil lama memakai kiriman terakhir topiknya. */
+function WritingReview({ topic, part, record, review }) {
   const { writing = {} } = useAppState()
-  const last = writing[topic.id]?.last
+  const last = record.submissions?.[part] ?? writing[topic.id]?.last
   return (
     <div className="space-y-4">
       <div className="card"><Prompt topic={topic} /></div>
-      {last?.bands ? <Result bands={last.bands} topic={topic} text={last.text} /> : <p className="card text-sm text-slate-500">Tulisan Anda untuk soal ini tidak tersimpan di perangkat ini.</p>}
+      {last?.bands ? <><Result bands={last.bands} topic={topic} text={last.text} review={review} /><AiFeedbackPanel topic={topic} text={last.text} words={wordCount(last.text)} /><TeacherRequest skill="writing" topicId={topic.id} title={topic.title} text={last.text} selfBands={last.bands} refInfo={refFor(record, part)} /></> : <p className="card text-sm text-slate-500">Tulisan Anda untuk soal ini tidak tersimpan di perangkat ini.</p>}
+    </div>
+  )
+}
+
+function SpeakingReview({ item, mock, record, review }) {
+  const sub = record.submissions?.speaking
+  const criteria = review?.bands ?? sub?.bands.criteria
+  const overall = review?.overall ?? record.bands.speaking
+  return (
+    <div className="space-y-4">
+      {criteria && typeof overall === 'number' && (
+        <div className="card space-y-3">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white"><div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{overall.toFixed(1)}</p></div></div>
+            <div>
+              <p className="text-lg font-semibold">Estimasi band Speaking: {overall.toFixed(1)} · {bandLabel(overall)}</p>
+              <p className="my-1"><SourceBadge source={review ? 'teacher' : 'self'} /></p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">{review ? `Dinilai oleh ${review.reviewer || 'guru'}.` : 'Dari metrik otomatis dan penilaian diri.'} Bukan skor resmi IELTS.</p>
+            </div>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-4">
+            {Object.entries(criteria).map(([c, b]) => (
+              <div key={c} className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60"><p className="text-xs text-slate-500 dark:text-slate-400">{SPEAKING_CRITERIA[c].label}</p><p className="text-xl font-bold tabular-nums">{b.toFixed(1)}</p></div>
+            ))}
+          </div>
+        </div>
+      )}
+      {sub ? (
+        <>
+          <div className="card">
+            <p className="mb-2 font-semibold">Transkrip jawaban Anda</p>
+            <ol className="space-y-2 text-sm">{sub.turns.map((t, i) => <li key={i}><p className="font-medium">{i + 1}. Part {t.part}: {t.prompt}</p><p>{t.transcript || <span className="text-slate-500">Tidak ada transkrip ({t.durationSec} detik).</span>}</p></li>)}</ol>
+          </div>
+          <AiFeedbackPanel topic={{ id: item.id, title: mock.title }} turns={sub.turns} />
+          <TeacherRequest skill="speaking" topicId={item.id} title={mock.title} turns={sub.turns} selfBands={sub.bands} refInfo={refFor(record, 'speaking')} recordings={keptRecordings(item.id)} />
+        </>
+      ) : <p className="card text-sm text-slate-500">Transkrip Speaking tidak tersimpan untuk mock test ini, jadi tidak bisa dikirim ke guru. Mock test berikutnya akan menyimpannya.</p>}
+      <div className="card space-y-3">
+        <p className="font-semibold">Contoh jawaban</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Bandingkan dengan jawaban Anda: apakah langsung menjawab, memberi alasan, dan menambahkan contoh?</p>
+        <SampleAnswers item={item} />
+      </div>
     </div>
   )
 }
 
 /** Pembahasan mock test yang sudah selesai: kunci, penjelasan, transkrip, model answer dan contoh jawaban. */
 export default function MockReview({ mock, record }) {
-  const [tab, setTab] = useState('listening')
+  const { teacherReviews } = useAppState()
+  const [params] = useSearchParams()
+  const [tab, setTab] = useState(() => (TABS.some((t) => t.key === params.get('bagian')) ? params.get('bagian') : 'listening'))
+  const { reviews } = applyReviews(record, teacherReviews)
   const { data, error, retry } = useMockPackage(mock.id)
   return (
     <div className="space-y-4">
@@ -45,14 +101,8 @@ export default function MockReview({ mock, record }) {
       {!data ? <PackageStatus error={error} onRetry={retry} /> : (
         <>
           {(tab === 'listening' || tab === 'reading') && <TestRunner key={tab} test={data[tab]} skill={tab} review={record.answers[tab]} />}
-          {(tab === 'writing1' || tab === 'writing2') && <WritingReview key={tab} topic={data[tab]} />}
-          {tab === 'speaking' && (
-            <div className="card space-y-3">
-              <p className="font-semibold">Contoh jawaban</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">Bandingkan dengan jawaban Anda: apakah langsung menjawab, memberi alasan, dan menambahkan contoh? Rekaman Anda tidak disimpan setelah tes selesai.</p>
-              <SampleAnswers item={data.speaking} />
-            </div>
-          )}
+          {(tab === 'writing1' || tab === 'writing2') && <WritingReview key={tab} topic={data[tab]} part={tab} record={record} review={reviews[tab]} />}
+          {tab === 'speaking' && <SpeakingReview item={data.speaking} mock={mock} record={record} review={reviews.speaking} />}
         </>
       )}
     </div>
