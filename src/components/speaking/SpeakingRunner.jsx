@@ -175,7 +175,7 @@ function TurnReview({ t, i }) {
     <li className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
       <p className="text-sm font-semibold">{i + 1}. Part {t.part}: {t.prompt}</p>
       {t.blobUrl && <audio controls src={t.blobUrl} className="mt-2 h-9 w-full" />}
-      <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{t.transcript || <span className="text-slate-500">— tidak ada transkrip — ({Math.round(t.durationSec)} detik)</span>}</p>
+      <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{t.transcript || <span className="text-slate-500">{t.blob && !t.silent ? 'Transkrip muncul di sini setelah Anda menekan Minta AI Feedback.' : `— tidak ada transkrip — (${Math.round(t.durationSec)} detik)`}</span>}</p>
       {t.sample && (
         <div className="mt-2">
           <button type="button" className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-200" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -205,13 +205,14 @@ function Review({ recorded, onSubmit, topic, ai, onAi }) {
     text: t.transcript || `Rekaman ${Math.round(t.durationSec)} detik (tanpa transkrip)`,
   }))
   const modelFor = (u) => (u.sample ? { label: `Contoh jawaban band ${u.sampleBand ?? 7}`, text: u.sample } : null)
+  const aiRef = useRef(null)
   const byAi = recorded.some((t) => t.transcriptBy === 'ai')
   const needsAi = (!analysis.stt || ai) && recorded.some((t) => t.blob)
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {needsAi && (
-        <div className="space-y-2 lg:col-span-2">
-          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-xl bg-brand-50 p-3 text-sm text-brand-800 dark:bg-brand-500/10 dark:text-brand-100"><Info size={16} className="mt-0.5 shrink-0" /> Langkah tercepat: minta AI mendengarkan rekaman Anda. AI membuat transkrip dan memberi estimasi sekaligus. Tanpa AI, isi penilaian diri di bawah atau minta penilaian guru setelahnya.</p>}
+        <div ref={aiRef} className="scroll-mt-28 space-y-2 lg:col-span-2">
+          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-xl bg-brand-50 p-3 text-sm text-brand-800 dark:bg-brand-500/10 dark:text-brand-100"><Info size={16} className="mt-0.5 shrink-0" /> Rekaman tersimpan, tetapi transkripnya belum dibuat. Centang persetujuan, lalu tekan Minta AI Feedback: AI membuat transkrip dan estimasi sekaligus. Tanpa AI, isi penilaian diri di bawah atau minta penilaian guru setelahnya.</p>}
           <AiFeedbackPanel topic={topic} turns={toTurnData(recorded)} recordings={recorded.map((t) => t.blob ?? null)} initial={ai} onResult={onAi} />
         </div>
       )}
@@ -219,7 +220,9 @@ function Review({ recorded, onSubmit, topic, ai, onAi }) {
         <div className="card space-y-3">
           <p className="font-semibold">1. Cek otomatis</p>
           {byAi && <p className="text-sm text-slate-600 dark:text-slate-300">Dihitung dari transkrip yang dibuat AI, yang bisa salah dengar. Jeda dan “um/uh” tidak tercatat, jadi nilai sendiri dari rekaman.</p>}
-          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"><Info size={16} className="mt-0.5 shrink-0" /> Transkrip tidak tersedia, jadi hanya durasi yang bisa dicek otomatis. Dengarkan rekaman Anda, lalu pilih bukti minimal satu poin untuk setiap kriteria.</p>}
+          {!analysis.stt && <p className="flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"><Info size={16} className="mt-0.5 shrink-0" /> {needsAi
+            ? <span>Transkrip belum dibuat, jadi baru durasi yang dicek. <button type="button" className="font-medium underline" onClick={() => aiRef.current?.scrollIntoView({ behavior: 'smooth' })}>Buat transkrip dengan AI</button></span>
+            : 'Transkrip tidak tersedia, jadi hanya durasi yang bisa dicek otomatis. Pilih bukti minimal satu poin untuk setiap kriteria.'}</p>}
           <TopicMatchNotice match={analysis.topicMatch} criterion={SPEAKING_CRITERIA.FC.label} cap={OFF_TOPIC_CAP} />
           <div className="grid grid-cols-3 gap-2">
             <MetricTile label="Durasi bicara" value={formatTime(Math.round(analysis.speakSec))} />
@@ -411,7 +414,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
               ))}
             </div>
           </div>
-          <AiFeedbackPanel topic={aiTopic} initial={ai} onResult={setAi} turns={result.turnData} recordings={recorded.map((t) => t.blob ?? null)} />
+          <AiFeedbackPanel topic={aiTopic} initial={ai} onResult={onAi} turns={result.turnData} recordings={recorded.map((t) => t.blob ?? null)} />
           <TeacherRequest skill="speaking" topicId={item.id} title={`${KIND_LABEL[kind]}: ${title}`} turns={result.turnData} selfBands={result.overall == null ? undefined : { overall: result.overall, criteria: result.criteria }} refInfo={{ attemptId: result.attemptId }} recordings={recorded.map((t) => t.blob).filter(Boolean)} />
           <SampleAudio item={item} kind={kind} />
           <div className="card"><p className="mb-2 font-semibold">Rekaman Anda dan contoh jawaban</p><ol className="space-y-2">{recorded.map((t, i) => <TurnReview key={t.id} t={t} i={i} />)}</ol></div>
