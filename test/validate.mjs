@@ -362,6 +362,18 @@ console.log('✓ Uji analisis Writing lulus (cek otomatis, cap band, nada surat,
   const resolvedNo = resolveSpeakingChecklist(speakingChecklist, noStt, {});
   assert.ok(resolvedNo.FC.find((i) => i.id === 'pace').isAuto === false);
   assert.ok(!resolvedNo.P.some((i) => i.id === 'clarity'), 'item khusus STT disembunyikan tanpa transkrip');
+  // Transkrip dari AI mengisi yang kosong saja, sejajar dengan jawaban yang punya rekaman
+  const { fillTranscripts } = await import('../src/utils/speaking.js');
+  const rows = [{ blob: 1, transcript: '' }, { blob: null, transcript: '' }, { blob: 1, transcript: 'asli' }, { blob: 1, transcript: '' }];
+  assert.deepEqual(fillTranscripts(rows, ['satu', 'dua', 'tiga']).map((t) => t.transcript), ['satu', '', 'asli', 'tiga']);
+  assert.equal(fillTranscripts(rows, ['satu']), rows, 'jumlah tidak cocok → tidak diisi');
+  const viaAi = analyzeSpeaking(fillTranscripts(turns.map((t) => ({ ...t, blob: 1, transcript: '', durationSec: 25, stt: false })), turns.map((t) => t.sample)), ctx);
+  assert.ok(viaAi.stt && viaAi.auto.pace); assert.equal(viaAi.auto.pauses, null, 'jeda tidak diketahui dari transkrip AI'); assert.equal(viaAi.auto.fillers, null);
+  const { isAndroid } = await import('../src/hooks/useSpeechRecorder.js');
+  assert.ok(isAndroid({ userAgent: 'Mozilla/5.0 (Linux; Android 10; K) Chrome/143 Mobile' }, () => false));
+  assert.ok(isAndroid({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/143', maxTouchPoints: 5 }, () => true), 'tablet dengan mode desktop');
+  assert.ok(!isAndroid({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/143', maxTouchPoints: 10 }, () => false), 'laptop Linux layar sentuh');
+  assert.ok(!isAndroid({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143', maxTouchPoints: 10 }, () => true));
   // Tanpa transkrip dan tanpa bukti: belum bisa dinilai, bukan band 4–5
   const none = estimateSpeakingBands(resolvedNo);
   assert.equal(none.overall, null); assert.deepEqual(none.missing, ['FC', 'LR', 'GRA', 'P']); assert.deepEqual(none.criteria, {});

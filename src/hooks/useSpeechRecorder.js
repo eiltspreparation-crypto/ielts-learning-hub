@@ -18,15 +18,27 @@ export const sttReason = (code) => STT_REASON[code] ?? 'pengenalan suara browser
 
 const SpeechRecognition = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : undefined
 
+/**
+ * Android memberi mikrofon ke satu pemakai saja: selama halaman merekam, pengenalan suara tidak menerima suara dan diam tanpa galat.
+ * Chrome di tablet Android sering menyamar sebagai desktop Linux, jadi layar sentuh sebagai penunjuk utama ikut diperiksa.
+ */
+export function isAndroid(nav = globalThis.navigator, coarse = () => globalThis.matchMedia?.('(pointer: coarse)').matches) {
+  const ua = nav?.userAgent ?? ''
+  if (/Android/i.test(ua)) return true
+  return /Linux/i.test(ua) && nav.maxTouchPoints > 0 && Boolean(coarse())
+}
+
 export const recorderSupport = () => ({
   media: typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined',
   stt: !!SpeechRecognition,
+  sttWhileRecording: !!SpeechRecognition && !isAndroid(),
 })
 
 /**
  * Perekam jawaban Speaking: MediaRecorder (audio, hanya di memori) + Web Speech API (transkrip).
  * Keduanya opsional: tanpa mikrofon tetap bisa berlatih dengan timer; tanpa STT tetap ada rekaman.
- * stop() mengembalikan { blob, blobUrl, durationSec, transcript, confidences, longPauses, stt }.
+ * Bila perangkat tidak bisa menjalankan keduanya bersamaan, rekaman didahulukan dan transkrip dibuat AI sesudahnya.
+ * stop() mengembalikan { blob, blobUrl, durationSec, transcript, confidences, longPauses, stt, sttError }.
  */
 export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
   const [status, setStatus] = useState('idle') // idle | recording
@@ -79,7 +91,7 @@ export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
       }
     }
 
-    if (SpeechRecognition) {
+    if (SpeechRecognition && (!s.stream || recorderSupport().sttWhileRecording)) {
       const rec = new SpeechRecognition()
       rec.lang = lang
       rec.continuous = true

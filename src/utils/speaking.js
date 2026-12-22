@@ -90,11 +90,13 @@ export function analyzeSpeaking(turns, { config, grammarRules }) {
     return (t.durationSec || 0) < (t.part === 1 ? 10 : 20)
   })
   const [lo, hi] = m.wordsPerMinute.target
+  // Transkrip dari AI tidak membawa data jeda dan sering menghilangkan "um/uh", jadi kedua item itu dinilai manual
+  const exact = stt && !turns.some((t) => t.transcriptBy === 'ai')
   const auto = {
     length: { ok: short.length <= Math.floor(turns.length / 4), detail: short.length ? `${short.length} dari ${turns.length} jawaban terlalu pendek` : 'Semua jawaban cukup panjang' },
     pace: stt ? { ok: wpm >= lo && wpm <= hi, detail: `${wpm} kata/menit (wajar ${lo}–${hi})` } : null,
-    fillers: stt ? { ok: fillerRate <= m.maxFillersPer100, detail: `${fillers} filler (${fillerRate.toFixed(1)} per 100 kata)` } : null,
-    pauses: stt ? { ok: pausesPerMin <= m.maxLongPausesPerMin, detail: `${longPauses} jeda > ${m.longPauseSec} detik` } : null,
+    fillers: exact ? { ok: fillerRate <= m.maxFillersPer100, detail: `${fillers} filler (${fillerRate.toFixed(1)} per 100 kata)` } : null,
+    pauses: exact ? { ok: pausesPerMin <= m.maxLongPausesPerMin, detail: `${longPauses} jeda > ${m.longPauseSec} detik` } : null,
     linkers: stt ? { ok: linkers.length >= Math.min(4, 1 + Math.ceil(turns.length / 2)), detail: `${linkers.length} penghubung berbeda` } : null,
     variety: stt ? { ok: guiraud >= m.guiraudMin, detail: `${unique} kata unik dari ${words.length} (indeks ${guiraud.toFixed(1)}, min. ${m.guiraudMin})` } : null,
     grammar: stt ? { ok: grammar.length <= Math.max(2, Math.floor(words.length / 150)), detail: `${grammar.length} temuan` } : null,
@@ -138,3 +140,17 @@ export function estimateSpeakingBands(resolved, { topicStatus } = {}) {
 
 /** Nama kriteria yang belum punya bukti, dipisah koma. */
 export const missingText = (missing) => missing.map((c) => SPEAKING_CRITERIA[c].label).join(', ')
+
+/**
+ * Isi transkrip yang kosong dengan yang didengar AI. transcripts sejajar dengan jawaban yang punya rekaman.
+ * Bila jumlahnya tidak cocok, tidak diisi agar transkrip tidak tertukar antar-jawaban.
+ */
+export function fillTranscripts(recorded, transcripts) {
+  if (!transcripts || transcripts.length !== recorded.filter((t) => t.blob).length) return recorded
+  let i = 0
+  return recorded.map((t) => {
+    if (!t.blob) return t
+    const heard = transcripts[i++]
+    return t.transcript || !heard ? t : { ...t, transcript: heard, stt: true, transcriptBy: 'ai', confidences: [], longPauses: null }
+  })
+}
