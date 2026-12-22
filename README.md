@@ -32,7 +32,7 @@ Semuanya gratis: tanpa domain, server, atau API berbayar.
 Setiap push ke `main` otomatis di-build dan dipublikasikan ke GitHub Pages oleh
 `.github/workflows/deploy.yml` di alamat:
 
-https://eiltspreparation-crypto.github.io/ielts-learning-hub/
+https://ielts-preparation-id.github.io/ielts-learning-hub/
 
 Catatan untuk Vite: `base` di `vite.config.js` harus `'/ielts-learning-hub/'`.
 
@@ -80,13 +80,13 @@ dan bisa dilanjutkan di perangkat lain. Tanpa login, aplikasi tetap berjalan pen
 - **Hapus akun**: menu Akun > Hapus akun (verifikasi password atau akun Google) menghapus dokumen `users/{uid}`,
   akun Firebase, dan progres di perangkat. Panduan web untuk Google Play ada di `public/hapus-akun.html`.
 - **Kebijakan privasi**: `public/privacy.html` (URL publik untuk Google Play:
-  https://eiltspreparation-crypto.github.io/ielts-learning-hub/privacy.html).
+  https://ielts-preparation-id.github.io/ielts-learning-hub/privacy.html).
 
 ### Menyiapkan Firebase (sekali saja, tanpa kartu kredit)
 
 1. Buka https://console.firebase.google.com, **Create a project** (Google Analytics boleh dimatikan). Paket Spark gratis.
 2. **Build > Authentication > Get started**. Di tab Sign-in method aktifkan **Email/Password** dan **Google**.
-3. **Authentication > Settings > Authorized domains**: tambahkan `eiltspreparation-crypto.github.io`.
+3. **Authentication > Settings > Authorized domains**: tambahkan `ielts-preparation-id.github.io`.
 4. **Build > Firestore Database > Create database** (mode production, lokasi `asia-southeast2` Jakarta). Di tab **Rules**, tempel isi `firestore.rules` lalu **Publish**.
 5. **Project settings > General > Your apps > Web (</>)**, daftarkan aplikasi web, lalu salin `apiKey`, `authDomain`, `projectId`, `appId`.
 6. Di GitHub: **Settings > Secrets and variables > Actions > Variables**, buat empat variable di atas, lalu jalankan ulang workflow *Deploy to GitHub Pages*.
