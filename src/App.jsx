@@ -20,6 +20,7 @@ const MockTest = lazy(() => import('./pages/MockTest'))
 const Progress = lazy(() => import('./pages/Progress'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Review = lazy(() => import('./pages/Review'))
+const ApiKeyGuide = lazy(() => import('./pages/ApiKeyGuide'))
 const Account = lazy(() => import('./pages/Account'))
 
 export default function App() {
@@ -79,6 +80,7 @@ export default function App() {
             <Route path="/mock-test/:mockId/pembahasan/:recordId" element={<MockTest />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/settings/api-key" element={<ApiKeyGuide />} />
             <Route path="/review" element={<Review />} />
             <Route path="/akun" element={<Account />} />
             <Route path="*" element={<Navigate to="/" replace />} />

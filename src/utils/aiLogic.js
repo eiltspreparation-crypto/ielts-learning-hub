@@ -19,13 +19,13 @@ function setup() {
 }
 
 /** Jalankan satu permintaan dan kembalikan teks JSON dari model. */
-export async function runAiLogic(prompt, schema, { signal } = {}) {
+export async function runAiLogic(prompt, schema, { signal, model: name = aiLogicConfig.model } = {}) {
   if (!isAiLogicEnabled()) throw new Error('Penilaian AI belum diaktifkan di aplikasi ini.')
   const { ai, instance } = await setup()
   const model = ai.getGenerativeModel(instance, {
-    model: aiLogicConfig.model,
+    model: name,
     systemInstruction: prompt.system,
-    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, temperature: 0.2 },
+    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema },
   })
   const res = await model.generateContent(prompt.audio ? [{ inlineData: prompt.audio }, prompt.user] : prompt.user, { signal })
   return res.response.text()

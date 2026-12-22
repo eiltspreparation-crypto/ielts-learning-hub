@@ -7,9 +7,10 @@
  * Gemini (2 dan 3) hanya untuk pengguna 18 tahun ke atas. Hasil AI selalu berlabel estimasi.
  */
 import { roundBand } from './scoring.js'
-import { isAiLogicEnabled } from '../config/firebase.js'
+import { aiLogicConfig, isAiLogicEnabled, sharedModels } from '../config/firebase.js'
 import { audioForAi } from './recordings.js'
 import { SHARED_DAILY_LIMIT, remainingToday } from './aiQuota.js'
+import { withModelFallback } from './aiModels.js'
 
 const KEY_STORAGE = 'ielts-hub:ai-key' // sengaja terpisah dari state utama agar tidak ikut backup
 export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest'
@@ -267,22 +268,24 @@ const accountQuota = {
 
 /**
  * Hitungan per akun diperiksa sebelum meminta dan ditambah hanya setelah AI menjawab, jadi kegagalan tidak mengurangi jatah.
+ * Bila kuota model utama habis, model cadangan dicoba berurutan; onModel diberi tahu model yang menjawab.
  * count: false untuk permintaan lanjutan dari penilaian yang sama.
  */
-export async function runShared(prompt, schema, { signal, run, count = true, quota = accountQuota, limit = SHARED_DAILY_LIMIT, limitText } = {}) {
+export async function runShared(prompt, schema, { signal, run, count = true, quota = accountQuota, limit = SHARED_DAILY_LIMIT, limitText, models = sharedModels(), onModel } = {}) {
   const current = count ? await quota.read() : null
   if (current && remainingToday(current, limit) <= 0) throw new Error(limitText ?? `Batas ${SHARED_DAILY_LIMIT} penilaian AI per hari untuk akun ini sudah tercapai. Coba lagi besok, pakai API key Gemini sendiri di Pengaturan, atau minta penilaian guru.`)
   try {
     run ??= (await import('./aiLogic.js')).runAiLogic
-    const text = await run(prompt, schema, { signal })
+    const { result: text, model } = await withModelFallback(models, (m) => run(prompt, schema, { signal, model: m }), { signal })
     if (!text) throw new Error('AI tidak memberi jawaban. Coba lagi.')
+    onModel?.(model)
     // Hasil tetap diberikan walaupun pencatatan gagal (mis. koneksi terputus)
     if (current && !current.unlimited) await quota.add().catch((err) => console.warn('[ai-quota]', err))
     return text
   } catch (err) {
     if (err.name === 'AbortError' || signal?.aborted) throw Object.assign(new Error('Dibatalkan'), { name: 'AbortError' })
+    if (err.code === 'quota') throw err
     const msg = String(err.message ?? '')
-    if (/\b429\b|quota|RESOURCE_EXHAUSTED/i.test(msg)) throw new Error('Kuota gratis penilaian AI sedang habis. Kuota ini dipakai bersama semua pengguna. Coba lagi nanti atau minta penilaian guru.')
     if (/app-?check|\b40[13]\b/i.test(`${err.code} ${msg}`)) throw new Error('Pemeriksaan keamanan gagal. Muat ulang halaman, lalu coba lagi.')
     if (/fetch-error|failed to fetch|network/i.test(`${err.code} ${msg}`)) throw new Error('Tidak bisa terhubung ke layanan AI. Periksa koneksi internet Anda.')
     throw err
@@ -360,9 +363,10 @@ export async function getAiFeedback({ topic, text, turns: allTurns, recordings, 
   const opts = { language: provider === 'chrome' ? 'en' : language }
   const prompt = turns ? buildSpeakingPrompt(turns, { ...opts, audio: Boolean(recordings) }) : buildPrompt(topic, text, opts)
   if (recordings) prompt.audio = await audioForAi(recordings.filter(Boolean), turns.reduce((s, t) => s + (t.durationSec || 0), 0))
-  const ask = (p, s, count) => (provider === 'firebase' ? runShared(p, s, { signal, count }) : runGemini(p, s, { apiKey, model, signal }))
+  let sharedModel
+  const ask = (p, s, count) => (provider === 'firebase' ? runShared(p, s, { signal, count, onModel: (m) => { sharedModel ??= m } }) : runGemini(p, s, { apiKey, model, signal }))
   const raw = provider === 'chrome' ? await runChrome(prompt, schema, { onProgress, signal }) : await ask(prompt, schema)
   let fb = parseFeedback(raw, task, { words, minWords: turns ? undefined : topic.minWords })
   if (opts.language === 'id') fb = await ensureIndonesian(fb, (p, s) => ask(p, s, false))
-  return { ...(recordings && { prompts: turns.map((t) => t.prompt) }), ...fb, provider, model: provider === 'gemini' ? model : provider === 'firebase' ? 'Gemini' : 'chrome-built-in', date: new Date().toISOString() }
+  return { ...(recordings && { prompts: turns.map((t) => t.prompt) }), ...fb, provider, model: provider === 'gemini' ? model : provider === 'firebase' ? sharedModel : 'chrome-built-in', ...(sharedModel && sharedModel !== aiLogicConfig.model && { backupModel: true }), date: new Date().toISOString() }
 }

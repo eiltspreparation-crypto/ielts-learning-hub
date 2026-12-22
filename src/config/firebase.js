@@ -30,6 +30,15 @@ export const aiLogicConfig = {
   enabled: env.VITE_AI_LOGIC_ENABLED === '1',
   siteKey: env.VITE_RECAPTCHA_ENTERPRISE_KEY || '', // site key publik, bukan secret
   model: env.VITE_AI_LOGIC_MODEL || 'gemini-3.5-flash-lite',
+  /**
+   * Dicoba berurutan saat kuota model utama habis. Syarat: ada di paket gratis, menerima audio, dan mendukung keluaran JSON.
+   * Yang paling mirip model utama lebih dulu, agar nilainya konsisten. Diperiksa Desember 2026:
+   * https://ai.google.dev/pricing dan https://firebase.google.com/docs/ai-logic/models
+   */
+  fallbackModels: ['gemini-3.1-flash-lite', 'gemini-helium', 'gemini-3.8-flash', 'gemini-4-hydrogen'],
 }
+
+/** Model utama lalu cadangan, tanpa duplikat. */
+export const sharedModels = () => [...new Set([aiLogicConfig.model, ...aiLogicConfig.fallbackModels])]
 
 export const isAiLogicEnabled = () => aiLogicConfig.enabled && Boolean(aiLogicConfig.siteKey) && isCloudConfigured()

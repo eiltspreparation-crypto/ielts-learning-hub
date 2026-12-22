@@ -14,6 +14,7 @@ import { micErrorText } from '../../utils/mic'
 import { examinerVoice, say, stopSpeaking } from '../../utils/speech'
 import { saveSettings } from '../../utils/storage'
 import { formatTime } from '../../utils/timer'
+import ApiKeyGuideLink from '../settings/ApiKeyGuideLink'
 import MicCheck, { LevelBar } from './MicLevel'
 import VoicePicker from './VoicePicker'
 
@@ -48,7 +49,7 @@ function Gate({ provider, children }) {
       <p>Masuk dulu untuk memulai. Jatahnya {CHAT_DAILY_LIMIT} percakapan sehari per akun, terpisah dari AI Feedback.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn-primary" onClick={() => { setError(''); signInWithGoogle().catch((err) => setError(friendlyError(err))) }}>Masuk dengan Google</button>
-        <Link to="/account" className="btn-ghost">Masuk dengan email</Link>
+        <Link to="/akun" className="btn-ghost">Masuk dengan email</Link>
       </div>
       {error && <p role="alert" className="text-rose-700 dark:text-rose-300">{error}</p>}
     </div>
@@ -59,7 +60,7 @@ function Gate({ provider, children }) {
   if (left <= 0) return (
     <div className={note}>
       <p>Jatah {CHAT_DAILY_LIMIT} percakapan hari ini sudah dipakai dan kembali pukul 00.00 WIB. Latihan Speaking lain tetap bisa dipakai tanpa batas.</p>
-      <Link to="/settings" className="btn-ghost -ml-2 mt-1 px-2">Pakai API key Gemini sendiri <ArrowRight size={14} /></Link>
+      <ApiKeyGuideLink />
     </div>
   )
   const { ai } = settings
@@ -82,6 +83,7 @@ export default function ExaminerChat({ item }) {
   const [pending, setPending] = useState(null) // jawaban yang belum berhasil dikirim
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
+  const [quotaOut, setQuotaOut] = useState(false)
   const [tips, setTips] = useState([])
   const rec = useSpeechRecorder()
   const abortRef = useRef(null)
@@ -106,7 +108,7 @@ export default function ExaminerChat({ item }) {
   const replay = (text) => (text === opening ? say(text, examinerVoice()) : sayLive(text, examinerVoice()))
 
   const send = async (answer) => {
-    setSending(true); setError(''); setPending(answer)
+    setSending(true); setError(''); setQuotaOut(false); setPending(answer)
     const ctrl = new AbortController()
     abortRef.current = ctrl
     const final = answered + 1 >= MAX_REPLIES
@@ -120,6 +122,7 @@ export default function ExaminerChat({ item }) {
     } catch (err) {
       if (err.name === 'AbortError') return
       if (err.code === 'no-speech') setPending(null)
+      setQuotaOut(err.code === 'quota')
       setError(err.message || 'Penguji AI gagal menanggapi. Coba kirim lagi.')
     } finally { if (!ctrl.signal.aborted) setSending(false) }
   }
@@ -197,6 +200,7 @@ export default function ExaminerChat({ item }) {
             )}
             {stage === 'chat' && sending && <p className="flex items-center gap-2 text-sm"><Loader2 size={18} className="animate-spin text-brand-600" /> Penguji sedang mendengarkan jawaban Anda…</p>}
             {(error || rec.error) && <p role="alert" className="flex items-start gap-2 text-sm text-rose-700 dark:text-rose-300"><AlertTriangle size={16} className="mt-0.5 shrink-0" /> {rec.error ? micErrorText(rec.error) : error}</p>}
+            {error && quotaOut && <ApiKeyGuideLink newTab />}
             {stage === 'chat' && !recording && !sending && (
               <div className="flex flex-wrap gap-2">
                 {pending && <button type="button" className="btn-primary" onClick={() => send(pending)}><Send size={16} /> Kirim lagi</button>}
