@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { Target, CalendarDays, Flame, CheckCircle2, ArrowRight, Sparkles, Award, ShieldAlert, Download } from 'lucide-react'
 import { useAppState } from '../hooks/useAppState'
-import { MODULES, COLOR_CLASSES } from '../data/modules'
+import { MODULES, MOCK_EXAM_TYPES, modulesFor, COLOR_CLASSES } from '../data/modules'
 import { getLatestBands, getStreak, needsBackupReminder, downloadBackup, snoozeBackupReminder, daysSinceBackup } from '../utils/storage'
 import { partialBand, overallBand, bandLabel } from '../utils/scoring'
 import { daysUntil } from '../utils/timer'
@@ -68,7 +68,7 @@ export default function Dashboard() {
   const days = daysUntil(profile.examDate)
   const recs = buildRecommendations(bands, profile.targetBand, lessons, vocab)
   const skillModules = MODULES.filter((m) => m.group === 'skills')
-  const otherModules = MODULES.filter((m) => m.group === 'foundation' || m.group === 'exam')
+  const otherModules = modulesFor(profile.examType).filter((m) => m.group === 'foundation' || m.group === 'exam')
 
   const backupDue = needsBackupReminder(state)
   const sinceBackup = daysSinceBackup()
@@ -104,9 +104,15 @@ export default function Dashboard() {
               {days != null && days >= 0 ? `Ujian Anda ${days} hari lagi.` : 'Atur tanggal ujian di Pengaturan untuk hitung mundur.'}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/mock-test" className="btn bg-white text-brand-700 hover:bg-white/90">
-                Mulai Mock Test <ArrowRight size={16} />
-              </Link>
+              {MOCK_EXAM_TYPES.includes(profile.examType) ? (
+                <Link to="/mock-test" className="btn bg-white text-brand-700 hover:bg-white/90">
+                  Mulai Mock Test <ArrowRight size={16} />
+                </Link>
+              ) : (
+                <Link to="/reading" className="btn bg-white text-brand-700 hover:bg-white/90">
+                  Mulai latihan <ArrowRight size={16} />
+                </Link>
+              )}
               {!profile.name && (
                 <Link to="/settings" className="btn border border-white/40 text-white hover:bg-white/10">Atur profil</Link>
               )}

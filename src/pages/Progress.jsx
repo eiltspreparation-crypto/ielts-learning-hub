@@ -2,6 +2,7 @@ import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Headphones, BookOpen, PenLine, Mic, Award, CalendarDays, Target, Lightbulb, History, ListChecks, ArrowRight } from 'lucide-react'
 import { useAppState } from '../hooks/useAppState'
+import { MOCK_EXAM_TYPES } from '../data/modules'
 import { WRITING_CRITERIA, SPEAKING_CRITERIA } from '../data/schema'
 import { grammarModules } from '../data/grammar'
 import { writingLessons } from '../data/writingTopics'
@@ -84,7 +85,7 @@ export default function Progress() {
     const to = nextLesson.id.startsWith('W-') ? `/writing/lesson/${nextLesson.id}` : nextLesson.id.startsWith('S-') ? `/speaking/lesson/${nextLesson.id}` : `/grammar/${nextLesson.id}`
     recs.push({ to, text: `Materi berikutnya: ${nextLesson.title}.` })
   }
-  if (!mocks.length && scored.length >= 2) recs.push({ to: '/mock-test', text: 'Coba satu mock test lengkap untuk melatih stamina dan manajemen waktu.' })
+  if (MOCK_EXAM_TYPES.includes(profile.examType) && !mocks.length && scored.length >= 2) recs.push({ to: '/mock-test', text: 'Coba satu mock test lengkap untuk melatih stamina dan manajemen waktu.' })
 
   const history = [...attempts].reverse().filter((a) => filter === 'all' || a.skill === filter)
   const shown = showAll ? history : history.slice(0, 15)

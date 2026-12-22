@@ -151,7 +151,7 @@ function TurnReview({ t, i }) {
       {t.sample && (
         <div className="mt-2">
           <button type="button" className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-200" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-            Contoh jawaban (band 7) {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            Contoh jawaban (band {t.sampleBand ?? 7}) {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
           {open && (
             <div className="mt-1 space-y-2 rounded-lg bg-brand-50/70 p-2 text-sm dark:bg-slate-800/60">
@@ -231,9 +231,25 @@ function Review({ recorded, onSubmit }) {
   )
 }
 
+/** Contoh jawaban untuk setiap pertanyaan (pembahasan mock test). */
+export function SampleAnswers({ item }) {
+  const turns = buildTurns('full', item, item.bank ?? speakingTopics, speakingConfig)
+  return (
+    <ol className="space-y-3">
+      {turns.map((t, i) => (
+        <li key={t.id} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700">
+          <p className="font-semibold">{i + 1}. Part {t.part}: {t.prompt}</p>
+          {t.cueCard && <div className="mt-2"><CueCard card={t.cueCard} /></div>}
+          {t.sample && <><p className="mt-2 leading-relaxed">{t.sample}</p><div className="mt-1"><SayButton text={t.sample} label="Dengarkan contoh" /></div></>}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 function SampleAudio({ item, kind }) {
   if (kind !== 'test' || !item.sampleAudio) return null
-  const turns = buildTurns('full', item, speakingTopics, speakingConfig)
+  const turns = buildTurns('full', item, item.bank ?? speakingTopics, speakingConfig)
   const script = (part) => turns.filter((t) => t.part === part && t.sample).flatMap((t) => (part === 2 ? [{ speaker: 'Candidate', text: t.sample }] : [{ speaker: 'Examiner', text: t.say }, { speaker: 'Candidate', text: t.sample }]))
   return (
     <div className="card space-y-3">
@@ -247,7 +263,7 @@ function SampleAudio({ item, kind }) {
 
 /** Alur latihan Speaking: intro → giliran (rekam) → ulasan + checklist → estimasi band. */
 export default function SpeakingRunner({ kind, item, title, objectives, backTo, onComplete }) {
-  const turns = useMemo(() => buildTurns(kind === 'test' ? 'full' : kind, item, speakingTopics, speakingConfig), [kind, item])
+  const turns = useMemo(() => buildTurns(kind === 'test' ? 'full' : kind, item, item.bank ?? speakingTopics, speakingConfig), [kind, item])
   const [stage, setStage] = useState('intro') // intro | turns | review | done
   const [recorded, setRecorded] = useState([])
   const [result, setResult] = useState(null)

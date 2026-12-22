@@ -2,6 +2,15 @@ import {
   LayoutDashboard, Headphones, BookOpen, PenLine, Mic, SpellCheck, Library, Timer, TrendingUp, Settings, GraduationCap, UserRound,
 } from 'lucide-react'
 
+/**
+ * Tipe ujian yang sudah punya paket mock test. Menu Mock Test disembunyikan untuk tipe lain;
+ * tambahkan 'general' setelah paket General Training diimpor (dicek oleh `npm test`).
+ */
+export const MOCK_EXAM_TYPES = ['academic']
+
+/** Menu untuk tipe ujian pengguna. */
+export const modulesFor = (examType) => MODULES.filter((m) => m.key !== 'mocktest' || MOCK_EXAM_TYPES.includes(examType))
+
 /** Satu sumber data untuk menu sidebar, judul halaman, dan kartu dashboard. */
 export const MODULES = [
   { path: '/', key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, group: 'main',

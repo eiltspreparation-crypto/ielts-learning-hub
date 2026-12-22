@@ -24,12 +24,20 @@ const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 
 
 /* ---------- Template (form / note / summary) ---------- */
 
+/** Baris teks satu blok template (paket mock test): sel tabel diawali label barisnya. */
+function blockLines(b) {
+  if (b.table) return b.table.rows.flatMap((r) => r.map((c, i) => (i ? `${r[0]} · ${b.table.head?.[i] ? `${b.table.head[i]}: ` : ''}${c}` : c)))
+  if (b.text) return b.text.split(/(?<=[.!?])\s+/)
+  return b.lines ?? b.steps ?? []
+}
+
 /** Semua baris teks template beserta label (untuk form). */
 function templateLines(t) {
   if (!t) return []
   if (t.rows) return t.rows.map(([label, value]) => `${label}: ${value}`)
   if (t.lines) return t.lines
   if (t.headings) return t.headings.flatMap((h) => h.lines)
+  if (t.blocks) return t.blocks.flatMap(blockLines)
   if (t.text) return t.text.split(/(?<=[.!?])\s+/)
   return []
 }
@@ -52,6 +60,37 @@ function Blanked({ text }) {
     ) : (
       <span key={i}>{p}</span>
     ),
+  )
+}
+
+function TemplateBlock({ block: b }) {
+  if (b.heading) return <p className="font-medium text-brand-700 dark:text-brand-200">{b.heading}</p>
+  if (b.text) return <p><Blanked text={b.text} /></p>
+  if (b.lines) return <ul className="list-disc space-y-1 pl-5">{b.lines.map((l) => <li key={l}><Blanked text={l} /></li>)}</ul>
+  if (b.steps) {
+    return (
+      <ol className="space-y-1">
+        {b.steps.map((s, i) => (
+          <li key={s}>
+            {i > 0 && <span className="block text-center text-slate-400" aria-hidden="true">↓</span>}
+            <span className="block rounded-lg border border-slate-200 bg-white px-3 py-2 text-center dark:border-slate-700 dark:bg-slate-900"><Blanked text={s} /></span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  if (!b.table) return null
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left">
+        {b.table.head && <thead><tr className="border-b-2 border-slate-200 dark:border-slate-700">{b.table.head.map((h, i) => <th key={i} className="py-1.5 pr-3 font-semibold">{h}</th>)}</tr></thead>}
+        <tbody>
+          {b.table.rows.map((r, i) => (
+            <tr key={i} className="border-t border-slate-200 align-top first:border-0 dark:border-slate-700">{r.map((c, j) => <td key={j} className="py-1.5 pr-3"><Blanked text={c} /></td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -82,6 +121,7 @@ function TemplateView({ template }) {
         </div>
       ))}
       {template.text && <p><Blanked text={template.text} /></p>}
+      {template.blocks && <div className="space-y-2">{template.blocks.map((b, i) => <TemplateBlock key={i} block={b} />)}</div>}
     </div>
   )
 }
@@ -125,6 +165,7 @@ function GroupView({ group, answers, setAnswer, results, flags, toggleFlag }) {
         <p className="mt-1 text-sm font-medium">{group.instruction}</p>
       </div>
       {group.image && <HotspotImage image={group.image} />}
+      {group.description && <p className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-sm leading-relaxed dark:border-slate-700 dark:bg-slate-800/40">{group.description}</p>}
       <TemplateView template={group.template} />
       <SharedOptions group={group} />
       {group.questions.map((q) => (
@@ -200,7 +241,7 @@ function ResultSummary({ test, score, onRetry }) {
             <p className="text-xs text-slate-500 dark:text-slate-400">Band hanya dihitung untuk tes penuh 40 soal.</p>
           </div>
         )}
-        <button type="button" className="btn-ghost ml-auto" onClick={onRetry}><RotateCcw size={16} /> Ulangi tes</button>
+        {onRetry && <button type="button" className="btn-ghost ml-auto" onClick={onRetry}><RotateCcw size={16} /> Ulangi tes</button>}
       </div>
       <p className="rounded-xl bg-brand-50 px-3 py-2 text-xs text-brand-800 dark:bg-brand-500/10 dark:text-brand-100">
         Band di atas adalah <strong>estimasi</strong> dari tabel konversi umum, <strong>bukan skor resmi IELTS</strong>.
@@ -258,22 +299,26 @@ function ResumeOffer({ saved, isFull, total, onResume, onRestart }) {
 
 /* ---------- Runner ---------- */
 
+/** Nilai semua soal: { [questionId]: hasil checkAnswer }. */
+const gradeAll = (items, answers) => Object.fromEntries(items.map(({ group, question }) => [question.id, checkAnswer(group, question, answers[question.id])]))
+
 /**
  * Menjalankan satu tes Listening/Reading (skema bank soal).
  * Reading: teks di kiri, soal di kanan. Listening: audio per part, transkrip setelah kirim.
+ * review: jawaban tersimpan untuk membuka pembahasan tanpa mengerjakan ulang (mock test).
  * Kirim dijaga dengan ref sehingga klik ganda / waktu habis hanya menyimpan satu percobaan.
  */
-export default function TestRunner({ test, skill, backTo, onComplete }) {
+export default function TestRunner({ test, skill, backTo, onComplete, review = null }) {
   const blocks = test.sections ?? test.passages
   const items = useMemo(() => flattenTest(test), [test])
   const totalQuestions = useMemo(() => countQuestions(test), [test])
   const weight = (question) => question.numbers?.length ?? 1
-  const [stage, setStage] = useState('intro') // intro | running | done
+  const [stage, setStage] = useState(review ? 'done' : 'intro') // intro | running | done
   const [runId, setRunId] = useState(0)
   const [active, setActive] = useState(0)
-  const [answers, setAnswers] = useState({})
-  const [score, setScore] = useState(null)
-  const [results, setResults] = useState(null)
+  const [answers, setAnswers] = useState(review ?? {})
+  const [score, setScore] = useState(() => (review ? scoreTest(test, review, skill) : null))
+  const [results, setResults] = useState(() => (review ? gradeAll(items, review) : null))
   const submittingRef = useRef(false)
   const isFull = test.mode === 'full_test'
   const isMock = Boolean(onComplete)
@@ -357,12 +402,11 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
     submittingRef.current = true
     clearSession(storeKey)
     const s = scoreTest(test, answers, skill)
-    const r = {}
-    for (const { group, question } of items) r[question.id] = checkAnswer(group, question, answers[question.id])
+    const r = gradeAll(items, answers)
     const durationSec = startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : undefined
     addAttempt({ skill, module: test.title, testId: test.id, mode: onComplete ? 'mock' : test.mode, score: s.raw, total: s.max, band: s.band, byType: s.byType, durationSec, ...(exam ? { examMode: true } : {}) })
     // Mode mock test: hasil tidak ditampilkan dulu, langsung lanjut ke bagian berikutnya
-    if (onComplete) return onComplete({ band: s.band, score: s.raw, total: s.max })
+    if (onComplete) return onComplete({ band: s.band, score: s.raw, total: s.max, answers })
     setScore(s)
     setResults(r)
     setStage('done')
@@ -423,7 +467,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
   const Icon = skill === 'listening' ? Headphones : BookOpen
   const header = (
     <div className="flex flex-wrap items-center gap-3">
-      {!onComplete && <Link to={backTo} className="btn-ghost -ml-2 px-2 py-1 text-sm"><ArrowLeft size={16} /> Daftar tes</Link>}
+      {!onComplete && !review && <Link to={backTo} className="btn-ghost -ml-2 px-2 py-1 text-sm"><ArrowLeft size={16} /> Daftar tes</Link>}
       <h2 className="flex items-center gap-2 text-lg font-bold"><Icon size={20} className="text-brand-600" /> {test.title}</h2>
       <LevelBadge level={test.level} />
     </div>
@@ -531,7 +575,7 @@ export default function TestRunner({ test, skill, backTo, onComplete }) {
         )}
       </div>
 
-      {done && <ResultSummary test={test} score={score} onRetry={() => start()} />}
+      {done && <ResultSummary test={test} score={score} onRetry={review ? null : () => start()} />}
       {tabs}
 
       {skill === 'reading' ? (

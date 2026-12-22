@@ -132,7 +132,7 @@ export default function QuestionCard({ group, question, value, onChange, result,
               )}
             </span>
           </p>
-          <p className="text-slate-600 dark:text-slate-300">{question.explanation}</p>
+          <p className="text-slate-600 dark:text-slate-300"><RichText text={question.explanation} /></p>
           {question.evidence && (
             <p className="rounded-lg border-l-4 border-brand-300 bg-brand-50 px-3 py-1.5 text-xs italic text-slate-700 dark:border-brand-500 dark:bg-brand-500/10 dark:text-slate-200">
               Bukti: “{question.evidence}”

@@ -3,7 +3,22 @@
  */
 import { BAND_TABLES } from '../data/schema.js';
 
-const NUMBER_WORDS = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10' };
+const NUMBER_WORDS = Object.fromEntries([
+  ...['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
+    'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'].map((w, i) => [w, i]),
+  ...['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'].map((w, i) => [w, (i + 2) * 10]),
+]);
+
+/** "three hundred and fifty" → "350"; null bila bukan angka 0–999 yang ditulis dengan kata. */
+export function numberFromWords(value) {
+  const m = value.replace(/-/g, ' ').match(/^(?:(\w+) hundred(?: and)? ?)?(\w+)?(?: (\w+))?$/);
+  if (!m) return null;
+  const [, h, a, b] = m;
+  const n = (w) => (w === undefined ? 0 : NUMBER_WORDS[w]);
+  if ([h, a, b].some((w) => n(w) === undefined) || (h && !(n(h) >= 1 && n(h) <= 9))) return null;
+  if (b && !(n(a) >= 20 && n(b) >= 1 && n(b) <= 9)) return null;
+  return String(n(h) * 100 + n(a) + n(b));
+}
 
 /** Normalisasi jawaban teks: huruf kecil, spasi tunggal, buang tanda baca di ujung & simbol mata uang. */
 export function normalize(value) {
@@ -62,12 +77,12 @@ export function checkAnswer(group, question, userAnswer) {
     }
     case 'completion':
     case 'labelling': {
-      if (group.answerMode !== 'letter' && !withinWordLimit(userAnswer, group.wordLimit)) {
+      const value = normalize(userAnswer);
+      // Jawaban yang persis sama dengan kunci selalu benar (mis. kode pos "BS7 4RJ", tanggal "9th November")
+      const correct = accepted.includes(value) || (value !== '' && accepted.includes(numberFromWords(value)));
+      if (!correct && group.answerMode !== 'letter' && !withinWordLimit(userAnswer, group.wordLimit)) {
         return { correct: false, marks: 0, maxMarks: 1, reason: 'word_limit' };
       }
-      const value = normalize(userAnswer);
-      const asNumber = NUMBER_WORDS[value] ?? value;
-      const correct = accepted.includes(value) || accepted.includes(asNumber);
       return { correct, marks: correct ? 1 : 0, maxMarks: 1 };
     }
     default: {

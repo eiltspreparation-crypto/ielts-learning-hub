@@ -76,6 +76,7 @@ export default function App() {
             <Route path="/vocabulary/:setId" element={<Vocabulary />} />
             <Route path="/mock-test" element={<MockTest />} />
             <Route path="/mock-test/:mockId" element={<MockTest />} />
+            <Route path="/mock-test/:mockId/pembahasan/:recordId" element={<MockTest />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/review" element={<Review />} />

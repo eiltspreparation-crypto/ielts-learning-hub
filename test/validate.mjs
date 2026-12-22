@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { LEVELS, MODULES, QUESTION_TYPES } from '../src/data/schema.js';
 import { listeningTests } from '../src/data/listeningQuestions.js';
 import { readingTests } from '../src/data/readingQuestions.js';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { writingTopics, writingChecklists, grammarRules, writingLessons } from '../src/data/writingTopics.js';
 import { wordCount, checkGrammar, analyzeWriting, resolveChecklist, estimateBands, checkLetterTone } from '../src/utils/writing.js';
 import { speakingTopics, speakingFullTests, speakingConfig, speakingLessons, speakingChecklist } from '../src/data/speakingTopics.js';
 import { typeAccuracy, criteriaAverages, skillSummary, studyCalendar, typeLabel } from '../src/utils/progress.js';
-import { mockTests, MOCK_STEPS } from '../src/data/mockTests.js';
-import { resolveMock, mockReport } from '../src/utils/mock.js';
+import { mockTests, mockTitle, MOCK_STEPS } from '../src/data/mockTests.js';
+import { MOCK_EXAM_TYPES } from '../src/data/modules.js';
+import { mockReport } from '../src/utils/mock.js';
 import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
 import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
@@ -20,7 +21,7 @@ import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, 
 import { mergeStates, hasProgress } from '../src/utils/sync.js';
 import { defaultState } from '../src/utils/storage.js';
 import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
-import { checkAnswer, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
+import { checkAnswer, numberFromWords, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
 
 const errors = [];
 const ids = new Set();
@@ -29,7 +30,7 @@ const uniq = (id, where) => { if (!id) fail(`${where}: id kosong`); else if (ids
 let questionCount = 0;
 const typeSeen = new Set();
 
-function validateGroup(g, where) {
+function validateGroup(g, where, { pkg = false } = {}) {
   uniq(g.id, where);
   const def = QUESTION_TYPES[g.type];
   if (!def) return fail(`${g.id}: type tidak dikenal "${g.type}"`);
@@ -56,7 +57,10 @@ function validateGroup(g, where) {
     if (letterType || def.options) {
       for (const a of q.answer) if (!opts?.includes(a)) fail(`${q.id}: jawaban "${a}" tidak ada di options`);
     } else if (g.wordLimit) {
-      for (const a of q.answer) if (!withinWordLimit(a, g.wordLimit)) fail(`${q.id}: kunci "${a}" melanggar batas kata`);
+      // Paket mock test: ejaan alternatif boleh lebih panjang asal ada kunci yang sesuai batas; kode pos/plat nomor dikecualikan
+      const code = (a) => /^[A-Z0-9]+ [A-Z0-9]+$/.test(a) && /\d/.test(a);
+      if (pkg && q.answer.some((a) => withinWordLimit(a, g.wordLimit) || code(a))) { /* sesuai */ }
+      else for (const a of q.answer) if (!withinWordLimit(a, g.wordLimit)) fail(`${q.id}: kunci "${a}" melanggar batas kata`);
     }
     if (q.numbers && (q.numbers[0] !== q.number || (q.marks ?? q.answer.length) !== q.numbers.length)) fail(`${q.id}: numbers tidak cocok dengan number/marks`);
     if (g.type === 'mcq_multi' && q.answer.length !== g.choose) fail(`${q.id}: jumlah kunci ≠ choose`);
@@ -66,14 +70,14 @@ function validateGroup(g, where) {
   }
 }
 
-function validateTest(t, blockKey) {
+function validateTest(t, blockKey, opts) {
   uniq(t.id, 'test');
   if (!MODULES.includes(t.module)) fail(`${t.id}: module tidak valid`);
   if (!LEVELS[t.level]) fail(`${t.id}: level tidak valid`);
   for (const b of t[blockKey]) {
     uniq(b.id, t.id);
     if (b.level && !LEVELS[b.level]) fail(`${b.id}: level tidak valid`);
-    b.groups.forEach((g) => validateGroup(g, b.id));
+    b.groups.forEach((g) => validateGroup(g, b.id, opts));
     // Reading: kunci isian "from the passage" harus benar-benar ada di teks
     if (b.paragraphs) {
       const text = b.paragraphs.map((p) => p.text ?? p.heading).join(' ').toLowerCase().replace(/[’]/g, "'");
@@ -205,21 +209,47 @@ for (const t of speakingFullTests) {
 for (const l of speakingLessons) { uniq(l.id, 'speaking-lesson'); if (!l.objectives?.length) fail(`${l.id}: objectives kosong`); }
 assert.deepEqual(Object.keys(speakingChecklist), ['FC', 'LR', 'GRA', 'P']);
 
-// Mock test: semua referensi ada, Listening/Reading tes penuh 40 soal, Writing Task 1 sesuai modul + Task 2
-const banks = { listeningTests, readingTests, writingTopics, speakingFullTests };
+// Mock test: setiap paket lengkap (40 soal Listening, 40 soal Reading, 2 task Writing, 3 part Speaking) beserta audio dan gambarnya
+const pub = (path) => existsSync(new URL(`../public/${path}`, import.meta.url));
+const pkgDir = new URL('../src/data/packages/', import.meta.url);
+const pkgFiles = readdirSync(pkgDir).filter((f) => f.endsWith('.json')).map((f) => `PKT-${f.slice(1, -5)}`).sort();
+assert.deepEqual(mockTests.map((m) => m.id), pkgFiles, 'daftar paket harus sama dengan file di src/data/packages');
+assert.deepEqual([...new Set(mockTests.map((m) => m.module))].sort(), [...MOCK_EXAM_TYPES].sort(), 'MOCK_EXAM_TYPES harus sesuai tipe paket yang ada');
+const pkgPrompts = new Set();
 for (const m of mockTests) {
+  const d = JSON.parse(readFileSync(new URL(`p${m.id.slice(4)}.json`, pkgDir), 'utf8'));
   uniq(m.id, 'mock');
-  for (const exam of ['academic', 'general']) {
-    const r = resolveMock(m, exam, banks);
-    for (const step of MOCK_STEPS) if (!r[step.key]) fail(`${m.id}/${exam}: bagian ${step.key} tidak ditemukan`);
-    if (r.listening?.mode !== 'full_test' || r.reading?.mode !== 'full_test') fail(`${m.id}/${exam}: L/R harus tes penuh`);
-    if (r.writing1 && (r.writing1.task !== 'task1' || r.writing1.module !== exam)) fail(`${m.id}/${exam}: Writing Task 1 harus ${exam}`);
-    if (r.writing2 && r.writing2.task !== 'task2') fail(`${m.id}/${exam}: Writing Task 2 tidak valid`);
-    if (exam === 'general' && !r.readingFallback && r.reading?.module !== 'general') fail(`${m.id}: Reading GT harus modul general`);
+  if (!LEVELS[m.level]) fail(`${m.id}: level tidak valid`);
+  for (const k of ['listening', 'reading', 'writing', 'speaking']) if (!m.topics[k]) fail(`${m.id}: topik ${k} kosong`);
+  for (const step of MOCK_STEPS) if (!d[step.key]) fail(`${m.id}: bagian ${step.key} tidak ada`);
+  validateTest(d.listening, 'sections', { pkg: true });
+  validateTest(d.reading, 'passages', { pkg: true });
+  if (d.listening.mode !== 'full_test' || d.reading.mode !== 'full_test' || d.reading.module !== m.module) fail(`${m.id}: L/R harus tes penuh ${m.module}`);
+  if (d.listening.sections.length !== 4 || d.reading.passages.length !== 3) fail(`${m.id}: perlu 4 part Listening dan 3 teks Reading`);
+  for (const sec of d.listening.sections) {
+    if (!pub(sec.audio)) fail(`${sec.id}: audio ${sec.audio} tidak ada`);
+    if (!(sec.transcript?.length > 5)) fail(`${sec.id}: transkrip kosong`);
+    for (const g of sec.groups) {
+      if (g.image && !pub(g.image.src)) fail(`${g.id}: gambar ${g.image.src} tidak ada`);
+      if (g.type === 'labelling' && !g.image && !g.description) fail(`${g.id}: perlu gambar atau deskripsi`);
+    }
   }
+  for (const [w, task, min] of [[d.writing1, 'task1', 150], [d.writing2, 'task2', 250]]) {
+    uniq(w.id, 'writing');
+    if (w.task !== task || w.minWords !== min || !writingChecklists[w.checklist] || !w.objectives?.length) fail(`${w.id}: data Writing tidak lengkap`);
+    if (!w.prompt || pkgPrompts.has(w.prompt)) fail(`${w.id}: soal kosong atau sama dengan paket lain`);
+    pkgPrompts.add(w.prompt);
+    if (!w.modelAnswer?.paragraphs.length || !w.modelAnswer.whyBand || !w.modelAnswer.band) fail(`${w.id}: model answer tidak lengkap`);
+  }
+  for (const img of d.writing1.visual.images) if (!pub(img.src) || !img.alt) fail(`${d.writing1.id}: gambar ${img.src} tidak ada atau tanpa alt`);
+  for (const row of d.writing1.visual.table?.rows ?? []) if (row.length !== d.writing1.visual.table.head.length) fail(`${d.writing1.id}: baris data tidak sepanjang header`);
+  const { bank } = d.speaking;
+  uniq(d.speaking.id, 'speaking');
+  const turns = buildTurns('full', d.speaking, bank, speakingConfig);
+  if (turns.length !== 13) fail(`${d.speaking.id}: harus 7 + 1 + 5 pertanyaan, ada ${turns.length}`);
+  for (const t of turns) if (!t.prompt || !t.say || !t.sample) fail(`${t.id}: pertanyaan atau contoh jawaban kosong`);
+  if (bank.part2[0].cueCard.bullets.length !== 3 || !bank.part2[0].cueCard.explain.startsWith('and explain')) fail(`${d.speaking.id}: cue card harus 3 poin + explain`);
 }
-const usedR = mockTests.map((m) => m.reading.general).filter(Boolean); if (new Set(usedR).size !== usedR.length) fail('mock: Reading GT dipakai ganda');
-const usedL = mockTests.map((m) => m.listening); if (new Set(usedL).size !== usedL.length) fail('mock: Listening dipakai ganda');
 
 // Vocabulary
 const wordIds = new Set(vocabulary.map((v) => v.id));
@@ -246,6 +276,8 @@ assert.ok(checkAnswer(gForm, q6, '£32').correct, '£32 diterima');
 assert.ok(checkAnswer(gForm, q6, 'thirty-two').correct, 'angka dalam kata diterima');
 const { group: gNote, question: q10 } = g('L-T1-Q10');
 assert.ok(checkAnswer(gNote, q10, 'five').correct, '"five" → 5');
+assert.equal(numberFromWords('three hundred and fifty'), '350'); assert.equal(numberFromWords('twenty fish'), null); assert.equal(numberFromWords('fish'), null);
+assert.ok(checkAnswer({ type: 'completion', wordLimit: { words: 1, number: true } }, { answer: ['BS7 4RJ'] }, 'bs7 4rj').correct, 'kode pos dua bagian diterima');
 const { group: gP4, question: q31 } = g('L-T1-Q31');
 assert.equal(checkAnswer(gP4, q31, 'salted fish').reason, 'word_limit', 'melebihi ONE WORD = salah');
 assert.ok(checkAnswer(gP4, q31, '  Fish. ').correct, 'kapital/spasi/titik diabaikan');
@@ -346,12 +378,10 @@ console.log('✓ Uji analisis Speaking lulus (susunan giliran, metrik otomatis, 
   assert.equal(rep.overall, 6.5, 'rata-rata 6.375 → 6.5 (aturan .25 naik)');
   assert.equal(mockReport({ listening: { band: 7 }, reading: { band: 7 }, writing1: { band: 6 }, writing2: { band: 6 }, speaking: { band: 6.5 } }).overall, 6.5, '6.625 → 6.5');
   assert.equal(mockReport({ listening: { band: 7 } }).overall, null, 'overall null bila belum lengkap');
-  const g = resolveMock(mockTests[0], 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
-  assert.ok(!g.readingFallback && g.reading.module === 'general' && g.writing1.module === 'general', 'MOCK-1 GT memakai Reading GT');
-  const fb = resolveMock({ ...mockTests[0], reading: { academic: 'R-T1', general: null } }, 'general', { listeningTests, readingTests, writingTopics, speakingFullTests });
-  assert.ok(fb.readingFallback && fb.reading.module === 'academic', 'tanpa Reading GT → fallback Academic');
+  assert.equal(mockTitle('PKT-001'), 'Paket 001');
+  assert.equal(mockTitle('MOCK-2'), 'Mock Test 2 (soal lama)', 'riwayat paket lama tetap punya judul');
 }
-console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, overall band, fallback Reading GT)');
+console.log('✓ Uji mock test lulus (referensi bagian, band Writing berbobot, overall band, judul riwayat lama)');
 
 // ── Uji agregasi Progress ──
 {
