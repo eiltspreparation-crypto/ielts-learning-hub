@@ -221,6 +221,7 @@ export async function deleteAccount({ password } = {}) {
   const batch = ctx.fs.writeBatch(ctx.db)
   batch.delete(userDoc(ctx, u.uid))
   batch.delete(usageDoc(ctx, u.uid))
+  batch.delete(ctx.fs.doc(ctx.db, 'aiChatUsage', u.uid))
   await batch.commit()
   await auth.deleteUser(u)
 }

@@ -2,7 +2,7 @@ rules_version = '2';
 
 // Aturan keamanan Cloud Firestore untuk IELTS Learning Hub.
 // Setiap pengguna hanya boleh membaca dan menulis dokumen progresnya sendiri: users/{uid}.
-// Hitungan AI Feedback (aiUsage) hanya bisa naik satu per satu; pengecualian batas (aiUnlimited) hanya bisa dibuat di Firebase Console.
+// Hitungan AI Feedback (aiUsage) dan percakapan AI (aiChatUsage) hanya bisa naik satu per satu; pengecualian batas (aiUnlimited) hanya bisa dibuat di Firebase Console.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
@@ -19,18 +19,33 @@ service cloud.firestore {
     function wibDay(t) {
       return (t + duration.value(7, 'h')).date();
     }
-    match /aiUsage/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    // Hitungan harian: mulai dari 1 setiap hari baru, lalu naik satu per satu sampai max.
+    function validUsage(max) {
+      return request.resource.data.keys().hasOnly(['count', 'updatedAt'])
         && request.resource.data.updatedAt == request.time
         && request.resource.data.count is int
-        && request.resource.data.count <= 3 // sama dengan SHARED_DAILY_LIMIT
+        && request.resource.data.count <= max
         && request.resource.data.count ==
           (resource != null && wibDay(resource.data.updatedAt) == wibDay(request.time) ? resource.data.count + 1 : 1);
-      // Hanya saat akun dihapus, agar hitungan tidak bisa direset sendiri.
-      allow delete: if request.auth != null && request.auth.uid == uid
-        && !existsAfter(/databases/$(database)/documents/users/$(uid));
+    }
+    // Hitungan hanya boleh dihapus saat akun dihapus, agar tidak bisa direset sendiri.
+    function accountRemoved(uid) {
+      return !existsAfter(/databases/$(database)/documents/users/$(uid));
+    }
+    // AI Feedback: 3 kali sehari, sama dengan SHARED_DAILY_LIMIT.
+    match /aiUsage/{uid} {
+      allow get: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validUsage(3);
+      allow delete: if isOwner(uid) && accountRemoved(uid);
+    }
+    // Percakapan dengan penguji AI: 1 kali sehari.
+    match /aiChatUsage/{uid} {
+      allow get: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validUsage(1);
+      allow delete: if isOwner(uid) && accountRemoved(uid);
     }
     match /aiUnlimited/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
