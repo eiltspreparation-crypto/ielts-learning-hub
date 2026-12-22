@@ -690,7 +690,8 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
 
 /* ---------- AI: transkrip Speaking, kuota bersama, batas usia ---------- */
 {
-  const { buildSpeakingPrompt, runShared, sharedRemaining, SHARED_DAILY_LIMIT, needsAdult } = await import('../src/utils/aiFeedback.js');
+  const { buildSpeakingPrompt, runShared, needsAdult } = await import('../src/utils/aiFeedback.js');
+  const { SHARED_DAILY_LIMIT, usedToday, remainingToday } = await import('../src/utils/aiQuota.js');
   const { isAiLogicEnabled } = await import('../src/config/firebase.js');
   assert.equal(isAiLogicEnabled(), false, 'AI bersama nonaktif secara bawaan');
   assert.equal(needsAdult('gemini') && needsAdult('firebase') && !needsAdult('chrome'), true);
@@ -727,12 +728,19 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
   assert.equal(wavRateFor(120), 16000); assert.ok(wavRateFor(longest) >= 8000, 'tes penuh terpanjang tetap muat'); assert.equal(wavRateFor(3600), null);
   const mem = new Map();
   globalThis.window = { localStorage: { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) } };
-  await assert.rejects(runShared(p, {}, { run: async () => { throw new Error('[429] quota exceeded'); } }), /Kuota gratis/);
-  assert.equal(sharedRemaining(), SHARED_DAILY_LIMIT, 'kegagalan tidak mengurangi jatah');
-  for (let i = 0; i < SHARED_DAILY_LIMIT; i++) await runShared(p, {}, { run: async () => '{}' });
-  await assert.rejects(runShared(p, {}, { run: async () => '{}' }), /per hari/);
-  assert.equal(await runShared(p, {}, { count: false, run: async () => '{}' }), '{}'); assert.equal(sharedRemaining(), 0);
-  assert.equal(sharedRemaining(new Date(Date.now() + 86400000)), SHARED_DAILY_LIMIT, 'jatah kembali keesokan harinya');
+  let used = 0;
+  const quota = { read: async () => ({ used, unlimited: false }), add: async () => { used++; } };
+  const ok = async () => '{}';
+  await assert.rejects(runShared(p, {}, { quota, run: async () => { throw new Error('[429] quota exceeded'); } }), /Kuota gratis/);
+  assert.equal(used, 0, 'kegagalan tidak mengurangi jatah');
+  for (let i = 0; i < SHARED_DAILY_LIMIT; i++) await runShared(p, {}, { quota, run: ok });
+  await assert.rejects(runShared(p, {}, { quota, run: ok }), /per hari/);
+  assert.equal(await runShared(p, {}, { quota, count: false, run: ok }), '{}'); assert.equal(used, SHARED_DAILY_LIMIT);
+  assert.equal(await runShared(p, {}, { quota: { read: async () => ({ used: 99, unlimited: true }), add: async () => assert.fail('akun tanpa batas tidak dihitung') }, run: ok }), '{}');
+  await assert.rejects(runShared(p, {}, { quota: { read: async () => { throw new Error('Masuk ke akun'); } }, run: async () => assert.fail('tidak boleh memanggil AI') }), /Masuk/);
+  const usage = { count: 3, updatedAt: new Date('2026-01-01T16:59:00Z') };
+  assert.equal(remainingToday({ used: usedToday(usage, new Date('2026-01-01T16:59:30Z')) }), 0);
+  assert.equal(usedToday(usage, new Date('2026-01-01T17:00:00Z')), 0, 'jatah kembali pukul 00.00 WIB');
   delete globalThis.window;
 }
 console.log('✓ Uji AI lanjutan lulus (prompt Speaking, kuota bersama, batas usia, nonaktif bawaan)');

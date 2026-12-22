@@ -102,7 +102,10 @@ dan bisa dilanjutkan di perangkat lain. Tanpa login, aplikasi tetap berjalan pen
 > Aplikasi ini ditetapkan untuk 18 tahun ke atas (`public/privacy.html` bagian 8); target usia di Google Play harus sama.
 > Centang usia di aplikasi hanya pengaman tambahan dan tidak menghapus larangan itu. Di layanan gratis, isi jawaban bisa dibaca peninjau Google.
 
-Kuota gratis dipakai bersama semua pengguna; aplikasi membatasi 5 kali per hari per perangkat. Jangan hubungkan proyek ke akun billing bila ingin tetap gratis.
+Kuota gratis dipakai bersama semua pengguna; aplikasi mewajibkan login dan membatasi 3 kali per hari per akun
+(`src/utils/aiQuota.js`, dijaga `firestore.rules`). Tanpa server, batas ini masih bisa dilewati orang yang paham teknis, misalnya dengan memanggil layanan AI langsung atau membuat banyak akun.
+Setiap kali `firestore.rules` berubah, tempel isinya di Firebase Console > Firestore > **Rules** dan **Publish** sebelum menerbitkan aplikasi.
+Agar sebuah akun tanpa batas: salin **User UID** di Authentication > Users, lalu di Firestore > Data buat koleksi `aiUnlimited` dengan Document ID = UID itu (isi field bebas, misalnya `aktif: true`). Jangan hubungkan proyek ke akun billing bila ingin tetap gratis.
 
 1. Firebase Console > **AI Services > AI Logic > Get started**, pilih **Gemini Developer API**, selesaikan panduannya (App Check ikut diaktifkan).
 2. Google Cloud Console > **Fraud Defense (reCAPTCHA)**: aktifkan API-nya, buat key jenis **Web** untuk domain `ielts-preparation-id.github.io`, tanpa opsi *checkbox challenge*. Salin site key.

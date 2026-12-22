@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { Sparkles, KeyRound, Eye, EyeOff, PlugZap, Loader2 } from 'lucide-react'
 import { useAppState } from '../../hooks/useAppState'
 import { saveSettings } from '../../utils/storage'
-import { chromeAvailability, getGeminiKey, setGeminiKey, runGemini, DEFAULT_GEMINI_MODEL, SHARED_DAILY_LIMIT } from '../../utils/aiFeedback'
+import { chromeAvailability, getGeminiKey, setGeminiKey, runGemini, DEFAULT_GEMINI_MODEL } from '../../utils/aiFeedback'
+import { SHARED_DAILY_LIMIT } from '../../utils/aiQuota'
 import { isAiLogicEnabled } from '../../config/firebase'
 
 const PROVIDERS = [
-  ...(isAiLogicEnabled() ? [{ id: 'firebase', label: 'Gemini (kuota bersama)', desc: `Tanpa API key. Kuota gratis dipakai bersama semua pengguna, maksimal ${SHARED_DAILY_LIMIT} kali per hari. Hanya untuk 18 tahun ke atas.` }] : []),
+  ...(isAiLogicEnabled() ? [{ id: 'firebase', label: 'Gemini (kuota bersama)', desc: `Tanpa API key, tetapi harus masuk ke akun. Kuota gratis dipakai bersama semua pengguna, maksimal ${SHARED_DAILY_LIMIT} kali per hari per akun. Hanya untuk 18 tahun ke atas.` }] : []),
   { id: 'auto', label: 'Otomatis', desc: 'Pakai Gemini bila API key sudah diisi, jika tidak pakai AI bawaan Chrome bila tersedia.' },
   { id: 'chrome', label: 'AI bawaan Chrome', desc: 'Gratis, offline setelah model terunduh, tulisan tidak keluar dari perangkat. Hanya Chrome desktop; umpan balik dalam bahasa Inggris.' },
   { id: 'gemini', label: 'Gemini (API key sendiri)', desc: 'Kualitas terbaik, bisa berbahasa Indonesia. Butuh internet; jawaban dikirim ke Google. Hanya untuk 18 tahun ke atas.' },

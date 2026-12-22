@@ -3,12 +3,13 @@
  *  1. "chrome": AI bawaan Chrome desktop (Prompt API / LanguageModel), berjalan di perangkat.
  *  2. "gemini": Gemini API dengan API key milik pengguna sendiri (kuota gratis Google AI Studio).
  *     Key hanya disimpan di browser pengguna (key LocalStorage terpisah, tidak ikut file backup).
- *  3. "firebase": Firebase AI Logic tanpa API key pengguna; kuota dipakai bersama. Nonaktif secara bawaan.
+ *  3. "firebase": Firebase AI Logic tanpa API key pengguna; kuota dipakai bersama, wajib login. Nonaktif secara bawaan.
  * Gemini (2 dan 3) hanya untuk pengguna 18 tahun ke atas. Hasil AI selalu berlabel estimasi.
  */
 import { roundBand } from './scoring.js'
 import { isAiLogicEnabled } from '../config/firebase.js'
 import { audioForAi } from './recordings.js'
+import { SHARED_DAILY_LIMIT, remainingToday } from './aiQuota.js'
 
 const KEY_STORAGE = 'ielts-hub:ai-key' // sengaja terpisah dari state utama agar tidak ikut backup
 export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest'
@@ -259,31 +260,24 @@ export function toGeminiSchema(s) {
 }
 
 /* ---------- Penyedia: Firebase AI Logic (kuota bersama) ---------- */
-/** Batas per perangkat per hari agar kuota gratis bersama tidak dihabiskan satu orang. */
-export const SHARED_DAILY_LIMIT = 5
-const QUOTA_STORAGE = 'ielts-hub:ai-quota'
-const dayKey = (now) => now.toISOString().slice(0, 10)
-
-export function sharedRemaining(now = new Date()) {
-  try {
-    const q = JSON.parse(window.localStorage.getItem(QUOTA_STORAGE))
-    return q?.day === dayKey(now) ? Math.max(0, SHARED_DAILY_LIMIT - q.count) : SHARED_DAILY_LIMIT
-  } catch { return SHARED_DAILY_LIMIT }
-}
-function countShared(now = new Date()) {
-  try {
-    window.localStorage.setItem(QUOTA_STORAGE, JSON.stringify({ day: dayKey(now), count: SHARED_DAILY_LIMIT - sharedRemaining(now) + 1 }))
-  } catch { /* penyimpanan diblokir */ }
+const accountQuota = {
+  read: async () => (await import('./cloud.js')).getAiQuota(),
+  add: async () => (await import('./cloud.js')).addAiUsage(),
 }
 
-/** count: false untuk permintaan lanjutan dari penilaian yang sama, agar tidak mengurangi jatah pengguna. */
-export async function runShared(prompt, schema, { signal, run, count = true } = {}) {
-  if (count && sharedRemaining() <= 0) throw new Error(`Batas ${SHARED_DAILY_LIMIT} penilaian AI per hari sudah tercapai. Coba lagi besok atau minta penilaian guru.`)
+/**
+ * Hitungan per akun diperiksa sebelum meminta dan ditambah hanya setelah AI menjawab, jadi kegagalan tidak mengurangi jatah.
+ * count: false untuk permintaan lanjutan dari penilaian yang sama.
+ */
+export async function runShared(prompt, schema, { signal, run, count = true, quota = accountQuota } = {}) {
+  const current = count ? await quota.read() : null
+  if (current && remainingToday(current) <= 0) throw new Error(`Batas ${SHARED_DAILY_LIMIT} penilaian AI per hari untuk akun ini sudah tercapai. Coba lagi besok, pakai API key Gemini sendiri di Pengaturan, atau minta penilaian guru.`)
   try {
     run ??= (await import('./aiLogic.js')).runAiLogic
     const text = await run(prompt, schema, { signal })
     if (!text) throw new Error('AI tidak memberi jawaban. Coba lagi.')
-    if (count) countShared()
+    // Hasil tetap diberikan walaupun pencatatan gagal (mis. koneksi terputus)
+    if (current && !current.unlimited) await quota.add().catch((err) => console.warn('[ai-quota]', err))
     return text
   } catch (err) {
     if (err.name === 'AbortError' || signal?.aborted) throw Object.assign(new Error('Dibatalkan'), { name: 'AbortError' })

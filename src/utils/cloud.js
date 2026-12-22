@@ -3,9 +3,11 @@
  * SDK Firebase dimuat hanya saat dibutuhkan agar aplikasi tetap ringan dan bisa dipakai offline.
  *
  * Data akun disimpan di dokumen `users/{uid}`: { data: <JSON state>, schema, updatedAt }.
+ * Hitungan AI Feedback harian ada di `aiUsage/{uid}` (lihat aiQuota.js).
  */
 import { firebaseConfig, isCloudConfigured } from '../config/firebase'
 import { MAX_SYNC_BYTES } from './sync'
+import { usedToday } from './aiQuota'
 
 let sdkPromise = null
 
@@ -154,6 +156,41 @@ export async function syncState(uid, merge) {
   })
 }
 
+const usageDoc = ({ fs, db }, uid) => fs.doc(db, 'aiUsage', uid)
+const readUsage = (snap) => (snap.exists() ? { count: snap.data().count, updatedAt: snap.data().updatedAt.toDate() } : null)
+
+async function signedInContext() {
+  const ctx = await sdk()
+  await ctx.a.authStateReady()
+  if (!ctx.a.currentUser) throw new Error('Masuk ke akun Anda dulu untuk memakai AI Feedback.')
+  return { ...ctx, uid: ctx.a.currentUser.uid }
+}
+
+/** Pemakaian AI hari ini oleh akun yang sedang masuk: { used, unlimited }. */
+export async function getAiQuota() {
+  const ctx = await signedInContext()
+  try {
+    const [usage, unlimited] = await Promise.all([
+      ctx.fs.getDoc(usageDoc(ctx, ctx.uid)),
+      ctx.fs.getDoc(ctx.fs.doc(ctx.db, 'aiUnlimited', ctx.uid)),
+    ])
+    return { used: usedToday(readUsage(usage)), unlimited: unlimited.exists() }
+  } catch (err) {
+    console.warn('[ai-quota]', err)
+    throw new Error('Jatah AI akun Anda tidak bisa diperiksa. Periksa koneksi internet, lalu coba lagi.')
+  }
+}
+
+/** Catat satu penilaian AI. Ditolak firestore.rules bila melebihi batas harian. */
+export async function addAiUsage() {
+  const ctx = await signedInContext()
+  const ref = usageDoc(ctx, ctx.uid)
+  await ctx.fs.runTransaction(ctx.db, async (tx) => {
+    const used = usedToday(readUsage(await tx.get(ref)))
+    tx.set(ref, { count: used + 1, updatedAt: ctx.fs.serverTimestamp() })
+  })
+}
+
 /** Hapus data progres akun di cloud (dipakai oleh tombol hapus data akun). */
 export async function deleteCloudData(uid) {
   const ctx = await sdk()
@@ -180,7 +217,12 @@ export async function deleteAccount({ password } = {}) {
     provider.setCustomParameters({ prompt: 'select_account', login_hint: u.email ?? '' })
     await auth.reauthenticateWithPopup(u, provider)
   }
-  await ctx.fs.deleteDoc(userDoc(ctx, u.uid))
+  // Sekaligus: hitungan AI hanya boleh dihapus bersama data akunnya (firestore.rules)
+  const batch = ctx.fs.writeBatch(ctx.db)
+  batch.delete(userDoc(ctx, u.uid))
+  batch.delete(usageDoc(ctx, u.uid))
+  batch.delete(ctx.fs.doc(ctx.db, 'aiChatUsage', u.uid))
+  await batch.commit()
   await auth.deleteUser(u)
 }
 

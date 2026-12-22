@@ -44,6 +44,7 @@ Anda bisa menghapusnya kapan saja lewat <em>Pengaturan &gt; Reset semua data</em
 <tr><td>Alamat email, nama tampilan, dan foto profil (bila masuk dengan Google)</td><td>Membuat akun dan menampilkan siapa yang sedang masuk</td></tr>
 <tr><td>Password (akun email)</td><td>Login. Password dikelola Firebase dan tidak pernah bisa dibaca oleh pengembang aplikasi</td></tr>
 <tr><td>Salinan progres belajar dari bagian 1</td><td>Sinkronisasi progres antar-perangkat</td></tr>
+<tr><td>Jumlah dan waktu terakhir pemakaian AI Feedback tanpa API key</td><td>Membatasi pemakaian harian per akun agar kuota gratis cukup untuk semua pengguna</td></tr>
 </table>
 <p>Data akun hanya bisa dibaca dan diubah oleh pemilik akun itu sendiri (dijaga oleh aturan keamanan database). Data dikirim melalui koneksi terenkripsi (HTTPS).
 API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
@@ -60,7 +61,7 @@ API key AI milik Anda (bagian 4) tidak pernah ikut disinkronkan.</p>
 <ul>
 <li><strong>AI bawaan Chrome</strong>: jawaban diproses di perangkat Anda dan tidak dikirim ke server.</li>
 <li><strong>API key Gemini milik Anda</strong>: saat Anda meminta feedback, teks soal dan jawaban Anda (tulisan, transkrip, atau rekaman suara yang Anda pilih) dikirim langsung dari perangkat ke Google Gemini API memakai key Anda, dan tunduk pada <a href="https://ai.google.dev/gemini-api/terms">ketentuan Gemini API</a>. Key disimpan hanya di perangkat Anda. Pada layanan gratis, Google dapat memakai isinya untuk mengembangkan produknya dan peninjau manusia dapat membaca atau mendengarnya, jadi jangan sertakan data pribadi.</li>
-<li><strong>Gemini tanpa API key</strong> (bila tersedia di aplikasi): teks soal dan jawaban Anda (tulisan, transkrip, atau rekaman suara yang Anda pilih) dikirim ke Google Gemini lewat Firebase AI Logic, layanan gratis yang sama ketentuannya dengan di atas. Untuk mencegah penyalahgunaan, Google reCAPTCHA Enterprise dan Firebase App Check memeriksa permintaan dan dapat memproses data teknis seperti alamat IP dan informasi browser, sesuai <a href="https://policies.google.com/privacy">kebijakan privasi Google</a>.</li>
+<li><strong>Gemini tanpa API key</strong> (bila tersedia di aplikasi, perlu masuk ke akun): teks soal dan jawaban Anda (tulisan, transkrip, atau rekaman suara yang Anda pilih) dikirim ke Google Gemini lewat Firebase AI Logic, layanan gratis yang sama ketentuannya dengan di atas. Untuk mencegah penyalahgunaan, Google reCAPTCHA Enterprise dan Firebase App Check memeriksa permintaan dan dapat memproses data teknis seperti alamat IP dan informasi browser, sesuai <a href="https://policies.google.com/privacy">kebijakan privasi Google</a>.</li>
 </ul>
 
 <h2>5. Penilaian guru lewat tautan</h2>

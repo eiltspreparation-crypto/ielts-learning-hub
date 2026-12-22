@@ -4,7 +4,10 @@ import { Sparkles, Loader2, CheckCircle2, AlertTriangle, ArrowRight, Save, X } f
 import { WRITING_CRITERIA, SPEAKING_CRITERIA } from '../../data/schema'
 import { useAppState } from '../../hooks/useAppState'
 import { addAttempt, saveSettings, saveWritingAi, getWritingEntry } from '../../utils/storage'
-import { getAiFeedback, resolveProvider, getGeminiKey, needsAdult, sharedRemaining } from '../../utils/aiFeedback'
+import { getAiFeedback, resolveProvider, getGeminiKey, needsAdult } from '../../utils/aiFeedback'
+import { SHARED_DAILY_LIMIT, remainingToday } from '../../utils/aiQuota'
+import { getAiQuota, signInWithGoogle, friendlyError } from '../../utils/cloud'
+import { useAuth } from '../../hooks/useAuth'
 import { bandLabel } from '../../utils/scoring'
 
 const PROVIDER_LABEL = { chrome: 'AI bawaan Chrome (di perangkat)', gemini: 'Gemini (API key Anda)', firebase: 'Gemini (kuota bersama)' }
@@ -32,12 +35,34 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
   const [saved, setSaved] = useState(() => Boolean(result?.savedToProgress))
   const [mode, setMode] = useState('audio') // audio | transcript, hanya bila keduanya tersedia
   const abortRef = useRef(null)
+  const { status: authStatus, user } = useAuth()
+  const [quota, setQuota] = useState(null) // { uid, used, unlimited }; null bila belum terbaca
+  const [loginError, setLoginError] = useState('')
 
   useEffect(() => {
     let live = true
     resolveProvider(ai.provider).then((p) => live && setProvider(p))
     return () => { live = false; abortRef.current?.abort() }
   }, [ai.provider])
+
+  // Kuota bersama dihitung per akun; dibaca ulang setelah setiap penilaian
+  const shared = provider?.id === 'firebase'
+  const uid = user?.uid
+  useEffect(() => {
+    if (!shared || !uid || status === 'running') return undefined
+    let live = true
+    getAiQuota().then((q) => live && setQuota({ ...q, uid }), () => live && setQuota(null))
+    return () => { live = false }
+  }, [shared, uid, status])
+  const needsLogin = shared && authStatus !== 'signedIn'
+  const remaining = shared && quota && quota.uid === uid ? remainingToday(quota) : null
+  const usedUp = remaining === 0
+
+  // Masuk tanpa meninggalkan halaman, karena rekaman Speaking hanya ada di memori halaman ini
+  const login = async () => {
+    setLoginError('')
+    try { await signInWithGoogle() } catch (err) { setLoginError(friendlyError(err)) }
+  }
 
   // AI bawaan Chrome hanya membaca teks; Gemini juga bisa mendengar rekaman
   const hasTranscript = Boolean(turns?.some((t) => t.transcript))
@@ -115,19 +140,37 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
         </fieldset>
       )}
 
-      {gated && !unreadable && (
+      {needsLogin && !unreadable && (authStatus === 'loading' ? <p className="text-sm text-slate-500">Memeriksa status login…</p> : (
+        <div className="space-y-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+          <p>Masuk dulu untuk memakai AI Feedback. Jatahnya {SHARED_DAILY_LIMIT} kali sehari per akun, agar kuota gratis cukup untuk semua pengguna.</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className="btn-primary" onClick={login}>Masuk dengan Google</button>
+            <Link to="/account" target="_blank" className="btn-ghost px-2">Masuk dengan email (tab baru) <ArrowRight size={14} /></Link>
+          </div>
+          {loginError && <p role="alert" className="text-rose-700 dark:text-rose-300">{loginError}</p>}
+        </div>
+      ))}
+
+      {usedUp && !needsLogin && !unreadable && (
+        <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+          <p>Jatah {SHARED_DAILY_LIMIT} kali hari ini untuk akun Anda sudah habis dan kembali pukul 00.00 WIB. Untuk melanjutkan sekarang, pakai API key Gemini gratis milik Anda sendiri.</p>
+          <Link to="/settings" className="btn-ghost -ml-2 mt-1 px-2">Pasang API key di Pengaturan <ArrowRight size={14} /></Link>
+        </div>
+      )}
+
+      {gated && !needsLogin && !usedUp && !unreadable && (
         <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={false} onChange={() => saveSettings({ ai: { ...ai, adult: true, ...(useAudio && { audio: true }) } })} />
           <span>Saya berusia 18 tahun ke atas dan setuju {what.toLowerCase()} saya dikirim ke Google Gemini. Google mewajibkan batas usia ini, dan pada layanan gratis isinya bisa {useAudio ? 'didengar' : 'dibaca'} peninjau Google. Jika tidak setuju, gunakan penilaian guru.</span>
         </label>
       )}
 
-      {provider?.id && !gated && !unreadable && status !== 'running' && (
+      {provider?.id && !gated && !needsLogin && !usedUp && !unreadable && status !== 'running' && (
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="btn-primary" onClick={run}><Sparkles size={16} /> {result ? 'Minta ulang AI Feedback' : 'Minta AI Feedback'}</button>
           {provider.id === 'chrome' && provider.chrome !== 'available' && <span className="text-xs text-slate-500">Pertama kali, Chrome akan mengunduh model AI (sekali saja, butuh Wi-Fi).</span>}
           {provider.id === 'gemini' && <span className="text-xs text-slate-500">{what} Anda dikirim ke Google Gemini. Jangan sertakan data pribadi.</span>}
-          {provider.id === 'firebase' && <span className="text-xs text-slate-500">{what} Anda dikirim ke Google Gemini. Jangan sertakan data pribadi. Sisa hari ini: {sharedRemaining()} kali.</span>}
+          {provider.id === 'firebase' && <span className="text-xs text-slate-500">{what} Anda dikirim ke Google Gemini. Jangan sertakan data pribadi.{remaining != null && (remaining === Infinity ? ' Akun ini tanpa batas harian.' : ` Sisa hari ini: ${remaining} kali.`)}</span>}
         </div>
       )}
 
