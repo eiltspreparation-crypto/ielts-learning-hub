@@ -12,9 +12,10 @@ const TASK_LABEL = { task1: 'Task 1', task2: 'Task 2' }
 
 /**
  * Panel AI Feedback untuk Writing (text) atau Speaking (turns = giliran; recordings = rekaman sejajar dengan turns).
+ * initial dan onResult: hasil yang sudah ada dan pemberitahuan hasil baru, agar satu penilaian dipakai di beberapa halaman.
  * Tidak menggantikan penilaian diri; hanya pendapat kedua. topic: { id, title, … }.
  */
-export default function AiFeedbackPanel({ topic, text, turns, recordings, words }) {
+export default function AiFeedbackPanel({ topic, text, turns, recordings, words, initial, onResult }) {
   const criteria = turns ? SPEAKING_CRITERIA : WRITING_CRITERIA
 
   const { settings } = useAppState()
@@ -24,7 +25,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words 
   const [progress, setProgress] = useState(null)
   const [error, setError] = useState('')
   const [result, setResult] = useState(() => {
-    if (turns) return null
+    if (turns) return initial ?? null
     const prev = getWritingEntry(topic.id).last?.ai
     return prev && prev.text === text ? prev : null
   })
@@ -58,6 +59,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words 
       const record = { ...fb, text }
       if (!turns) saveWritingAi(topic.id, record)
       setResult(record); setSaved(false); setStatus('done')
+      onResult?.(record)
     } catch (err) {
       if (err.name === 'AbortError') { setStatus('idle'); return }
       setError(err.message || 'AI gagal memberi umpan balik.')
@@ -73,12 +75,13 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words 
       band: result.overall, criteria: result.criteria, words, aiProvider: result.provider,
     })
     if (!turns) saveWritingAi(topic.id, { ...result, savedToProgress: true })
+    onResult?.({ ...result, savedToProgress: true })
     setSaved(true)
   }
 
   const gated = provider?.id && needsAdult(provider.id) && !(ai.adult && (!useAudio || ai.audio))
   const unreadable = provider?.id && turns && !hasTranscript && !canHear
-  if (turns && !hasTranscript && !hasAudio) return null // tidak ada yang bisa dinilai AI
+  if (turns && !hasTranscript && !hasAudio && !result) return null // tidak ada yang bisa dinilai AI
   return (
     <div className="card space-y-3">
       <div className="flex flex-wrap items-start gap-2">
