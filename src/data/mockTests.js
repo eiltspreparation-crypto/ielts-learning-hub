@@ -1,38 +1,16 @@
 /**
- * Paket mock test: satu tes penuh Listening, Reading, Writing (Task 1 + Task 2) dan Speaking.
- * Semua bagian diambil dari bank soal orisinal yang sudah ada. reading.general berisi tes penuh
- * Reading General Training; bila null, dipakai Reading Academic (ditandai di rapor).
+ * Mock test: setiap paket berisi satu tes penuh Listening, Reading, Writing (Task 1 + Task 2) dan Speaking.
+ * Di sini hanya daftar paketnya. Isi soal ada di src/data/packages/pNNN.json dan dimuat saat paket dibuka
+ * (lihat src/utils/mockPackages.js). Paket baru ditambahkan dengan scripts/import-packages.mjs.
  */
-export const mockTests = [
-  {
-    id: 'MOCK-1', title: 'Mock Test 1', level: 'intermediate',
-    listening: 'L-T1',
-    reading: { academic: 'R-T1', general: 'R-GT-T1' },
-    writing: { academic: ['W-T1-A-002', 'W-T2-003'], general: ['W-T1-G-002', 'W-T2-003'] },
-    speaking: 'S-T1',
-  },
-  {
-    id: 'MOCK-2', title: 'Mock Test 2', level: 'upper_intermediate',
-    listening: 'L-T2',
-    reading: { academic: 'R-T2', general: 'R-GT-T2' },
-    writing: { academic: ['W-T1-A-001', 'W-T2-001'], general: ['W-T1-G-003', 'W-T2-001'] },
-    speaking: 'S-T2',
-  },
-  {
-    id: 'MOCK-3', title: 'Mock Test 3', level: 'upper_intermediate',
-    listening: 'L-T3',
-    reading: { academic: 'R-T3', general: null },
-    writing: { academic: ['W-T1-A-005', 'W-T2-002'], general: ['W-T1-G-005', 'W-T2-002'] },
-    speaking: 'S-T3',
-  },
-  {
-    id: 'MOCK-4', title: 'Mock Test 4', level: 'advanced',
-    listening: 'L-T4',
-    reading: { academic: 'R-T5', general: null },
-    writing: { academic: ['W-T1-A-006', 'W-T2-004'], general: ['W-T1-G-001', 'W-T2-004'] },
-    speaking: 'S-T4',
-  },
-]
+import { packages } from './packages/index.js'
+
+export const mockTests = packages
+
+/** Judul paket lama yang sudah dihapus; hanya dipakai untuk menampilkan riwayat pengguna. */
+const RETIRED_TITLES = { 'MOCK-1': 'Mock Test 1', 'MOCK-2': 'Mock Test 2', 'MOCK-3': 'Mock Test 3', 'MOCK-4': 'Mock Test 4' }
+
+export const mockTitle = (id) => mockTests.find((m) => m.id === id)?.title ?? (RETIRED_TITLES[id] ? `${RETIRED_TITLES[id]} (soal lama)` : id)
 
 /** Urutan bagian dalam satu mock test (sama seperti ujian asli: L, R, W, lalu Speaking). */
 export const MOCK_STEPS = [

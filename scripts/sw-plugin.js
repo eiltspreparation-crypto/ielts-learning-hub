@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
-const EXCLUDE = [/^audio\//, /^sw\.js$/, /\.map$/]
+// Soal dan gambar paket mock test (47+ paket) disimpan ke cache saat dibuka, bukan saat instal
+const EXCLUDE = [/^audio\//, /^images\/packages\//, /^assets\/p\d{3}-/, /^sw\.js$/, /\.map$/]
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {

@@ -53,6 +53,7 @@ public/            audio/, images/, icons/, manifest.json
 src/components/    Navbar, Sidebar, Footer, Timer, QuestionCard, ComingSoon, BandChart
 src/pages/         Dashboard, Listening, Reading, Writing, Speaking, Grammar, Vocabulary, MockTest, Progress, Settings
 src/data/          bank soal, materi, dan modules.js (daftar menu/modul)
+src/data/packages/ paket mock test, satu JSON per paket (dibuat oleh scripts/import-packages.mjs)
 src/hooks/         useAppState (state LocalStorage yang reaktif)
 src/utils/         scoring.js, storage.js, timer.js
 ```
@@ -109,3 +110,17 @@ Bila file MP3 tidak ada, transkrip dibacakan suara browser dengan aksen berbeda 
 3. Commit dan push. Aplikasi otomatis memakai MP3 bila file ada. Saat offline, MP3 tidak tersedia (sengaja tidak di-cache karena besar), jadi aplikasi kembali memakai suara browser.
 
 Pastikan rekaman dan teks adalah karya sendiri atau berlisensi bebas, bukan salinan materi ujian resmi.
+
+## Menambahkan paket mock test
+
+Mock Test memakai 47 paket Academic (`PKT-001` sampai `PKT-047`). Setiap paket berisi 40 soal Listening, 40 soal Reading,
+Writing Task 1 dan 2, serta Speaking Part 1 sampai 3, dan baru diunduh saat dibuka. Untuk menambah paket:
+
+1. Kumpulkan JSON **semua** paket, termasuk yang lama, dalam satu folder dengan nama `001.json`, `002.json`, dan seterusnya. Daftar paket dibuat ulang dari isi folder itu.
+2. Jalankan `node scripts/import-packages.mjs <folder>`.
+3. Simpan gambar Task 1 sebagai `public/images/packages/pNNN-task1.png` dan denah Listening (bila ada) sebagai `pNNN-map.png`.
+4. Jalankan `scripts/package-audio.sh <rekaman.mp3> <nomor paket> <part>` untuk keempat part (butuh ffmpeg).
+5. Jalankan `npm test`. Tes gagal bila ada soal, kunci, gambar, atau audio yang kurang.
+
+Menu Mock Test hanya tampil untuk tipe ujian di `MOCK_EXAM_TYPES` (`src/data/modules.js`). Saat paket General Training sudah ada,
+tambahkan `'general'` di sana; importer juga perlu disesuaikan karena saat ini menandai semua paket sebagai Academic.

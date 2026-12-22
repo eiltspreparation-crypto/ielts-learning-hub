@@ -146,7 +146,7 @@ function Checklist({ resolved, analysis, manual, onToggle, locked }) {
   )
 }
 
-function Result({ bands, topic, text }) {
+export function Result({ bands, topic, text }) {
   const [showModel, setShowModel] = useState(true)
   return (
     <div className="space-y-4">

@@ -31,7 +31,7 @@ function DataTable({ head, rows, caption }) {
         {caption && <caption className="mb-2 text-left text-sm font-semibold">{caption}</caption>}
         <thead>
           <tr className="border-b-2 border-slate-200 dark:border-slate-700">
-            {head.map((h, i) => <th key={h} className={`px-3 py-2 font-semibold ${i ? 'text-right' : ''}`}>{h}</th>)}
+            {head.map((h, i) => <th key={i} className={`px-3 py-2 font-semibold ${i ? 'text-right' : ''}`}>{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -47,6 +47,7 @@ function DataTable({ head, rows, caption }) {
 }
 
 function tableOf(v) {
+  if (v.table) return v.table
   if (v.kind === 'line' || v.kind === 'bar') {
     return { head: [v.xKey === 'year' ? 'Year' : '', ...v.series.map((s) => `${s}${v.unit === '%' ? ' (%)' : ''}`)], rows: v.data.map((d) => [d[v.xKey], ...v.series.map((s) => d[s])]) }
   }
@@ -155,14 +156,14 @@ function MapVisual({ v }) {
       {v.images.map((img) => (
         <figure key={img.src}>
           <a href={`${BASE}${img.src}`} target="_blank" rel="noreferrer" title="Buka ukuran penuh"><img src={`${BASE}${img.src}`} alt={img.alt} className="w-full rounded-xl border border-slate-200 bg-white dark:border-slate-700" loading="lazy" /></a>
-          <figcaption className="mt-1 text-center text-sm font-semibold">{img.label}</figcaption>
+          {img.label && <figcaption className="mt-1 text-center text-sm font-semibold">{img.label}</figcaption>}
         </figure>
       ))}
     </div>
   )
 }
 
-/** Visual Task 1 Academic: grafik garis, batang, pie, tabel, proses, atau peta. */
+/** Visual Task 1 Academic: grafik garis, batang, pie, tabel, proses, peta, atau gambar (dengan data tabel opsional). */
 export default function WritingVisual({ visual: v }) {
   const [asTable, setAsTable] = useState(false)
   const table = tableOf(v)
@@ -172,7 +173,7 @@ export default function WritingVisual({ visual: v }) {
         <p className="text-sm font-semibold">{v.title}</p>
         {table && (
           <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => setAsTable((t) => !t)} aria-pressed={asTable}>
-            {asTable ? <><BarChart3 size={14} /> Grafik</> : <><Table2 size={14} /> Tabel data</>}
+            {asTable ? <><BarChart3 size={14} /> Gambar</> : <><Table2 size={14} /> Tabel data</>}
           </button>
         )}
       </div>
@@ -183,7 +184,7 @@ export default function WritingVisual({ visual: v }) {
           {v.kind === 'pie' && <PieVisual v={v} />}
           {v.kind === 'table' && <DataTable head={v.head} rows={v.rows} />}
           {v.kind === 'process' && <ProcessVisual v={v} />}
-          {v.kind === 'map' && <MapVisual v={v} />}
+          {(v.kind === 'map' || v.kind === 'image') && <MapVisual v={v} />}
         </>
       )}
     </div>

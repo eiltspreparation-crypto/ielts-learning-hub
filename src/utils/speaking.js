@@ -15,18 +15,18 @@ export function buildTurns(kind, item, bank, config) {
   const p1 = (topic, idxs) => idxs.map((i, n) => ({
     id: `${topic.id}#${i}`, part: 1, topicId: topic.id, prompt: topic.questions[i],
     say: n === 0 ? `${topic.intro} ${topic.questions[i]}` : topic.questions[i],
-    maxSec: config.part1.maxSec, minWords: config.part1.minWords, sample: topic.samples?.[i],
+    maxSec: config.part1.maxSec, minWords: config.part1.minWords, sample: topic.samples?.[i], sampleBand: topic.sampleBand,
   }))
   const p2 = (card) => [{
     id: card.id, part: 2, topicId: card.id, prompt: card.cueCard.title, cueCard: card.cueCard, ideaPrompts: card.ideaPrompts,
     say: `Now, I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. You have one minute to think about what you're going to say. ${card.cueCard.title}`,
     prepSec: config.part2.prepSec, maxSec: config.part2.speakMaxSec, minSec: config.part2.speakMinSec,
-    sample: card.sample?.paragraphs.join(' '), sampleAudio: card.sample?.audio,
+    sample: card.sample?.paragraphs.join(' '), sampleAudio: card.sample?.audio, sampleBand: card.sampleBand,
   }]
   const p3 = (theme, first) => theme.questions.map((q, i) => ({
     id: `${theme.id}#${i}`, part: 3, topicId: theme.id, prompt: q,
     say: i === 0 && first ? `We've been talking about ${theme.theme.toLowerCase()}. Let's discuss this topic more generally. ${q}` : q,
-    maxSec: config.part3.maxSec, minWords: config.part3.minWords, sample: theme.samples?.[i],
+    maxSec: config.part3.maxSec, minWords: config.part3.minWords, sample: theme.samples?.[i], sampleBand: theme.sampleBand,
   }))
   const find = (part, id) => bank[part].find((x) => x.id === id)
 

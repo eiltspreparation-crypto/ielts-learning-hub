@@ -1,9 +1,12 @@
 import { NavLink } from 'react-router-dom'
 import { X, GraduationCap, Download } from 'lucide-react'
-import { MODULES, MENU_GROUPS } from '../data/modules'
+import { modulesFor, MENU_GROUPS } from '../data/modules'
 import { usePwa } from '../hooks/usePwa'
+import { useAppState } from '../hooks/useAppState'
 
 export default function Sidebar({ open, onClose }) {
+  const { profile } = useAppState()
+  const modules = modulesFor(profile.examType)
   const { installable, installed, install } = usePwa()
   return (
     <>
@@ -45,7 +48,7 @@ export default function Sidebar({ open, onClose }) {
                 </p>
               )}
               <ul className="space-y-0.5">
-                {MODULES.filter((m) => m.group === group.key).map(({ path, label, icon: Icon }) => (
+                {modules.filter((m) => m.group === group.key).map(({ path, label, icon: Icon }) => (
                   <li key={path}>
                     <NavLink
                       to={path}
