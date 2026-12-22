@@ -691,10 +691,20 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
   assert.equal((await resolveProvider('auto', { hasKey: true, shared: true })).id, 'gemini', 'key sendiri didahulukan');
   assert.equal((await resolveProvider('firebase', { hasKey: false, shared: false })).id, null);
   const p = buildSpeakingPrompt([{ part: 2, prompt: 'Describe a gift', bullets: ['what it was'], transcript: 'It was a pair of boots', durationSec: 61 }], { language: 'id' });
+  assert.match(p.user, /Bahasa Indonesia\.$/, 'pengingat bahasa di akhir pesan'); assert.match(buildPrompt({ task: 'task2', prompt: 'q', minWords: 250 }, 'x', { language: 'id' }).user, /Bahasa Indonesia\.$/); assert.doesNotMatch(buildPrompt({ task: 'task2', prompt: 'q', minWords: 250 }, 'x').user, /Indonesia/);
   assert.match(p.system, /Do not judge pronunciation/); assert.match(p.system, /Bahasa Indonesia/); assert.match(p.user, /what it was[\s\S]*61 seconds[\s\S]*pair of boots/);
   assert.deepEqual(feedbackSchema('speaking').properties.criteria.required, ['FC', 'LR', 'GRA']);
   const c = (band) => ({ band, strengths: [], improvements: [] });
   assert.equal(parseFeedback({ criteria: { FC: c(6), LR: c(6), GRA: c(5) }, summary: '', corrections: [] }, 'speaking').overall, 5.5);
+  // Umpan balik berbahasa Inggris diterjemahkan; kutipan dan koreksi tetap Inggris
+  const { isEnglish, ensureIndonesian } = await import('../src/utils/aiFeedback.js');
+  for (const t of ['Speaks at a clear pace.', "Use more linking words such as 'because'."]) assert.ok(isEnglish(t), t);
+  for (const t of ["Perbaiki 'it is depend on the structure' menjadi 'it depends on'.", 'Kosakata cukup bervariasi.', '']) assert.ok(!isEnglish(t), t);
+  const mixed = { summary: 'Jawaban cukup jelas.', detail: { FC: { strengths: ['Speaks at a clear pace.'], improvements: ['Kurangi jeda.'] } }, corrections: [{ original: 'a', corrected: 'the b', explanation: 'Use the plural.' }] };
+  const fixed = await ensureIndonesian(mixed, async (q) => { assert.deepEqual(JSON.parse(q.user), ['Speaks at a clear pace.', 'Use the plural.']); return '{"items":["Tempo bicara jelas.","Gunakan bentuk jamak."]}'; });
+  assert.deepEqual([fixed.detail.FC.strengths[0], fixed.detail.FC.improvements[0], fixed.corrections[0].explanation, fixed.corrections[0].corrected], ['Tempo bicara jelas.', 'Kurangi jeda.', 'Gunakan bentuk jamak.', 'the b']);
+  assert.equal(await ensureIndonesian(mixed, async () => { throw new Error('x'); }), mixed, 'gagal → teks asli');
+  assert.equal(await ensureIndonesian(mixed, async () => '{"items":["satu"]}'), mixed);
   // Dari rekaman: Pronunciation ikut dinilai, transkrip wajib, tanpa ucapan tidak ada nilai
   const pa = buildSpeakingPrompt([{ part: 2, prompt: 'Describe a gift', bullets: [], transcript: 'RAHASIA', durationSec: 61 }], { audio: true });
   assert.match(pa.system, /P = Pronunciation/); assert.doesNotMatch(pa.system, /Do not judge pronunciation/); assert.doesNotMatch(pa.user, /RAHASIA/);
@@ -714,6 +724,7 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
   assert.equal(sharedRemaining(), SHARED_DAILY_LIMIT, 'kegagalan tidak mengurangi jatah');
   for (let i = 0; i < SHARED_DAILY_LIMIT; i++) await runShared(p, {}, { run: async () => '{}' });
   await assert.rejects(runShared(p, {}, { run: async () => '{}' }), /per hari/);
+  assert.equal(await runShared(p, {}, { count: false, run: async () => '{}' }), '{}'); assert.equal(sharedRemaining(), 0);
   assert.equal(sharedRemaining(new Date(Date.now() + 86400000)), SHARED_DAILY_LIMIT, 'jatah kembali keesokan harinya');
   delete globalThis.window;
 }
