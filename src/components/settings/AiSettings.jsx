@@ -4,6 +4,7 @@ import { useAppState } from '../../hooks/useAppState'
 import { saveSettings } from '../../utils/storage'
 import { chromeAvailability, getGeminiKey, setGeminiKey, runGemini, DEFAULT_GEMINI_MODEL } from '../../utils/aiFeedback'
 import { SHARED_DAILY_LIMIT } from '../../utils/aiQuota'
+import ApiKeyGuideLink from './ApiKeyGuideLink'
 import { isAiLogicEnabled } from '../../config/firebase'
 
 const PROVIDERS = [
@@ -81,15 +82,12 @@ export default function AiSettings() {
 
       <div className="space-y-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700">
         <p className="flex items-center gap-2 text-sm font-semibold"><KeyRound size={16} /> API key Gemini (opsional)</p>
-        <ol className="list-decimal space-y-0.5 pl-5 text-xs text-slate-600 dark:text-slate-300">
-          <li>Buka <a className="text-brand-700 underline dark:text-brand-200" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a> dan masuk dengan akun Google.</li>
-          <li>Tekan <em>Create API key</em>. Kuota gratis cukup untuk latihan harian.</li>
-          <li>Tempel key di bawah lalu tekan <em>Tes koneksi</em>.</li>
-        </ol>
+        <p className="text-xs text-slate-600 dark:text-slate-300">Dengan key sendiri, Anda memakai kuota gratis Google milik Anda, bukan kuota bersama. Cukup dipasang sekali di setiap perangkat.</p>
+        <ApiKeyGuideLink />
         <div className="flex gap-2">
           <label className="flex-1 text-sm">
             <span className="sr-only">API key</span>
-            <input type={show ? 'text' : 'password'} value={key} onChange={(e) => setKey(e.target.value)} placeholder="AIza…" autoComplete="off" spellCheck={false}
+            <input type={show ? 'text' : 'password'} value={key} onChange={(e) => setKey(e.target.value)} placeholder="Tempel API key di sini" autoComplete="off" spellCheck={false}
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono dark:border-slate-700 dark:bg-slate-900" />
           </label>
           <button type="button" className="btn-ghost px-2" onClick={() => setShow((s) => !s)} aria-label={show ? 'Sembunyikan key' : 'Tampilkan key'}>{show ? <EyeOff size={16} /> : <Eye size={16} />}</button>

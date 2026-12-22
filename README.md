@@ -111,6 +111,7 @@ Agar sebuah akun tanpa batas: salin **User UID** di Authentication > Users, lalu
 2. Google Cloud Console > **Fraud Defense (reCAPTCHA)**: aktifkan API-nya, buat key jenis **Web** untuk domain `ielts-preparation-id.github.io`, tanpa opsi *checkbox challenge*. Salin site key.
 3. Firebase Console > **Security > App Check > Apps**: daftarkan aplikasi web dengan site key itu. Di tab **APIs**, pastikan **Firebase AI Logic** berstatus *Enforced*.
 4. GitHub > **Settings > Secrets and variables > Actions > Variables**: `VITE_AI_LOGIC_ENABLED` = `1` dan `VITE_RECAPTCHA_ENTERPRISE_KEY` = site key. `VITE_AI_LOGIC_MODEL` opsional (bawaan `gemini-3.5-flash-lite`).
+   Kuota gratis dihitung per model, jadi saat model utama habis aplikasi pindah ke `fallbackModels` di `src/config/firebase.js` (logikanya di `src/utils/aiModels.js`).
 5. Jalankan ulang workflow *Deploy to GitHub Pages*.
 
 Untuk mematikan, hapus `VITE_AI_LOGIC_ENABLED` dan jalankan ulang workflow.

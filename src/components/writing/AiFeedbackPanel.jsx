@@ -8,6 +8,7 @@ import { getAiFeedback, resolveProvider, getGeminiKey, needsAdult } from '../../
 import { SHARED_DAILY_LIMIT, remainingToday } from '../../utils/aiQuota'
 import { getAiQuota, signInWithGoogle, friendlyError } from '../../utils/cloud'
 import { useAuth } from '../../hooks/useAuth'
+import ApiKeyGuideLink from '../settings/ApiKeyGuideLink'
 import { bandLabel } from '../../utils/scoring'
 
 const PROVIDER_LABEL = { chrome: 'AI bawaan Chrome (di perangkat)', gemini: 'Gemini (API key Anda)', firebase: 'Gemini (kuota bersama)' }
@@ -26,7 +27,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
   const [provider, setProvider] = useState(null) // { id, reason, chrome }
   const [status, setStatus] = useState('idle') // idle | running | done | error
   const [progress, setProgress] = useState(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null) // Error
   const [result, setResult] = useState(() => {
     if (turns) return initial ?? null
     const prev = getWritingEntry(topic.id).last?.ai
@@ -73,7 +74,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
 
   const run = async () => {
     if (status === 'running' || !provider?.id) return
-    setStatus('running'); setError(''); setProgress(null)
+    setStatus('running'); setError(null); setProgress(null)
     const ctrl = new AbortController()
     abortRef.current = ctrl
     try {
@@ -87,7 +88,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
       onResult?.(record)
     } catch (err) {
       if (err.name === 'AbortError') { setStatus('idle'); return }
-      setError(err.message || 'AI gagal memberi umpan balik.')
+      setError(err)
       setStatus('error')
     }
   }
@@ -145,7 +146,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
           <p>Masuk dulu untuk memakai AI Feedback. Jatahnya {SHARED_DAILY_LIMIT} kali sehari per akun, agar kuota gratis cukup untuk semua pengguna.</p>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn-primary" onClick={login}>Masuk dengan Google</button>
-            <Link to="/account" target="_blank" className="btn-ghost px-2">Masuk dengan email (tab baru) <ArrowRight size={14} /></Link>
+            <Link to="/akun" target="_blank" className="btn-ghost px-2">Masuk dengan email (tab baru) <ArrowRight size={14} /></Link>
           </div>
           {loginError && <p role="alert" className="text-rose-700 dark:text-rose-300">{loginError}</p>}
         </div>
@@ -154,7 +155,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
       {usedUp && !needsLogin && !unreadable && (
         <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           <p>Jatah {SHARED_DAILY_LIMIT} kali hari ini untuk akun Anda sudah habis dan kembali pukul 00.00 WIB. Untuk melanjutkan sekarang, pakai API key Gemini gratis milik Anda sendiri.</p>
-          <Link to="/settings" className="btn-ghost -ml-2 mt-1 px-2">Pasang API key di Pengaturan <ArrowRight size={14} /></Link>
+          <ApiKeyGuideLink newTab={Boolean(turns)} />
         </div>
       )}
 
@@ -182,7 +183,12 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
         </div>
       )}
 
-      {status === 'error' && <p role="alert" className="flex items-start gap-2 text-sm text-rose-700 dark:text-rose-300"><AlertTriangle size={16} className="mt-0.5 shrink-0" /> {error}</p>}
+      {status === 'error' && (
+        <div>
+          <p role="alert" className="flex items-start gap-2 text-sm text-rose-700 dark:text-rose-300"><AlertTriangle size={16} className="mt-0.5 shrink-0" /> {error?.message || 'AI gagal memberi umpan balik.'}</p>
+          {error?.code === 'quota' && <ApiKeyGuideLink newTab />}
+        </div>
+      )}
 
       {result && status !== 'running' && (
         <div className="space-y-3">
@@ -230,7 +236,7 @@ export default function AiFeedbackPanel({ topic, text, turns, recordings, words,
             <button type="button" className="btn-ghost border border-slate-300 dark:border-slate-700" onClick={saveToProgress} disabled={saved}>
               {saved ? <CheckCircle2 size={16} /> : <Save size={16} />} {saved ? 'Estimasi AI tersimpan di Progress' : 'Simpan estimasi AI ke Progress'}
             </button>
-            <span className="text-xs text-slate-500 dark:text-slate-400">Dinilai {new Date(result.date).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} · {result.provider === 'chrome' ? 'Chrome' : result.model}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Dinilai {new Date(result.date).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} · {result.provider === 'chrome' ? 'Chrome' : result.model}{result.backupModel && ' (model cadangan, nilainya bisa sedikit berbeda)'}</span>
           </div>
         </div>
       )}

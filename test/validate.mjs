@@ -739,7 +739,40 @@ console.log('✓ Uji sumber nilai lulus (Task 1 + Task 2, prioritas guru, mock t
   let used = 0;
   const quota = { read: async () => ({ used, unlimited: false }), add: async () => { used++; } };
   const ok = async () => '{}';
-  await assert.rejects(runShared(p, {}, { quota, run: async () => { throw new Error('[429] quota exceeded'); } }), /Kuota gratis/);
+  const { clearBlockedModels, withModelFallback, dailyResetHourWib } = await import('../src/utils/aiModels.js');
+  const { sharedModels } = await import('../src/config/firebase.js');
+  const warn = console.warn; console.warn = () => {};
+  await assert.rejects(runShared(p, {}, { quota, run: async () => { throw new Error('[429] quota exceeded'); } }), { code: 'quota', message: /Kuota gratis/ });
+  clearBlockedModels();
+  // Model cadangan: pindah saat kuota habis, melewati model yang baru saja habis, dan tetap satu jatah
+  {
+    const e429 = (id) => Object.assign(new Error(`AI: Error fetching from https://x: [429 ] Quota exceeded [{"quotaId":"${id}"},{"retryDelay":"30s"}]`), { customErrorData: { status: 429 } });
+    const DAY = 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', MIN = 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier';
+    const [first, second] = sharedModels(); assert.ok(second && first !== second);
+    let n = 0, model; const calls = [];
+    const one = { read: async () => ({ used: n, unlimited: false }), add: async () => { n++; } };
+    const run = async (_p, _s, o) => { calls.push(o.model); if (o.model === first) throw e429(DAY); return '{}'; };
+    for (let i = 0; i < 2; i++) assert.equal(await runShared(p, {}, { quota: one, run, onModel: (m) => { model = m; } }), '{}');
+    assert.equal(model, second); assert.deepEqual(calls, [first, second, second]); assert.equal(n, 2, 'pindah model tidak memakai jatah tambahan');
+    clearBlockedModels();
+    const fail = (errs, opts) => withModelFallback(Object.keys(errs), async (m) => { throw errs[m]; }, opts);
+    await assert.rejects(fail({ a: e429(DAY), b: e429(DAY) }), { code: 'quota', message: /harian[^]*1[45]\.00 WIB/ }); clearBlockedModels();
+    await assert.rejects(fail({ a: e429(DAY), b: e429(MIN) }), /satu menit/); clearBlockedModels();
+    // Batas per menit berakhir setelah retryDelay
+    let t = 0; const now = () => t; const tried = []; const flaky = async (m) => { tried.push(m); if (m === 'a' && t === 0) throw e429(MIN); return m; };
+    assert.equal((await withModelFallback(['a', 'b'], flaky, { now })).model, 'b'); t = 29_000; assert.equal((await withModelFallback(['a', 'b'], flaky, { now })).model, 'b');
+    t = 31_000; assert.equal((await withModelFallback(['a', 'b'], flaky, { now })).model, 'a'); assert.deepEqual(tried, ['a', 'b', 'b', 'a']); clearBlockedModels();
+    const status = (s) => Object.assign(new Error(`[${s} ] x`), { customErrorData: { status: s } });
+    assert.equal((await withModelFallback(['a', 'b'], async (m) => { if (m === 'a') throw status(503); return m; })).model, 'b', 'sibuk → cadangan');
+    await assert.rejects(fail({ a: status(503), b: status(503) }), /sibuk/);
+    // Galat permintaan, App Check, dan pembatalan tidak boleh memicu percobaan di model lain
+    for (const err of [status(400), status(403), Object.assign(new Error('x'), { name: 'AbortError' })]) {
+      let c = 0; await assert.rejects(withModelFallback(['a', 'b'], async () => { c++; throw err; }), (e) => e === err); assert.equal(c, 1);
+    }
+    clearBlockedModels();
+    assert.equal(dailyResetHourWib(new Date('2026-12-22T10:00:00Z')), 15); assert.equal(dailyResetHourWib(new Date('2026-07-01T03:00:00Z')), 14);
+  }
+  console.warn = warn;
   assert.equal(used, 0, 'kegagalan tidak mengurangi jatah');
   for (let i = 0; i < SHARED_DAILY_LIMIT; i++) await runShared(p, {}, { quota, run: ok });
   await assert.rejects(runShared(p, {}, { quota, run: ok }), /per hari/);
