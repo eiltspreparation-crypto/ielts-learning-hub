@@ -12,7 +12,7 @@ Berisi materi, latihan soal dengan pembahasan, simulasi ujian berwaktu, estimasi
 | Penyimpanan | LocalStorage (selalu) + Cloud Firestore bila login |
 | Akun | Firebase Authentication: email/password dan Google (paket gratis Spark) |
 | Offline | PWA (Service Worker) |
-| Audio dan Speaking | Web Speech API |
+| Audio dan Speaking | Suara AI Kokoro (audio jadi), Web Speech API |
 | Hosting | GitHub Pages (via GitHub Actions) |
 
 Semuanya gratis: tanpa domain, server, atau API berbayar.
@@ -119,6 +119,15 @@ npx firebase-tools emulators:start --only auth,firestore --project demo-ielts
 VITE_FIREBASE_API_KEY=demo VITE_FIREBASE_AUTH_DOMAIN=demo-ielts.firebaseapp.com VITE_FIREBASE_PROJECT_ID=demo-ielts \
 VITE_FIREBASE_APP_ID=1:1:web:1 VITE_FIREBASE_EMULATOR=1 npm run dev
 ```
+
+## Suara AI penguji dan kosakata
+
+Pertanyaan Speaking, cue card, dan kosakata memakai suara [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (lisensi Apache 2.0):
+Isabella (British) dan Michael (Amerika). Audionya sudah dibuat dan disimpan di `public/audio/tts/`, jadi tidak ada biaya atau kuota.
+Audio yang pernah diputar tersimpan untuk offline; bila belum ada, aplikasi memakai suara browser.
+
+Setelah mengubah atau menambah soal Speaking atau kosakata, jalankan `scripts/generate-tts.py` (petunjuk ada di file itu).
+Hanya audio yang teksnya baru yang dibuat. `npm test` gagal bila ada audio yang belum dibuat.
 
 ## Menambahkan rekaman suara manusia untuk Listening
 
