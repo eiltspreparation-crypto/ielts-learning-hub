@@ -1,4 +1,5 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine, ResponsiveContainer } from 'recharts'
+import { bandTimeline } from '../utils/assessment'
 
 const SERIES = [
   { key: 'listening', label: 'Listening', color: 'var(--series-1)' },
@@ -6,17 +7,6 @@ const SERIES = [
   { key: 'writing', label: 'Writing', color: 'var(--series-3)' },
   { key: 'speaking', label: 'Speaking', color: 'var(--series-4)' },
 ]
-
-/** Ubah riwayat latihan menjadi titik per tanggal (band terakhir tiap skill pada hari itu). */
-function toChartData(attempts) {
-  const byDay = new Map()
-  for (const a of attempts) {
-    if (typeof a.band !== 'number') continue
-    const day = a.date.slice(0, 10)
-    byDay.set(day, { ...(byDay.get(day) || { day }), [a.skill]: a.band })
-  }
-  return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day))
-}
 
 const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })
 
@@ -37,7 +27,7 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 export default function BandChart({ attempts, target }) {
-  const data = toChartData(attempts)
+  const data = bandTimeline(attempts)
   if (data.length === 0) {
     return (
       <div className="grid h-64 place-items-center rounded-xl border border-dashed border-slate-300 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">

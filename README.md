@@ -60,7 +60,10 @@ src/utils/         scoring.js, storage.js, timer.js
 
 ## Fitur tambahan (tetap gratis, tanpa server)
 
-- **Penilaian guru lewat tautan** (`/review`): siswa mengirim tulisan Writing lewat tautan, guru mengisi rubrik 4 kriteria, lalu mengirim balik tautan hasil yang disimpan siswa ke Progress. Isi tulisan dan nilai ada di dalam tautan (terkompresi).
+- **Penilaian guru lewat tautan** (`/review`): siswa mengirim jawaban Writing atau Speaking (latihan maupun mock test) lewat tautan, guru mengisi rubrik 4 kriteria, lalu mengirim balik tautan hasil. Isi jawaban dan nilai ada di dalam tautan (terkompresi). Rekaman Speaking diunduh sebagai satu file WAV dan dikirim terpisah.
+- **Sumber nilai** (`src/utils/assessment.js`): nilai guru menggantikan penilaian mandiri untuk jawaban yang sama dan didahulukan selama 30 hari. Setiap band Writing/Speaking berlabel asalnya. Band Writing menggabungkan Task 1 dan Task 2 (Task 2 berbobot dua kali).
+- **Cek kesesuaian topik** (`src/utils/topicMatch.js`): mencocokkan kata kunci soal dan sinonimnya. Jawaban yang jelas melenceng membatasi Task Achievement/Response di 4 dan Fluency & Coherence di 5. Cek ini tidak memahami isi.
+- **Checklist berbukti**: setiap poin penilaian diri butuh kalimat atau jawaban sebagai bukti, dibandingkan dengan contoh jawaban.
 - **AI Feedback Writing**: AI bawaan Chrome desktop (Prompt API, di perangkat) atau API key Gemini milik pengguna sendiri. Key hanya disimpan di browser pengguna dan tidak ikut file backup. Hasil AI selalu berlabel estimasi.
 - **Pengecek grammar** berbasis aturan: 58 aturan, masing-masing diuji dengan contoh salah/benar dan tidak memicu temuan palsu pada teks contoh aplikasi.
 - **Mode ujian komputer**: highlight teks bacaan, tandai soal, bar navigasi nomor soal.

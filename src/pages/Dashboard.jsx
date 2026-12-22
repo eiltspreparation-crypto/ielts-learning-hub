@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { Target, CalendarDays, Flame, CheckCircle2, ArrowRight, Sparkles, Award, ShieldAlert, Download } from 'lucide-react'
 import { useAppState } from '../hooks/useAppState'
 import { MODULES, MOCK_EXAM_TYPES, modulesFor, COLOR_CLASSES } from '../data/modules'
-import { getLatestBands, getStreak, needsBackupReminder, downloadBackup, snoozeBackupReminder, daysSinceBackup } from '../utils/storage'
+import { getStreak, needsBackupReminder, downloadBackup, snoozeBackupReminder, daysSinceBackup } from '../utils/storage'
 import { partialBand, overallBand, bandLabel } from '../utils/scoring'
+import { currentBands, sourceOf } from '../utils/assessment'
 import { daysUntil } from '../utils/timer'
 import { grammarModules } from '../data/grammar'
 import { vocabulary } from '../data/vocabulary'
+import SourceBadge from '../components/SourceBadge'
 
 // Library grafik cukup besar, jadi dimuat terpisah.
 const BandChart = lazy(() => import('../components/BandChart'))
@@ -59,7 +61,8 @@ function buildRecommendations(bands, target, lessons, vocab) {
 export default function Dashboard() {
   const state = useAppState()
   const { profile, attempts, lessons, vocab } = state
-  const bands = getLatestBands()
+  const current = currentBands(attempts)
+  const bands = Object.fromEntries(SKILL_KEYS.map((k) => [k, current[k].band]))
   const overall = overallBand(bands)
   const estimate = overall ?? partialBand(bands)
   const streak = getStreak()
@@ -154,6 +157,9 @@ export default function Dashboard() {
                 </div>
                 <p className="mt-3 font-semibold">{label}</p>
                 <p className="mt-1 line-clamp-2 flex-1 text-xs text-slate-500 dark:text-slate-400">{description}</p>
+                {current[key].source && (
+                  <p className="mt-2 flex flex-wrap items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><SourceBadge source={current[key].source} />{current[key].note}</p>
+                )}
                 <div className="mt-4">
                   <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>{band != null ? 'Menuju target' : 'Belum dinilai'}</span>
@@ -225,6 +231,7 @@ export default function Dashboard() {
                   <span>
                     <span className="block font-medium capitalize">{a.skill}</span>
                     <span className="block text-xs text-slate-500 dark:text-slate-400">{a.module || 'Latihan'} · {new Date(a.date).toLocaleDateString('id-ID')}</span>
+                    <SourceBadge source={sourceOf(a)} />
                   </span>
                   <span className="text-right font-semibold tabular-nums">{a.band != null ? a.band.toFixed(1) : a.total ? `${a.score}/${a.total}` : '–'}{a.band != null && <span className="block text-[10px] font-normal text-slate-500">estimasi</span>}</span>
                 </li>

@@ -10,6 +10,8 @@ import { speakingLessons } from '../data/speakingTopics'
 import { overallBand, partialBand, bandLabel } from '../utils/scoring'
 import { skillSummary, typeAccuracy, criteriaAverages, studyCalendar, SKILL_KEYS } from '../utils/progress'
 import { getStreak } from '../utils/storage'
+import { applyReviews, sourceOf } from '../utils/assessment'
+import SourceBadge from '../components/SourceBadge'
 
 const BandChart = lazy(() => import('../components/BandChart'))
 const MockChart = lazy(() => import('../components/progress/MockChart'))
@@ -60,11 +62,12 @@ function Criteria({ skill, labels }) {
 }
 
 export default function Progress() {
-  const { attempts, studyDays, mocks = [], profile, lessons } = useAppState()
+  const { attempts, studyDays, mocks = [], teacherReviews, profile, lessons } = useAppState()
   const [filter, setFilter] = useState('all')
   const [showAll, setShowAll] = useState(false)
   const summary = useMemo(() => skillSummary(attempts), [attempts])
   const types = useMemo(() => typeAccuracy(attempts), [attempts])
+  const reviewed = useMemo(() => mocks.map((m) => applyReviews(m, teacherReviews)), [mocks, teacherReviews])
   const cal = useMemo(() => studyCalendar(studyDays, attempts), [studyDays, attempts])
   const latest = Object.fromEntries(SKILL_KEYS.map((k) => [k, summary[k].latest]))
   const overall = overallBand(latest)
@@ -100,7 +103,7 @@ export default function Progress() {
             <p className="text-sm text-slate-500 dark:text-slate-400">{overall != null ? 'Estimasi overall band' : 'Rata-rata sementara'}</p>
             <p className="text-lg font-semibold">{overall != null ? bandLabel(overall) : partial != null ? `${scored.length} dari 4 skill` : 'Belum ada data'}</p>
             <p className="text-sm">Target {target} · {getStreak()} hari beruntun</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Dari band terakhir tiap skill. Estimasi latihan, bukan skor resmi.</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Dari band terbaru tiap skill; nilai guru didahulukan. Estimasi latihan, bukan skor resmi.</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -112,6 +115,7 @@ export default function Progress() {
                 <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><Icon size={14} /> {label}</p>
                 <p className="text-2xl font-bold tabular-nums">{fmt(s.latest)}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">terbaik {fmt(s.best)} · {s.count} latihan</p>
+                {s.source && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400"><SourceBadge source={s.source} />{s.note && <span className="mt-0.5 block">{s.note}</span>}</p>}
                 <div className="mt-2 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${Math.min(100, ((s.latest ?? 0) / target) * 100)}%` }} /></div>
               </div>
             )
@@ -132,7 +136,7 @@ export default function Progress() {
           <Suspense fallback={<div className="h-64" />}><BandChart attempts={attempts} target={target} /></Suspense>
         </Section>
         <Section icon={Award} title="Overall band mock test">
-          <Suspense fallback={<div className="h-64" />}><MockChart mocks={mocks} target={target} /></Suspense>
+          <Suspense fallback={<div className="h-64" />}><MockChart mocks={reviewed} target={target} /></Suspense>
         </Section>
       </div>
 
@@ -180,7 +184,7 @@ export default function Progress() {
                     <td className="px-3 py-2">{SKILLS[a.skill]?.label ?? a.skill}</td>
                     <td className="px-3 py-2">{a.module}{a.mode === 'mock' && <span className="ml-1 badge bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">mock</span>}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{a.total ? `${a.score}/${a.total}` : '–'}</td>
-                    <td className="px-3 py-2 text-right font-semibold tabular-nums">{fmt(a.band)}</td>
+                    <td className="px-3 py-2 text-right font-semibold tabular-nums">{fmt(a.band)}{sourceOf(a) && <span className="block font-normal"><SourceBadge source={sourceOf(a)} /></span>}</td>
                   </tr>
                 ))}
               </tbody>

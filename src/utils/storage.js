@@ -45,7 +45,7 @@ const defaultState = () => ({
   mockSession: null,
   // Permintaan penilaian guru yang sudah dikirim: { [rid]: { topicId, words, sentAt } }
   reviewRequests: {},
-  // Penilaian guru yang sudah diterima: [{ rid, topicId, bands, overall, comments, reviewer, reviewedAt, savedAt }]
+  // Penilaian guru yang sudah diterima: [{ rid, ref, skill, topicId, bands, overall, comments, reviewer, reviewedAt, savedAt }]
   teacherReviews: [],
   // Sinkronisasi akun: kapan data terakhir berubah dan kapan terakhir direset (ISO)
   updatedAt: null,
@@ -138,17 +138,6 @@ export function addAttempt(attempt) {
     studyDays: withStudyDay(s),
   }))
   return entry
-}
-
-/** Band terbaru per skill (null bila belum ada latihan). */
-export function getLatestBands() {
-  const attempts = read().attempts
-  return Object.fromEntries(
-    SKILLS.map((skill) => {
-      const last = [...attempts].reverse().find((a) => a.skill === skill && typeof a.band === 'number')
-      return [skill, last ? last.band : null]
-    }),
-  )
 }
 
 /* ---------- Materi ---------- */
@@ -260,7 +249,7 @@ export const hasTeacherReview = (rid, reviewedAt) =>
   read().teacherReviews.some((r) => r.rid === rid && r.reviewedAt === reviewedAt)
 
 /**
- * Simpan penilaian guru (sekali saja per tautan) dan catat sebagai attempt Writing
+ * Simpan penilaian guru (sekali saja per tautan) dan catat sebagai attempt
  * agar ikut dihitung di Progress. Mengembalikan false bila sudah pernah disimpan.
  */
 export function saveTeacherReview(review, attempt) {

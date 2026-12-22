@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, Send, RotateCcw, Target, Lock, CheckCircle2, XCircle, AlertTriangle, Lightbulb, ChevronDown, ChevronUp, Award, Save, PencilLine } from 'lucide-react'
 import { WRITING_CRITERIA } from '../../data/schema'
 import { writingChecklists, grammarRules } from '../../data/writingTopics'
-import { analyzeWriting, resolveChecklist, estimateBands, wordCount } from '../../utils/writing'
+import { analyzeWriting, resolveChecklist, estimateBands, sentencesOf, wordCount, OFF_TOPIC_CAP } from '../../utils/writing'
 import { bandLabel } from '../../utils/scoring'
 import { addAttempt, getWritingEntry, saveWritingDraft, saveWritingSubmission } from '../../utils/storage'
 import LevelBadge from '../LevelBadge'
@@ -12,6 +12,9 @@ import { sessionKey, loadSession, saveSession, clearSession } from '../../utils/
 import WritingVisual from './WritingVisual'
 import TeacherRequest from '../review/TeacherRequest'
 import AiFeedbackPanel from './AiFeedbackPanel'
+import EvidenceItem from '../EvidenceItem'
+import SourceBadge from '../SourceBadge'
+import TopicMatchNotice from '../TopicMatchNotice'
 
 const TASK_LABEL = { task1: 'Task 1', task2: 'Task 2' }
 const MODULE_LABEL = { academic: 'Academic', general: 'General Training', both: 'Academic & General' }
@@ -113,7 +116,24 @@ export function AnalysisPanel({ analysis, text }) {
   )
 }
 
-function Checklist({ resolved, analysis, manual, onToggle, locked }) {
+/** Bagian contoh jawaban yang dipakai sebagai pembanding bukti. */
+function modelPart(topic, where = 'body') {
+  const ps = topic.modelAnswer?.paragraphs
+  if (!ps?.length) return null
+  const label = `Contoh jawaban band ${topic.modelAnswer.band}`
+  if (where === 'all') return { label, text: ps.join('\n\n') }
+  if (where === 'first') return { label: `${label} (pembuka)`, text: ps[0] }
+  const body = ps.slice(1, -1).length ? ps.slice(1, -1) : ps
+  return { label: `${label} (isi)`, text: body.reduce((a, b) => (b.length > a.length ? b : a)) }
+}
+
+const MAX_USES = 2 // satu kalimat paling banyak menjadi bukti untuk 2 poin
+
+function Checklist({ resolved, analysis, topic, text, manual, onChange, onCompare }) {
+  const sentences = useMemo(() => sentencesOf(text), [text])
+  const uses = {}
+  for (const v of Object.values(manual)) if (v) uses[v.id] = (uses[v.id] ?? 0) + 1
+  const units = sentences.map((s, i) => ({ id: i, text: s, used: (uses[i] ?? 0) >= MAX_USES }))
   return (
     <div className="space-y-3">
       {Object.entries(resolved).map(([crit, items]) => (
@@ -131,10 +151,7 @@ function Checklist({ resolved, analysis, manual, onToggle, locked }) {
                         {it.cap && !it.checked && <span className="ml-1 text-xs font-medium text-rose-700 dark:text-rose-300">(band kriteria maks. {it.cap})</span>}</span>
                     </div>
                   ) : (
-                    <label className="flex cursor-pointer items-start gap-2 text-sm">
-                      <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(manual[key])} disabled={locked} onChange={() => onToggle(key)} />
-                      <span>{it.text}{it.cap && !it.checked && <span className="ml-1 text-xs font-medium text-rose-700 dark:text-rose-300">(bila tidak, maks. {it.cap})</span>}</span>
-                    </label>
+                    <EvidenceItem item={it} units={units} unitName="kalimat" modelFor={() => modelPart(topic, it.model)} value={manual[key]} onChange={(v) => onChange(key, v)} onCompare={onCompare} />
                   )}
                 </li>
               )
@@ -146,23 +163,28 @@ function Checklist({ resolved, analysis, manual, onToggle, locked }) {
   )
 }
 
-export function Result({ bands, topic, text }) {
+export function Result({ bands, topic, text, review }) {
   const [showModel, setShowModel] = useState(true)
+  const shown = review ? { overall: review.overall, criteria: review.bands } : bands
   return (
     <div className="space-y-4">
       <div className="card space-y-3">
         <div className="flex flex-wrap items-center gap-4">
           <div className="grid h-20 w-20 place-items-center rounded-2xl bg-brand-600 text-white">
-            <div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{bands.overall.toFixed(1)}</p></div>
+            <div className="text-center"><Award size={18} className="mx-auto" /><p className="text-2xl font-bold">{shown.overall.toFixed(1)}</p></div>
           </div>
           <div>
-            <p className="text-lg font-semibold">Estimasi band {TASK_LABEL[topic.task]}: {bands.overall.toFixed(1)} · {bandLabel(bands.overall)}</p>
-            <p className="text-sm text-slate-600 dark:text-slate-300">Estimasi dari cek otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.</p>
+            <p className="text-lg font-semibold">Estimasi band {TASK_LABEL[topic.task]}: {shown.overall.toFixed(1)} · {bandLabel(shown.overall)}</p>
+            <p className="my-1"><SourceBadge source={review ? 'teacher' : 'self'} /></p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{review
+              ? <>Dinilai oleh {review.reviewer || 'guru'}, menggantikan penilaian mandiri ({bands.overall.toFixed(1)}). Bukan skor resmi IELTS.</>
+              : 'Estimasi dari cek otomatis + penilaian diri, bukan skor resmi IELTS. Batas atas estimasi ini 8.0.'}</p>
+            {!review && bands.offTopic && <p className="mt-1 text-sm font-medium text-rose-700 dark:text-rose-300">Jawaban tampaknya melenceng dari topik, jadi {WRITING_CRITERIA[Object.keys(bands.criteria)[0]].label} dibatasi band {OFF_TOPIC_CAP}.</p>}
             {wordCount(text) < topic.minWords * 0.5 && <p className="mt-1 text-sm font-medium text-rose-700 dark:text-rose-300">Jawaban kurang dari setengah batas minimum ({topic.minWords} kata), jadi semua kriteria dibatasi band 4.</p>}
           </div>
         </div>
         <div className="grid gap-2 sm:grid-cols-4">
-          {Object.entries(bands.criteria).map(([c, b]) => (
+          {Object.entries(shown.criteria).map(([c, b]) => (
             <div key={c} className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
               <p className="text-xs text-slate-500 dark:text-slate-400">{WRITING_CRITERIA[c].label}</p>
               <p className="text-xl font-bold tabular-nums">{b.toFixed(1)}</p>
@@ -201,6 +223,8 @@ export default function WritingEditor({ topic, onComplete }) {
   const [timeUp, setTimeUp] = useState(false)
   const [savedAt, setSavedAt] = useState(null)
   const [bands, setBands] = useState(null)
+  const [compared, setCompared] = useState(false) // contoh jawaban sudah dilihat: tulisan tidak boleh diedit lagi
+  const [attemptId, setAttemptId] = useState(null)
   const submittingRef = useRef(false)
   const startRef = useRef(0)
   useEffect(() => { startRef.current = Date.now() }, [])
@@ -235,21 +259,23 @@ export default function WritingEditor({ topic, onComplete }) {
     if (submittingRef.current || stage !== 'review') return
     submittingRef.current = true
     if (mockKey) clearSession(mockKey)
-    const result = estimateBands(resolved, { words: analysis.words, minWords: topic.minWords })
+    const topicStatus = analysis.topicMatch?.status
+    const result = { ...estimateBands(resolved, { words: analysis.words, minWords: topic.minWords, topicStatus }), offTopic: topicStatus === 'off' }
     setBands(result)
     saveWritingSubmission(topic.id, { text, bands: result })
-    addAttempt({
-      skill: 'writing', module: `${TASK_LABEL[topic.task]} · ${topic.title}`, testId: topic.id, mode: onComplete ? 'mock' : topic.task,
+    const { id } = addAttempt({
+      skill: 'writing', task: topic.task, module: `${TASK_LABEL[topic.task]} · ${topic.title}`, testId: topic.id, mode: onComplete ? 'mock' : topic.task,
       band: result.overall, criteria: result.criteria, words: analysis.words, durationSec: Math.round((Date.now() - startRef.current) / 1000),
     })
-    if (onComplete) return onComplete({ band: result.overall, criteria: result.criteria, words: analysis.words })
+    if (onComplete) return onComplete({ band: result.overall, criteria: result.criteria, words: analysis.words, attemptId: id, submission: { text, bands: result } })
+    setAttemptId(id)
     setStage('done')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const restart = () => {
     submittingRef.current = false
-    setManual({}); setBands(null); setTimeUp(false); setStage('write')
+    setManual({}); setCompared(false); setBands(null); setTimeUp(false); setStage('write')
   }
 
   const pct = Math.min(100, (words / topic.minWords) * 100)
@@ -273,7 +299,7 @@ export default function WritingEditor({ topic, onComplete }) {
         <>
           <Result bands={bands} topic={topic} text={text} />
           <AiFeedbackPanel topic={topic} text={text} words={wordCount(text)} />
-          <TeacherRequest topic={topic} text={text} selfBands={bands} />
+          <TeacherRequest skill="writing" topicId={topic.id} title={topic.title} text={text} selfBands={bands} refInfo={{ attemptId }} />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary" onClick={restart}><RotateCcw size={16} /> Perbaiki dan nilai ulang</button>
             <Link to="/writing" className="btn-ghost">Pilih topik lain</Link>
@@ -319,14 +345,14 @@ export default function WritingEditor({ topic, onComplete }) {
 
             {stage === 'review' && analysis && (
               <>
-                <div className="card"><p className="mb-3 font-semibold">1. Cek otomatis</p><AnalysisPanel analysis={analysis} text={text} /></div>
+                <div className="card space-y-3"><p className="font-semibold">1. Cek otomatis</p><TopicMatchNotice match={analysis.topicMatch} criterion={WRITING_CRITERIA[Object.keys(checklist)[0]].label} cap={OFF_TOPIC_CAP} /><AnalysisPanel analysis={analysis} text={text} /></div>
                 <div className="card">
                   <p className="mb-1 font-semibold">2. Penilaian diri (4 kriteria)</p>
-                  <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">Centang hanya yang benar-benar terpenuhi. Item bergembok dinilai otomatis.</p>
-                  <Checklist resolved={resolved} analysis={analysis} manual={manual} onToggle={(k) => setManual((m) => ({ ...m, [k]: !m[k] }))} />
+                  <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">Untuk setiap poin, pilih kalimat Anda sebagai bukti, bandingkan dengan contoh jawaban, lalu putuskan. Item bergembok dinilai otomatis. Setelah contoh jawaban dibuka, tulisan tidak bisa diedit sampai penilaian selesai.</p>
+                  <Checklist resolved={resolved} analysis={analysis} topic={topic} text={text} manual={manual} onChange={(k, v) => setManual((m) => ({ ...m, [k]: v }))} onCompare={() => setCompared(true)} />
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button type="button" className="btn-primary" onClick={submit}><Send size={16} /> Lihat estimasi band</button>
-                    {!timeUp && <button type="button" className="btn-ghost" onClick={() => setStage('write')}><PencilLine size={16} /> Kembali mengedit</button>}
+                    {!timeUp && !compared && <button type="button" className="btn-ghost" onClick={() => { setManual({}); setStage('write') }}><PencilLine size={16} /> Kembali mengedit</button>}
                   </div>
                 </div>
               </>

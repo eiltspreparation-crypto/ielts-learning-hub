@@ -3,6 +3,10 @@
  * Semua hasil adalah ESTIMASI untuk latihan, bukan skor resmi IELTS.
  */
 import { roundBand } from './scoring.js'
+import { matchWriting } from './topicMatch.js'
+
+/** Band maksimal kriteria pertama (TA/TR) bila jawaban melenceng dari topik. */
+export const OFF_TOPIC_CAP = 4
 
 /** Jumlah kata seperti hitungan IELTS: angka dihitung sebagai kata, tanda baca tidak. */
 export const wordCount = (text) => (String(text).match(/[A-Za-z0-9\u00C0-\u024F£$€][\w'’%£$€.,:-]*/g) || []).length
@@ -86,8 +90,12 @@ export function analyzeWriting(text, topic, rules) {
     grammar: { ok: grammar.length <= grammarLimit, detail: `${grammar.length} temuan (batas ${grammarLimit})` },
     letterTone: tone ? { ok: tone.ok, detail: tone.ok ? 'Salam & penutup sesuai' : tone.issues[0] } : { ok: true, detail: '' },
   }
-  return { words, paragraphs: paragraphs.length, sentences, linkers, grammar, tone, auto }
+  return { words, paragraphs: paragraphs.length, sentences, linkers, grammar, tone, auto, topicMatch: matchWriting(text, topic) }
 }
+
+/** Kalimat yang bisa dipilih sebagai bukti (minimal 4 kata). */
+export const sentencesOf = (text) =>
+  paragraphsOf(text).flatMap((p) => p.replace(/\s+/g, ' ').match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*/g) ?? []).map((s) => s.trim()).filter((s) => wordCount(s) >= 4)
 
 /** Status centang semua item: auto dari analisis, manual dari pilihan pengguna. */
 export function resolveChecklist(checklist, analysis, manual) {
@@ -103,14 +111,16 @@ export function resolveChecklist(checklist, analysis, manual) {
  * Estimasi band per kriteria: 4 + 4 × (item terpenuhi / total item), dibulatkan ke 0.5, maks 8.
  * Bila item ber-"cap" tidak terpenuhi, band kriteria dibatasi pada nilai cap (mis. 5).
  * Teks sangat pendek (< 50% batas kata) dibatasi band 4 untuk semua kriteria.
+ * Jawaban yang melenceng dari topik (topicStatus 'off') membatasi kriteria pertama.
  */
-export function estimateBands(resolved, { words, minWords }) {
+export function estimateBands(resolved, { words, minWords, topicStatus }) {
   const criteria = {}
-  for (const [crit, items] of Object.entries(resolved)) {
+  for (const [i, [crit, items]] of Object.entries(resolved).entries()) {
     const ratio = items.filter((i) => i.checked).length / items.length
     let band = Math.min(8, roundBand(4 + 4 * ratio))
     for (const it of items) if (it.cap && !it.checked) band = Math.min(band, it.cap)
     if (words < minWords * 0.5) band = Math.min(band, 4)
+    if (i === 0 && topicStatus === 'off') band = Math.min(band, OFF_TOPIC_CAP)
     criteria[crit] = band
   }
   const values = Object.values(criteria)

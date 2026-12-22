@@ -1,76 +1,78 @@
 /**
  * Checklist self-assessment per kriteria (4 kriteria publik IELTS Writing).
  * auto: item dicentang/dikunci otomatis dari analisis teks.
+ * Item tanpa auto harus disertai bukti: pengguna memilih kalimat, lalu membandingkannya dengan contoh.
+ * hint: petunjuk memilih bukti. model: bagian contoh pembanding (first | body | all; bawaan body).
  * cap: bila item ini TIDAK terpenuhi, band kriteria dibatasi maksimal nilai ini.
  */
 export const writingChecklists = {
   task1_academic: {
     TA: [
       { id: 'overview', text: 'Ada overview (Overall, …) tanpa angka detail', auto: 'overview', cap: 5 },
-      { id: 'key', text: 'Fitur utama dipilih, bukan semua angka disebut' },
+      { id: 'key', text: 'Fitur utama dipilih, bukan semua angka disebut', hint: 'Pilih kalimat yang menyebut fitur utama', model: 'body' },
       { id: 'compare', text: 'Perbandingan dibuat bila relevan' },
       { id: 'words', text: 'Minimal 150 kata', auto: 'words', cap: 5 },
     ],
     CC: [
       { id: 'paras', text: 'Paragraf jelas (intro, overview, 2 body)', auto: 'paragraphs' },
-      { id: 'group', text: 'Data dikelompokkan secara logis' },
+      { id: 'group', text: 'Data dikelompokkan secara logis', hint: 'Pilih kalimat yang mengelompokkan beberapa data sekaligus', model: 'body' },
       { id: 'link', text: 'Linking bervariasi dan tepat', auto: 'linking' },
     ],
     LR: [
       { id: 'trend', text: 'Bahasa tren/perbandingan bervariasi (rise, decline, peak, twice as…)' },
-      { id: 'para', text: 'Judul grafik diparafrase di intro' },
-      { id: 'spell', text: 'Ejaan sudah dicek' },
+      { id: 'para', text: 'Judul grafik diparafrase di intro', hint: 'Pilih kalimat intro Anda', model: 'first' },
+      { id: 'spell', text: 'Ejaan sudah dicek', hint: 'Pilih kalimat yang ejaannya paling Anda ragukan, lalu periksa kata per kata' },
     ],
     GRA: [
-      { id: 'mix', text: 'Campuran kalimat sederhana dan kompleks' },
+      { id: 'mix', text: 'Campuran kalimat sederhana dan kompleks', hint: 'Pilih satu kalimat kompleks', model: 'body' },
       { id: 'tense', text: 'Tenses sesuai waktu data' },
       { id: 'errors', text: 'Sedikit kesalahan grammar (artikel, plural, verb -s)', auto: 'grammar' },
     ],
   },
   task1_general: {
     TA: [
-      { id: 'purpose', text: 'Tujuan surat jelas di paragraf pertama' },
-      { id: 'bullets', text: 'Ketiga bullet point dibahas', cap: 5 },
+      { id: 'purpose', text: 'Tujuan surat jelas di paragraf pertama', hint: 'Pilih kalimat yang menyebut tujuan surat', model: 'first' },
+      { id: 'bullets', text: 'Ketiga bullet point dibahas', cap: 5, hint: 'Pilih kalimat yang membahas bullet point terakhir', model: 'all' },
       { id: 'tone', text: 'Nada dan salam/penutup sesuai (formal, semi-formal, informal)', auto: 'letterTone' },
       { id: 'words', text: 'Minimal 150 kata', auto: 'words', cap: 5 },
     ],
     CC: [
       { id: 'paras', text: 'Satu paragraf per bullet point', auto: 'paragraphs' },
-      { id: 'open', text: 'Pembuka dan penutup sesuai nada' },
+      { id: 'open', text: 'Pembuka dan penutup sesuai nada', hint: 'Pilih kalimat pembuka atau penutup', model: 'all' },
       { id: 'link', text: 'Linking bervariasi dan tepat', auto: 'linking' },
     ],
     LR: [
       { id: 'phrases', text: 'Ungkapan surat tepat (I am writing to…, I look forward to…)' },
-      { id: 'range', text: 'Kosakata cukup bervariasi, tidak mengulang kata yang sama' },
-      { id: 'spell', text: 'Ejaan sudah dicek' },
+      { id: 'range', text: 'Kosakata cukup bervariasi, tidak mengulang kata yang sama', hint: 'Pilih kalimat dengan pilihan kata terbaik' },
+      { id: 'spell', text: 'Ejaan sudah dicek', hint: 'Pilih kalimat yang ejaannya paling Anda ragukan, lalu periksa kata per kata' },
     ],
     GRA: [
-      { id: 'polite', text: 'Kalimat permintaan sopan (Could you…, I would be grateful if…)' },
+      { id: 'polite', text: 'Kalimat permintaan sopan (Could you…, I would be grateful if…)', hint: 'Pilih kalimat permintaan Anda', model: 'all' },
       { id: 'tense', text: 'Tenses akurat' },
       { id: 'errors', text: 'Sedikit kesalahan grammar', auto: 'grammar' },
     ],
   },
   task2: {
     TR: [
-      { id: 'all', text: 'Semua bagian pertanyaan dijawab', cap: 5 },
-      { id: 'position', text: 'Posisi jelas dari intro sampai kesimpulan' },
-      { id: 'develop', text: 'Ide dikembangkan dengan alasan dan contoh' },
+      { id: 'all', text: 'Semua bagian pertanyaan dijawab', cap: 5, hint: 'Pilih kalimat yang menjawab bagian terakhir pertanyaan', model: 'all' },
+      { id: 'position', text: 'Posisi jelas dari intro sampai kesimpulan', hint: 'Pilih kalimat yang menyatakan posisi Anda', model: 'first' },
+      { id: 'develop', text: 'Ide dikembangkan dengan alasan dan contoh', hint: 'Pilih kalimat yang memberi alasan atau contoh', model: 'body' },
       { id: 'words', text: 'Minimal 250 kata', auto: 'words', cap: 5 },
     ],
     CC: [
       { id: 'paras', text: 'Satu ide utama per paragraf (4–5 paragraf)', auto: 'paragraphs' },
-      { id: 'topic', text: 'Topic sentence di setiap body' },
+      { id: 'topic', text: 'Topic sentence di setiap body', hint: 'Pilih satu topic sentence', model: 'body' },
       { id: 'link', text: 'Linking alami dan bervariasi', auto: 'linking' },
     ],
     LR: [
       { id: 'topicvocab', text: 'Kosakata topik tepat' },
       { id: 'colloc', text: 'Kolokasi alami' },
-      { id: 'repeat', text: 'Tidak mengulang kata kunci soal terus-menerus' },
+      { id: 'repeat', text: 'Tidak mengulang kata kunci soal terus-menerus', hint: 'Pilih kalimat yang mengganti kata kunci soal dengan sinonim' },
     ],
     GRA: [
       { id: 'complex', text: 'Kalimat kompleks bervariasi (although, which, if…)' },
       { id: 'errors', text: 'Sedikit kesalahan grammar', auto: 'grammar' },
-      { id: 'punct', text: 'Tanda baca benar' },
+      { id: 'punct', text: 'Tanda baca benar', hint: 'Pilih kalimat terpanjang, lalu periksa koma dan titiknya' },
     ],
   },
 }

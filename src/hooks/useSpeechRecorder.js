@@ -10,7 +10,7 @@ export const recorderSupport = () => ({
 /**
  * Perekam jawaban Speaking: MediaRecorder (audio, hanya di memori) + Web Speech API (transkrip).
  * Keduanya opsional: tanpa mikrofon tetap bisa berlatih dengan timer; tanpa STT tetap ada rekaman.
- * stop() mengembalikan { blobUrl, durationSec, transcript, confidences, longPauses, stt }.
+ * stop() mengembalikan { blob, blobUrl, durationSec, transcript, confidences, longPauses, stt }.
  */
 export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
   const [status, setStatus] = useState('idle') // idle | recording
@@ -96,9 +96,10 @@ export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
     try { s.rec?.stop() } catch { /* sudah berhenti */ }
     const finish = () => {
       s.stream?.getTracks().forEach((t) => t.stop())
-      const blobUrl = s.chunks.length ? URL.createObjectURL(new Blob(s.chunks, { type: s.media?.mimeType || 'audio/webm' })) : null
+      const blob = s.chunks.length ? new Blob(s.chunks, { type: s.media?.mimeType || 'audio/webm' }) : null
+      const blobUrl = blob && URL.createObjectURL(blob)
       setStatus('idle')
-      resolve({ blobUrl, durationSec, transcript: s.finals.join(' '), confidences: s.confidences, longPauses: s.longPauses, stt: s.sttOk, sttError: s.sttError ?? null })
+      resolve({ blob, blobUrl, durationSec, transcript: s.finals.join(' '), confidences: s.confidences, longPauses: s.longPauses, stt: s.sttOk, sttError: s.sttError ?? null })
     }
     // beri waktu hasil akhir STT dan potongan audio terakhir masuk
     setTimeout(() => {
