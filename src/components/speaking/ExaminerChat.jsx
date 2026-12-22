@@ -16,6 +16,7 @@ import { saveSettings } from '../../utils/storage'
 import { formatTime } from '../../utils/timer'
 import ApiKeyGuideLink from '../settings/ApiKeyGuideLink'
 import MicCheck, { LevelBar } from './MicLevel'
+import ExaminerAvatar, { AvatarToggle } from './ExaminerAvatar'
 import VoicePicker from './VoicePicker'
 
 const MAX_SEC = speakingConfig.part3.maxSec
@@ -176,7 +177,14 @@ export default function ExaminerChat({ item }) {
 
       {stage !== 'intro' && (
         <div className="card space-y-4">
-          <p className="text-sm text-slate-500 dark:text-slate-400">{item.theme} · jawaban {Math.min(answered + (stage === 'done' ? 0 : 1), MAX_REPLIES)} dari {MAX_REPLIES}</p>
+          {/* Menempel di atas agar avatar tetap terlihat saat percakapan memanjang */}
+          <div className={`flex items-center gap-3 ${settings.examinerAvatar ? 'sticky top-16 z-10 -mx-5 border-b border-slate-200 bg-white px-5 py-2 dark:border-slate-800 dark:bg-slate-900' : ''}`}>
+            <ExaminerAvatar listening={recording || sending} className="w-36 sm:w-52" />
+            <div className="min-w-0 space-y-1">
+              <p className="text-sm text-slate-500 dark:text-slate-400">{item.theme} · jawaban {Math.min(answered + (stage === 'done' ? 0 : 1), MAX_REPLIES)} dari {MAX_REPLIES}</p>
+              <AvatarToggle />
+            </div>
+          </div>
           <ol className="space-y-3" aria-live="polite">
             {messages.map((m, i) => (
               <li key={i} className={`max-w-[85%] rounded-2xl p-3 text-sm ${m.who === 'examiner' ? 'bg-slate-100 dark:bg-slate-800' : 'ml-auto bg-brand-50 dark:bg-brand-500/15'}`}>

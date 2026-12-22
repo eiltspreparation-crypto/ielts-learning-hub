@@ -133,6 +133,9 @@ Audio yang pernah diputar tersimpan untuk offline; bila belum ada, aplikasi mema
 Percakapan dengan penguji AI (Speaking) memakai Gemini, 1 percakapan sehari per akun (`src/utils/aiChat.js`, `aiChatUsage` di `firestore.rules`).
 Tanggapannya dibacakan suara browser; di Pengaturan pengguna bisa mengunduh Kokoro (sekitar 92 MB, dari Hugging Face) agar suaranya sama dengan penguji.
 
+Avatar penguji (`src/components/speaking/ExaminerAvatar.jsx`) hanya tampil di Speaking dan bisa disembunyikan. Tokohnya rekaan dan digambar dengan SVG.
+Gerak mulutnya (`src/utils/lipSync.js`) mengikuti bunyi audio Kokoro; untuk suara browser, ditebak dari teks karena bunyinya tidak bisa dibaca.
+
 Setelah mengubah atau menambah soal Speaking atau kosakata, jalankan `scripts/generate-tts.py` (petunjuk ada di file itu).
 Hanya audio yang teksnya baru yang dibuat. `npm test` gagal bila ada audio yang belum dibuat.
 

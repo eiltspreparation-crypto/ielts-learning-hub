@@ -807,4 +807,19 @@ console.log('✓ Uji AI lanjutan lulus (prompt Speaking, kuota bersama, batas us
   assert.equal(used, CHAT_DAILY_LIMIT); await assert.rejects(ask(true), /percakapan hari ini/);
   assert.deepEqual(splitSentences("That's true. Why do you say so? Hmm"), ["That's true.", 'Why do you say so?', 'Hmm']);
 }
+{
+  const { CLOSED, letterShape, mouthAt, mouthTrack, textMouth } = await import('../src/utils/lipSync.js');
+  for (const c of 'mbpMBP ,.') assert.deepEqual(letterShape(c), CLOSED, `bibir tertutup untuk "${c}"`);
+  assert.ok(letterShape('a')[0] > letterShape('t')[0] && letterShape('o')[1] < 0 && letterShape('e')[1] > 0);
+  const speech = { text: 'go home', pos: null, limit: null };
+  assert.deepEqual(textMouth(speech, 1), CLOSED, 'mulut diam sebelum suara mulai');
+  Object.assign(speech, { pos: 0, limit: 2 }); textMouth(speech, 5); assert.equal(speech.pos, 2, 'tidak mendahului kata yang diucapkan');
+  // 0,5 detik hening, nada rendah (membulat), nada berisi 2300 Hz (melebar), lalu hening
+  const rate = 24000, tone = (t, hi) => 0.3 * Math.sin(2 * Math.PI * 400 * t) + hi * Math.sin(2 * Math.PI * 2300 * t);
+  const track = mouthTrack(Float32Array.from({ length: rate * 2 }, (_, i) => { const t = i / rate; return t < 0.5 || t >= 1.5 ? 0 : tone(t, t < 1 ? 0.005 : 0.15); }), rate);
+  assert.deepEqual(mouthAt(track, 0.2), CLOSED); assert.deepEqual(mouthAt(track, 99), CLOSED);
+  assert.ok(mouthAt(track, 0.75)[0] > 0.5 && mouthAt(track, 1.25)[1] > mouthAt(track, 0.75)[1]);
+  assert.ok(mouthTrack(new Float32Array(rate)).every((m) => m === CLOSED), 'audio hening');
+}
+console.log('✓ Uji gerak mulut avatar lulus');
 console.log('✓ Uji percakapan penguji AI lulus (prompt, jatah terpisah, batas sama dengan aturan Firestore)');

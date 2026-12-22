@@ -1,6 +1,7 @@
 import { useAppState } from '../../hooks/useAppState'
 import { saveSettings } from '../../utils/storage'
 import { TTS_VOICES, validVoice } from '../../utils/tts'
+import { AvatarToggle } from './ExaminerAvatar'
 
 export default function VoicePicker() {
   const { settings } = useAppState()
@@ -13,6 +14,7 @@ export default function VoicePicker() {
           <input type="radio" name="examinerVoice" className="accent-brand-600" checked={current === id} onChange={() => saveSettings({ examinerVoice: id })} /> {v.label}
         </label>
       ))}
+      <AvatarToggle />
     </fieldset>
   )
 }
