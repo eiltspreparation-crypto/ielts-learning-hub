@@ -19,6 +19,8 @@ import { assignVoices, voiceGender, voiceQuality, hasNaturalVoice } from '../src
 import { mergeRanges, segmentText } from '../src/utils/highlight.js';
 import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
 import { mergeStates, hasProgress } from '../src/utils/sync.js';
+import { ttsTexts } from '../scripts/tts-texts.mjs';
+import { TTS_VOICES } from '../src/utils/tts.js';
 import { defaultState } from '../src/utils/storage.js';
 import { encodeShare, decodeShare, validateRequest, validateReview, shortHash } from '../src/utils/share.js';
 import { checkAnswer, numberFromWords, scoreTest, flattenTest, rawToBand, overallBand, withinWordLimit } from '../src/utils/scoring.js';
@@ -250,6 +252,12 @@ for (const m of mockTests) {
   for (const t of turns) if (!t.prompt || !t.say || !t.sample) fail(`${t.id}: pertanyaan atau contoh jawaban kosong`);
   if (bank.part2[0].cueCard.bullets.length !== 3 || !bank.part2[0].cueCard.explain.startsWith('and explain')) fail(`${d.speaking.id}: cue card harus 3 poin + explain`);
 }
+
+// Suara AI: setiap pertanyaan, cue card dan kosakata punya audio untuk semua suara, tanpa file sisa
+const tts = new Set(ttsTexts().map((t) => t.path));
+const noAudio = [...tts].filter((p) => !pub(p));
+if (noAudio.length) fail(`${noAudio.length} audio suara AI belum ada; jalankan scripts/generate-tts.py`);
+for (const v of Object.keys(TTS_VOICES)) for (const f of readdirSync(new URL(`../public/audio/tts/${v}/`, import.meta.url))) if (!tts.has(`audio/tts/${v}/${f}`)) fail(`audio/tts/${v}/${f} tidak dipakai`);
 
 // Vocabulary
 const wordIds = new Set(vocabulary.map((v) => v.id));

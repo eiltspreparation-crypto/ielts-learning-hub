@@ -6,8 +6,10 @@ import { speakingConfig, speakingTopics, speakingChecklist, part3Frame } from '.
 import { grammarRules } from '../../data/writingTopics'
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, missingText, fillTranscripts, OFF_TOPIC_CAP } from '../../utils/speaking'
 import { bandLabel } from '../../utils/scoring'
-import { addAttempt } from '../../utils/storage'
-import { speak, canSpeak } from '../../utils/speech'
+import { addAttempt, getSettings, saveSettings } from '../../utils/storage'
+import { speak, say, stopSpeaking, canSpeak } from '../../utils/speech'
+import { TTS_VOICES, DEFAULT_EXAMINER, spokenCard } from '../../utils/tts'
+import { useAppState } from '../../hooks/useAppState'
 import { formatTime } from '../../utils/timer'
 import { useSpeechRecorder, sttReason } from '../../hooks/useSpeechRecorder'
 import LevelBadge from '../LevelBadge'
@@ -26,6 +28,29 @@ const KIND_LABEL = { part1: 'Part 1', part2: 'Part 2', part3: 'Part 3', test: 'T
 function SayButton({ text, label = 'Dengarkan' }) {
   if (!canSpeak()) return null
   return <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => speak(text)}><Volume2 size={14} /> {label}</button>
+}
+
+const examinerVoice = () => { const v = getSettings().examinerVoice; return TTS_VOICES[v] ? v : DEFAULT_EXAMINER }
+const askAs = (text, opts) => say(text, examinerVoice(), opts)
+
+/** Tombol yang memutar suara penguji (audio AI). */
+function ExaminerButton({ text, label }) {
+  return <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => askAs(text)}><Volume2 size={14} /> {label}</button>
+}
+
+function VoicePicker() {
+  const { settings } = useAppState()
+  const current = TTS_VOICES[settings.examinerVoice] ? settings.examinerVoice : DEFAULT_EXAMINER
+  return (
+    <fieldset className="flex flex-wrap items-center gap-2 text-sm">
+      <legend className="mb-1 font-medium">Suara penguji</legend>
+      {Object.entries(TTS_VOICES).map(([id, v]) => (
+        <label key={id} className="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700">
+          <input type="radio" name="examinerVoice" className="accent-brand-600" checked={current === id} onChange={() => saveSettings({ examinerVoice: id })} /> {v.label}
+        </label>
+      ))}
+    </fieldset>
+  )
 }
 
 function CueCard({ card }) {
@@ -53,7 +78,7 @@ function TurnView({ turn, index, total, onDone, autoStart }) {
   const begin = async () => {
     stoppingRef.current = false
     phaseRef.current = 'recording'
-    if (canSpeak()) window.speechSynthesis.cancel() // suara examiner jangan ikut terekam
+    stopSpeaking() // suara examiner jangan ikut terekam
     setPhase('recording')
     await rec.start()
   }
@@ -67,10 +92,8 @@ function TurnView({ turn, index, total, onDone, autoStart }) {
   // Examiner membacakan pertanyaan; dalam tes, rekaman mulai otomatis setelah pertanyaan selesai dibacakan
   useEffect(() => {
     const auto = () => { if (autoStart && phaseRef.current === 'ready') begin() }
-    if (!speak(turn.say, 'en-GB', { onEnd: () => setTimeout(auto, 300) }) && autoStart) {
-      const id = setTimeout(auto, 1500)
-      return () => clearTimeout(id)
-    }
+    askAs(turn.say, { onEnd: () => setTimeout(auto, 300) })
+    return stopSpeaking
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // hitung mundur persiapan Part 2 lalu mulai merekam
@@ -92,7 +115,10 @@ function TurnView({ turn, index, total, onDone, autoStart }) {
     <div className="card space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="badge bg-brand-600 text-white">Part {turn.part} · {index + 1}/{total}</span>
-        <SayButton text={turn.say} label="Ulangi pertanyaan" />
+        {phase !== 'recording' && <div className="flex flex-wrap gap-1">
+          <ExaminerButton text={turn.say} label="Ulangi pertanyaan" />
+          {turn.cueCard && <ExaminerButton text={spokenCard(turn.cueCard)} label="Bacakan cue card" />}
+        </div>}
       </div>
       {turn.cueCard ? <CueCard card={turn.cueCard} /> : <p className="text-lg font-semibold">{turn.prompt}</p>}
       {turn.part === 3 && <p className="text-xs text-slate-500 dark:text-slate-400">Kerangka: {part3Frame.join(' → ')}</p>}
@@ -318,7 +344,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
   const urlsRef = useRef([])
   const rec = useSpeechRecorder()
 
-  useEffect(() => () => { urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); if (canSpeak()) window.speechSynthesis.cancel() }, [])
+  useEffect(() => () => { urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); stopSpeaking() }, [])
 
   const onTurnDone = (res) => {
     if (res.blobUrl) urlsRef.current.push(res.blobUrl)
@@ -365,7 +391,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
 
       {stage === 'intro' && (
         <div className="card space-y-3">
-          <p className="text-sm">{turns.length} pertanyaan. Examiner membacakan setiap pertanyaan (suara browser), lalu Anda menjawab dan rekaman berhenti otomatis di batas waktu{kind === 'part2' || kind === 'test' ? '; Part 2 diawali 1 menit persiapan' : ''}.</p>
+          <p className="text-sm">{turns.length} pertanyaan. Examiner membacakan setiap pertanyaan dengan suara AI, lalu Anda menjawab dan rekaman berhenti otomatis di batas waktu{kind === 'part2' || kind === 'test' ? '; Part 2 diawali 1 menit persiapan' : ''}.</p>
           <ul className="list-disc space-y-0.5 pl-6 text-sm text-slate-600 dark:text-slate-300">
             <li>Rekaman hanya disimpan di memori browser dan hilang saat halaman ditutup. Rekaman baru dikirim ke Google Gemini bila Anda memilih penilaian AI dari rekaman dan menyetujuinya.</li>
             {rec.support.stt && !rec.support.sttWhileRecording
@@ -373,6 +399,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
               : <li>Transkrip dibuat oleh fitur pengenalan suara bawaan browser{rec.support.stt ? ' (di Chrome diproses oleh server Google)' : ''}.</li>}
             {!rec.support.stt && <li className="text-amber-700 dark:text-amber-300">Browser ini tidak mendukung transkrip otomatis. Coba Chrome atau Edge untuk metrik kecepatan bicara, filler dan kosakata.</li>}
           </ul>
+          <VoicePicker />
           <MicCheck />
           <button type="button" className="btn-primary" onClick={() => setStage('turns')}>Mulai</button>
         </div>

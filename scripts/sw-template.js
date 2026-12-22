@@ -1,6 +1,8 @@
 /* Service worker IELTS Learning Hub (dibuat otomatis saat build, jangan diedit di dist/). */
 const CACHE = 'ielts-hub-__VERSION__'
 const PRECACHE = __PRECACHE__
+// Suara AI: nama file = hash teksnya, jadi isinya tidak pernah berubah dan tetap disimpan antar rilis
+const TTS_CACHE = 'ielts-tts-v1'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()))
@@ -19,7 +21,15 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
-  // Audio (MP3) tidak di-cache: file besar dan diminta dengan Range. Saat offline, aplikasi memakai suara browser.
+  // Suara AI (penguji dan kosakata) kecil: disimpan saat pertama kali diputar agar bisa dipakai offline
+  if (url.pathname.includes('/audio/tts/')) {
+    event.respondWith(caches.open(TTS_CACHE).then((c) => c.match(request, { ignoreVary: true }).then((hit) => hit || fetch(request).then((res) => {
+      if (res.status === 200 && (res.headers.get('content-type') || '').startsWith('audio')) c.put(request, res.clone())
+      return res
+    }))))
+    return
+  }
+  // Audio (MP3) lain tidak di-cache: file besar dan diminta dengan Range. Saat offline, aplikasi memakai suara browser.
   if (url.pathname.includes('/audio/')) return
 
   // Halaman: jaringan dulu (agar rilis baru cepat terpakai), cadangan dari cache saat offline

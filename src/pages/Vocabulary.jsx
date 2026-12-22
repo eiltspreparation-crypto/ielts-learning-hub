@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Search, Volume2, Check, RotateCcw, Layers, List,
 import { vocabSets, vocabulary, vocabExercises } from '../data/vocabulary'
 import { useAppState } from '../hooks/useAppState'
 import { saveLessonResult, setWordKnown } from '../utils/storage'
-import { speak, canSpeak } from '../utils/speech'
+import { say } from '../utils/speech'
+import { spokenWord } from '../utils/tts'
 import LevelBadge from '../components/LevelBadge'
 import ExerciseRunner from '../components/exercise/ExerciseRunner'
 
@@ -15,13 +16,15 @@ const CATEGORY_LABEL = {
   synonym: 'Synonyms & Paraphrasing', collocation: 'Collocations', phrasal_verb: 'Phrasal Verbs',
 }
 
-function SpeakButton({ text }) {
-  if (!canSpeak()) return null
-  return (
-    <button type="button" className="btn-ghost p-1.5" onClick={(e) => { e.stopPropagation(); speak(text) }} aria-label={`Dengarkan ${text}`} title="Dengarkan pelafalan">
-      <Volume2 size={16} />
+const ACCENTS = [{ voice: 'isabella', code: 'UK', name: 'British' }, { voice: 'michael', code: 'US', name: 'Amerika' }]
+
+function SpeakButtons({ word }) {
+  const text = spokenWord(word)
+  return ACCENTS.map(({ voice, code, name }) => (
+    <button key={voice} type="button" className="btn-ghost gap-1 p-1.5 text-xs" onClick={() => say(text, voice)} aria-label={`Dengarkan ${text}, aksen ${name}`} title={`Dengarkan pelafalan ${name}`}>
+      <Volume2 size={16} /> {code}
     </button>
-  )
+  ))
 }
 
 function WordCard({ w, known }) {
@@ -32,7 +35,7 @@ function WordCard({ w, known }) {
           <p className="font-semibold">{w.word} <span className="text-xs font-normal italic text-slate-500 dark:text-slate-400">{w.pos}</span></p>
           <p className="text-sm text-slate-700 dark:text-slate-200">{w.meaningId}</p>
         </div>
-        <SpeakButton text={w.word.replace(/\s*\(.*\)/, '')} />
+        <SpeakButtons word={w.word} />
         <button type="button" onClick={() => setWordKnown(w.id, !known)} aria-pressed={known}
           className={`btn p-1.5 ${known ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'border border-slate-200 text-slate-400 dark:border-slate-700'}`}
           title={known ? 'Sudah hafal' : 'Tandai sudah hafal'}>
@@ -101,8 +104,8 @@ function Flashcards({ words, vocab }) {
               </span>
             )}
           </button>
-          <div className="flex items-center justify-center gap-2">
-            <SpeakButton text={card.word.replace(/\s*\(.*\)/, '')} />
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <SpeakButtons word={card.word} />
             <button type="button" className="btn border border-slate-300 dark:border-slate-700" onClick={() => answer(false)}><X size={16} /> Belum hafal</button>
             <button type="button" className="btn-primary" onClick={() => answer(true)}><Check size={16} /> Sudah hafal</button>
           </div>

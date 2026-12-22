@@ -7,7 +7,7 @@ import LevelBadge from '../components/LevelBadge'
 import LessonPage from '../components/LessonPage'
 import SpeakingRunner from '../components/speaking/SpeakingRunner'
 
-const INTRO = 'Latihan Speaking dengan examiner virtual: pertanyaan dibacakan oleh suara browser, jawaban Anda direkam dan ditranskrip otomatis. Setelah itu Anda mendapat metrik kelancaran dan kosakata, menilai diri dengan 4 kriteria, lalu membandingkan dengan contoh jawaban band 7.'
+const INTRO = 'Latihan Speaking dengan examiner virtual: pertanyaan dibacakan oleh suara AI, jawaban Anda direkam dan ditranskrip otomatis. Setelah itu Anda mendapat metrik kelancaran dan kosakata, menilai diri dengan 4 kriteria, lalu membandingkan dengan contoh jawaban band 7.'
 const OBJECTIVES = [
   'Mengenal format Part 1, 2 dan 3 beserta batas waktunya',
   'Menjawab dengan panjang yang tepat dan ide yang tersambung',
