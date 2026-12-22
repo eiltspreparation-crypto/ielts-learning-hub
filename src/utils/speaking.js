@@ -3,6 +3,7 @@
  * Semua hasil adalah ESTIMASI untuk latihan, bukan skor resmi IELTS.
  */
 import { roundBand } from './scoring.js'
+import { SPEAKING_CRITERIA } from '../data/schema.js'
 import { LINKERS, checkGrammar } from './writing.js'
 import { matchSpeaking } from './topicMatch.js'
 
@@ -115,15 +116,25 @@ export function resolveSpeakingChecklist(checklist, analysis, manual) {
   )
 }
 
-/** Estimasi band: 4 + 4 × (item terpenuhi / total), dibulatkan ke 0.5, maks 8; dibatasi cap bila item cap gagal atau topik melenceng. */
+/**
+ * Estimasi band: 4 + 4 × (item terpenuhi / total), dibulatkan ke 0.5, maks 8; dibatasi cap bila item cap gagal atau topik melenceng.
+ * Kriteria tanpa bukti sama sekali tidak diberi nilai (masuk `missing`). Durasi saja bukan bukti kemampuan.
+ * overall null bila FC, LR atau GRA belum punya bukti; Pronunciation boleh kosong, seperti pada penilaian guru.
+ */
 export function estimateSpeakingBands(resolved, { topicStatus } = {}) {
   const criteria = {}
+  const missing = []
   for (const [crit, items] of Object.entries(resolved)) {
+    if (!items.some((i) => (i.isAuto ? i.auto !== 'length' : i.checked))) { missing.push(crit); continue }
     let band = Math.min(8, roundBand(4 + (4 * items.filter((i) => i.checked).length) / items.length))
     for (const it of items) if (it.cap && !it.checked) band = Math.min(band, it.cap)
     if (crit === 'FC' && topicStatus === 'off') band = Math.min(band, OFF_TOPIC_CAP)
     criteria[crit] = band
   }
   const values = Object.values(criteria)
-  return { criteria, overall: roundBand(values.reduce((a, b) => a + b, 0) / values.length) }
+  const scored = missing.every((c) => c === 'P')
+  return { criteria, missing, overall: scored ? roundBand(values.reduce((a, b) => a + b, 0) / values.length) : null }
 }
+
+/** Nama kriteria yang belum punya bukti, dipisah koma. */
+export const missingText = (missing) => missing.map((c) => SPEAKING_CRITERIA[c].label).join(', ')

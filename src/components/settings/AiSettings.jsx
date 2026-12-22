@@ -59,6 +59,10 @@ export default function AiSettings() {
           <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(ai.adult)} onChange={(e) => setAi({ adult: e.target.checked })} />
           Saya berusia 18 tahun ke atas dan setuju jawaban saya dikirim ke Google Gemini saat saya memintanya (syarat dari Google).
         </label>
+        <label className="mt-2 flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={Boolean(ai.audio)} onChange={(e) => setAi({ audio: e.target.checked })} />
+          Saya juga setuju rekaman suara Speaking dikirim ke Google Gemini bila saya memilih penilaian dari rekaman.
+        </label>
       </div>
 
       <fieldset className="grid gap-2 sm:grid-cols-2">

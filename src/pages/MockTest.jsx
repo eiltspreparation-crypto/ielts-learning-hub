@@ -197,6 +197,9 @@ function Report({ mock, record, profile }) {
         </div>
         <Link to={reviewPath(record)} className="btn-primary"><FileText size={16} /> Lihat pembahasan dan kunci jawaban</Link>
       </div>
+      {record.overall == null && record.bands.speaking == null && (
+        <p className="card flex items-start gap-2 text-sm"><AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-600" /> Speaking belum bisa dinilai karena checklist belum punya cukup bukti, jadi overall band belum ada. Kirim jawaban Speaking ke guru agar rapor ini lengkap.</p>
+      )}
       {record.submissions && (
         <div className="card space-y-2 text-sm">
           <p className="flex items-center gap-2 font-semibold"><GraduationCap size={18} className="text-brand-600" /> Minta guru menilai Writing dan Speaking</p>

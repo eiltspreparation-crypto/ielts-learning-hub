@@ -1,5 +1,5 @@
 /**
- * aiFeedback.js — umpan balik Writing dan Speaking (dari transkrip) berbasis AI, tetap gratis:
+ * aiFeedback.js — umpan balik Writing dan Speaking (dari transkrip atau rekaman suara) berbasis AI, tetap gratis:
  *  1. "chrome": AI bawaan Chrome desktop (Prompt API / LanguageModel), berjalan di perangkat.
  *  2. "gemini": Gemini API dengan API key milik pengguna sendiri (kuota gratis Google AI Studio).
  *     Key hanya disimpan di browser pengguna (key LocalStorage terpisah, tidak ikut file backup).
@@ -8,6 +8,7 @@
  */
 import { roundBand } from './scoring.js'
 import { isAiLogicEnabled } from '../config/firebase.js'
+import { audioForAi } from './recordings.js'
 
 const KEY_STORAGE = 'ielts-hub:ai-key' // sengaja terpisah dari state utama agar tidak ikut backup
 export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest'
@@ -25,10 +26,10 @@ export function setGeminiKey(key) {
 }
 
 /* ---------- Prompt & skema ---------- */
-/** task: 'task1' | 'task2' | 'speaking'. Pronunciation tidak dinilai AI karena yang dikirim hanya transkrip. */
-export const criteriaKeys = (task) => task === 'speaking' ? ['FC', 'LR', 'GRA'] : [task === 'task1' ? 'TA' : 'TR', 'CC', 'LR', 'GRA']
+/** task: 'task1' | 'task2' | 'speaking' (transkrip) | 'speaking-audio' (rekaman). Pronunciation hanya dinilai bila AI mendengar rekaman. */
+export const criteriaKeys = (task) => task === 'speaking-audio' ? ['FC', 'LR', 'GRA', 'P'] : task === 'speaking' ? ['FC', 'LR', 'GRA'] : [task === 'task1' ? 'TA' : 'TR', 'CC', 'LR', 'GRA']
 
-const CRIT_NAMES = { FC: 'Fluency and Coherence', TA: 'Task Achievement', TR: 'Task Response', CC: 'Coherence and Cohesion', LR: 'Lexical Resource', GRA: 'Grammatical Range and Accuracy' }
+const CRIT_NAMES = { FC: 'Fluency and Coherence', TA: 'Task Achievement', TR: 'Task Response', CC: 'Coherence and Cohesion', LR: 'Lexical Resource', GRA: 'Grammatical Range and Accuracy', P: 'Pronunciation' }
 
 /** JSON Schema keluaran (dipakai Chrome `responseConstraint` dan Gemini `responseSchema`). */
 export function feedbackSchema(task) {
@@ -42,9 +43,12 @@ export function feedbackSchema(task) {
     required: ['band', 'strengths', 'improvements'],
   }
   const keys = criteriaKeys(task)
+  const audio = task === 'speaking-audio'
   return {
     type: 'object',
     properties: {
+      // Transkrip lebih dulu, agar penilaian didasarkan pada yang benar-benar terdengar
+      ...(audio && { speechHeard: { type: 'boolean' }, transcripts: { type: 'array', items: { type: 'string' } } }),
       criteria: { type: 'object', properties: Object.fromEntries(keys.map((k) => [k, crit])), required: keys },
       summary: { type: 'string' },
       corrections: {
@@ -56,7 +60,7 @@ export function feedbackSchema(task) {
         },
       },
     },
-    required: ['criteria', 'summary', 'corrections'],
+    required: [...(audio ? ['speechHeard', 'transcripts'] : []), 'criteria', 'summary', 'corrections'],
   }
 }
 
@@ -97,16 +101,23 @@ export function buildPrompt(topic, text, { language = 'en' } = {}) {
   return { system, user: parts.join('\n\n') }
 }
 
-/** Prompt Speaking dari transkrip Speech-to-Text. turns: [{ part, prompt, bullets, transcript, durationSec }] */
-export function buildSpeakingPrompt(turns, { language = 'en' } = {}) {
-  const keys = criteriaKeys('speaking')
+/**
+ * Prompt Speaking. turns: [{ part, prompt, bullets, transcript, durationSec }].
+ * audio: true bila AI mendengar rekamannya (semua turns berurutan dalam satu file), selain itu dari transkrip Speech-to-Text.
+ */
+export function buildSpeakingPrompt(turns, { language = 'en', audio = false } = {}) {
+  const keys = criteriaKeys(audio ? 'speaking-audio' : 'speaking')
   const system = [
     'You are an experienced, strict IELTS Speaking examiner.',
     `Assess the candidate using the public IELTS Speaking band descriptors for these criteria only: ${keys.map((k) => `${k} = ${CRIT_NAMES[k]}`).join('; ')}.`,
-    'You only have an automatic speech-to-text transcript with answer durations. Do not judge pronunciation. Do not penalise missing punctuation, capital letters or words that look like recognition errors.',
+    ...(audio ? [
+      `You hear one recording with the candidate's ${turns.length} answer(s) in the order listed, separated by short silences.`,
+      'First set "speechHeard" to false if no intelligible English speech is audible, then write "transcripts": one verbatim transcript per answer, in order, keeping errors, fillers and repetitions. Write only what you actually hear, never what you expect. Use an empty string for an answer without speech.',
+      'Judge pronunciation (sounds, word stress, rhythm, intonation, intelligibility) and fluency (pauses, hesitation, speed) from the audio. Do not penalise an accent that is easy to understand, or background noise. If a recording ends abruptly it may have reached the time limit, so do not penalise that.',
+    ] : ['You only have an automatic speech-to-text transcript with answer durations. Do not judge pronunciation. Do not penalise missing punctuation, capital letters or words that look like recognition errors.']),
     'Give each criterion a band from 0 to 9 in steps of 0.5. Do not inflate scores: most learners are band 5 to 6.5.',
     'Penalise answers that do not address the question, very short answers and memorised speech.',
-    'For each criterion list 1 to 3 short strengths and 1 to 3 specific, actionable improvements that quote or refer to the transcript.',
+    'For each criterion list 1 to 3 short strengths and 1 to 3 specific, actionable improvements that quote or refer to what the candidate said.',
     'In "corrections" list up to 8 real grammar or vocabulary errors: the exact original phrase, a corrected version, and a one-sentence explanation. Only include genuine errors.',
     'In "summary" give 2 to 3 sentences on the overall level, whether the answers are on topic, and the top priority.',
     UNTRUSTED_RULE,
@@ -115,7 +126,8 @@ export function buildSpeakingPrompt(turns, { language = 'en' } = {}) {
   ].join('\n')
   const user = turns.map((t, i) => [
     `Question ${i + 1} (Part ${t.part}): ${t.prompt}${t.bullets?.length ? ` You should say: ${t.bullets.join('; ')}.` : ''}`,
-    `Answer (${Math.round(t.durationSec || 0)} seconds):\n"""\n${t.transcript || '[no transcript]'}\n"""`,
+    audio ? `Answer ${i + 1}: in the recording (${Math.round(t.durationSec || 0)} seconds).`
+      : `Answer (${Math.round(t.durationSec || 0)} seconds):\n"""\n${t.transcript || '[no transcript]'}\n"""`,
   ].join('\n')).join('\n\n')
   return { system, user }
 }
@@ -126,7 +138,7 @@ const clampBand = (b) => {
   if (!Number.isFinite(n)) return null
   return Math.min(9, Math.max(0, Math.round(n * 2) / 2))
 }
-const strList = (a, max = 3) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).slice(0, max).map((x) => x.trim()) : [])
+const strList = (a, max = 3, keepEmpty = false) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && (keepEmpty || x.trim())).slice(0, max).map((x) => x.trim()) : [])
 
 /** Ubah keluaran mentah AI (string/objek) menjadi hasil yang aman ditampilkan. */
 export function parseFeedback(raw, task, { words, minWords } = {}) {
@@ -136,6 +148,8 @@ export function parseFeedback(raw, task, { words, minWords } = {}) {
     if (!m) throw new Error('AI tidak mengembalikan JSON.')
     obj = JSON.parse(m[0])
   }
+  const heard = strList(obj?.transcripts, 40, true)
+  if (task === 'speaking-audio' && (obj?.speechHeard === false || !heard.some(Boolean))) throw new Error('AI tidak mendengar ucapan bahasa Inggris yang jelas di rekaman, jadi tidak ada nilai. Putar ulang rekaman Anda, lalu rekam lagi lebih dekat ke mikrofon.')
   const criteria = {}
   const detail = {}
   for (const k of criteriaKeys(task)) {
@@ -158,6 +172,7 @@ export function parseFeedback(raw, task, { words, minWords } = {}) {
     overall: roundBand(values.reduce((a, b) => a + b, 0) / values.length),
     summary: typeof obj.summary === 'string' ? obj.summary.trim() : '',
     corrections,
+    ...(task === 'speaking-audio' && { transcripts: heard }),
   }
 }
 
@@ -204,7 +219,7 @@ export async function runGemini(prompt, schema, { apiKey, model = DEFAULT_GEMINI
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: prompt.system }] },
-        contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
+        contents: [{ role: 'user', parts: [...(prompt.audio ? [{ inlineData: prompt.audio }] : []), { text: prompt.user }] }],
         generationConfig: { responseMimeType: 'application/json', responseSchema: toGeminiSchema(schema), temperature: 0.2 },
       }),
     })
@@ -299,15 +314,18 @@ export async function resolveProvider(provider = 'auto', { hasKey = Boolean(getG
 
 export const CHROME_HELP = 'AI bawaan Chrome tidak tersedia di browser ini (butuh Chrome desktop versi terbaru di Windows, macOS, Linux, atau Chromebook Plus).'
 
-/** Jalankan penilaian AI end-to-end. */
-export async function getAiFeedback({ topic, text, turns, words, provider, apiKey, model, language, onProgress, signal }) {
-  const task = turns ? 'speaking' : topic.task
+/** Jalankan penilaian AI end-to-end. recordings: rekaman sejajar dengan turns; bila diisi, AI menilai dari suaranya. */
+export async function getAiFeedback({ topic, text, turns: allTurns, recordings, words, provider, apiKey, model, language, onProgress, signal }) {
+  // Hanya jawaban yang punya rekaman yang bisa didengar AI
+  const turns = recordings ? allTurns.filter((_, i) => recordings[i]) : allTurns
+  const task = recordings ? 'speaking-audio' : turns ? 'speaking' : topic.task
   const schema = feedbackSchema(task)
   // AI bawaan Chrome saat ini hanya mendukung keluaran bahasa Inggris
   const opts = { language: provider === 'chrome' ? 'en' : language }
-  const prompt = turns ? buildSpeakingPrompt(turns, opts) : buildPrompt(topic, text, opts)
+  const prompt = turns ? buildSpeakingPrompt(turns, { ...opts, audio: Boolean(recordings) }) : buildPrompt(topic, text, opts)
+  if (recordings) prompt.audio = await audioForAi(recordings.filter(Boolean), turns.reduce((s, t) => s + (t.durationSec || 0), 0))
   const raw = provider === 'chrome'
     ? await runChrome(prompt, schema, { onProgress, signal })
     : provider === 'firebase' ? await runShared(prompt, schema, { signal }) : await runGemini(prompt, schema, { apiKey, model, signal })
-  return { ...parseFeedback(raw, task, { words, minWords: turns ? undefined : topic.minWords }), provider, model: provider === 'gemini' ? model : provider === 'firebase' ? 'Gemini' : 'chrome-built-in', date: new Date().toISOString() }
+  return { ...(recordings && { prompts: turns.map((t) => t.prompt) }), ...parseFeedback(raw, task, { words, minWords: turns ? undefined : topic.minWords }), provider, model: provider === 'gemini' ? model : provider === 'firebase' ? 'Gemini' : 'chrome-built-in', date: new Date().toISOString() }
 }

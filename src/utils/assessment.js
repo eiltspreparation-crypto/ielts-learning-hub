@@ -117,7 +117,7 @@ export function applyReviews(record, teacherReviews = []) {
     parts,
     reviews,
     overall: Object.keys(reviews).length ? overallBand(bands) : record.overall,
-    sources: { writing: n === 2 ? 'teacher' : n === 1 ? 'mixed' : 'self', speaking: reviews.speaking ? 'teacher' : 'self' },
+    sources: { writing: n === 2 ? 'teacher' : n === 1 ? 'mixed' : 'self', speaking: reviews.speaking ? 'teacher' : typeof parts.speaking === 'number' ? 'self' : null },
     detail: reviews.writing1 || reviews.writing2 ? { ...record.detail, writing: `Task 1 ${parts.writing1?.toFixed(1) ?? '–'} · Task 2 ${parts.writing2?.toFixed(1) ?? '–'}` } : record.detail,
   }
 }

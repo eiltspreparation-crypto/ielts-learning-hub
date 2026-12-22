@@ -5,6 +5,7 @@ import { SPEAKING_CRITERIA } from '../../data/schema'
 import { applyReviews } from '../../utils/assessment'
 import { keptRecordings } from '../../utils/recordings'
 import { bandLabel } from '../../utils/scoring'
+import { missingText } from '../../utils/speaking'
 import SourceBadge from '../SourceBadge'
 import AiFeedbackPanel from '../writing/AiFeedbackPanel'
 import { wordCount } from '../../utils/writing'
@@ -43,6 +44,7 @@ function SpeakingReview({ item, mock, record, review }) {
   const sub = record.submissions?.speaking
   const criteria = review?.bands ?? sub?.bands.criteria
   const overall = review?.overall ?? record.bands.speaking
+  const recordings = keptRecordings(item.id)
   return (
     <div className="space-y-4">
       {criteria && typeof overall === 'number' && (
@@ -62,14 +64,17 @@ function SpeakingReview({ item, mock, record, review }) {
           </div>
         </div>
       )}
+      {sub && typeof overall !== 'number' && (
+        <div className="card"><p className="text-lg font-semibold">Belum bisa dinilai</p><p className="text-sm text-slate-600 dark:text-slate-300">Checklist Speaking belum punya cukup bukti{sub.bands.missing?.length ? ` (${missingText(sub.bands.missing)})` : ''}. Kirim jawaban ini ke guru agar Speaking dan overall band terisi.</p></div>
+      )}
       {sub ? (
         <>
           <div className="card">
             <p className="mb-2 font-semibold">Transkrip jawaban Anda</p>
             <ol className="space-y-2 text-sm">{sub.turns.map((t, i) => <li key={i}><p className="font-medium">{i + 1}. Part {t.part}: {t.prompt}</p><p>{t.transcript || <span className="text-slate-500">Tidak ada transkrip ({t.durationSec} detik).</span>}</p></li>)}</ol>
           </div>
-          <AiFeedbackPanel topic={{ id: item.id, title: mock.title }} turns={sub.turns} />
-          <TeacherRequest skill="speaking" topicId={item.id} title={mock.title} turns={sub.turns} selfBands={sub.bands} refInfo={refFor(record, 'speaking')} recordings={keptRecordings(item.id)} />
+          <AiFeedbackPanel topic={{ id: item.id, title: mock.title }} turns={sub.turns} recordings={recordings} />
+          <TeacherRequest skill="speaking" topicId={item.id} title={mock.title} turns={sub.turns} selfBands={typeof sub.bands.overall === 'number' ? sub.bands : undefined} refInfo={refFor(record, 'speaking')} recordings={recordings.filter(Boolean)} />
         </>
       ) : <p className="card text-sm text-slate-500">Transkrip Speaking tidak tersimpan untuk mock test ini, jadi tidak bisa dikirim ke guru. Mock test berikutnya akan menyimpannya.</p>}
       <div className="card space-y-3">
