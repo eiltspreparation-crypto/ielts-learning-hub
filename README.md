@@ -99,6 +99,7 @@ dan bisa dilanjutkan di perangkat lain. Tanpa login, aplikasi tetap berjalan pen
 
 > **Jangan aktifkan bila aplikasi dipakai pengguna di bawah 18 tahun.** [Ketentuan Gemini API](https://ai.google.dev/gemini-api/terms)
 > melarang pemakaian di aplikasi yang ditujukan untuk, atau mungkin dipakai oleh, pengguna di bawah 18 tahun.
+> Aplikasi ini ditetapkan untuk 18 tahun ke atas (`public/privacy.html` bagian 8); target usia di Google Play harus sama.
 > Centang usia di aplikasi hanya pengaman tambahan dan tidak menghapus larangan itu. Di layanan gratis, isi jawaban bisa dibaca peninjau Google.
 
 Kuota gratis dipakai bersama semua pengguna; aplikasi membatasi 5 kali per hari per perangkat. Jangan hubungkan proyek ke akun billing bila ingin tetap gratis.
@@ -107,7 +108,7 @@ Kuota gratis dipakai bersama semua pengguna; aplikasi membatasi 5 kali per hari 
 2. Google Cloud Console > **Fraud Defense (reCAPTCHA)**: aktifkan API-nya, buat key jenis **Web** untuk domain `ielts-preparation-id.github.io`, tanpa opsi *checkbox challenge*. Salin site key.
 3. Firebase Console > **Security > App Check > Apps**: daftarkan aplikasi web dengan site key itu. Di tab **APIs**, pastikan **Firebase AI Logic** berstatus *Enforced*.
 4. GitHub > **Settings > Secrets and variables > Actions > Variables**: `VITE_AI_LOGIC_ENABLED` = `1` dan `VITE_RECAPTCHA_ENTERPRISE_KEY` = site key. `VITE_AI_LOGIC_MODEL` opsional (bawaan `gemini-3.5-flash-lite`).
-5. Tambahkan layanan ini di `public/privacy.html` bagian 4, lalu jalankan ulang workflow *Deploy to GitHub Pages*.
+5. Jalankan ulang workflow *Deploy to GitHub Pages*.
 
 Untuk mematikan, hapus `VITE_AI_LOGIC_ENABLED` dan jalankan ulang workflow.
 

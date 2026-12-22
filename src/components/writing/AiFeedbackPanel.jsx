@@ -91,7 +91,7 @@ export default function AiFeedbackPanel({ topic, text, turns, words }) {
       {gated && (
         <label className="flex cursor-pointer items-start gap-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-600" checked={false} onChange={() => saveSettings({ ai: { ...ai, adult: true } })} />
-          <span>Saya berusia 18 tahun ke atas dan setuju {what.toLowerCase()} saya dikirim ke Google Gemini. Google mewajibkan batas usia ini, dan pada layanan gratis isinya bisa dibaca peninjau Google. Jika Anda di bawah 18 tahun, gunakan penilaian guru.</span>
+          <span>Saya berusia 18 tahun ke atas dan setuju {what.toLowerCase()} saya dikirim ke Google Gemini. Google mewajibkan batas usia ini, dan pada layanan gratis isinya bisa dibaca peninjau Google. Jika tidak setuju, gunakan penilaian guru.</span>
         </label>
       )}
 
