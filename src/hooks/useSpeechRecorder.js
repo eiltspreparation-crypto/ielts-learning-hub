@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { isSilent, openMic, watchLevel } from '../utils/mic.js'
 
 /** Waktu tunggu maksimal untuk hasil akhir Speech-to-Text setelah berhenti merekam. */
 const STT_WAIT_MS = 2500
 /** Tanpa hasil apa pun selama ini, pengguna diberi tahu bahwa transkrip tidak berjalan. */
 const STT_SILENT_MS = 12000
+/** Peringatkan bila mikrofon belum menangkap suara sama sekali setelah selama ini. */
+const QUIET_AFTER_MS = 5000
 
 /** Penyebab transkrip gagal, dalam bahasa pengguna. */
 const STT_REASON = {
@@ -38,13 +41,15 @@ export const recorderSupport = () => ({
  * Perekam jawaban Speaking: MediaRecorder (audio, hanya di memori) + Web Speech API (transkrip).
  * Keduanya opsional: tanpa mikrofon tetap bisa berlatih dengan timer; tanpa STT tetap ada rekaman.
  * Bila perangkat tidak bisa menjalankan keduanya bersamaan, rekaman didahulukan dan transkrip dibuat AI sesudahnya.
- * stop() mengembalikan { blob, blobUrl, durationSec, transcript, confidences, longPauses, stt, sttError }.
+ * stop() mengembalikan { blob, blobUrl, durationSec, transcript, confidences, longPauses, stt, sttError, silent, interrupted, micLabel }.
+ * silent: rekaman ada tetapi tidak berisi suara. interrupted: mikrofon terputus di tengah rekaman.
  */
 export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
-  const [status, setStatus] = useState('idle') // idle | recording
+  const [status, setStatus] = useState('idle') // idle | starting (menunggu mikrofon) | recording
   const [elapsed, setElapsed] = useState(0)
   const [liveText, setLiveText] = useState('')
-  const [error, setError] = useState(null)
+  const [error, setError] = useState(null) // nama galat getUserMedia
+  const [mic, setMic] = useState({ label: '', level: 0, quiet: false, lost: false })
   const [sttError, setSttError] = useState(null)
   const r = useRef({})
 
@@ -52,6 +57,7 @@ export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
     const s = r.current
     clearInterval(s.tick)
     clearTimeout(s.silentTimer)
+    s.meter?.stop()
     s.active = false
     try { s.rec?.abort() } catch { /* sudah berhenti */ }
     s.stream?.getTracks().forEach((t) => t.stop())
@@ -59,37 +65,39 @@ export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
   }, [])
   useEffect(() => cleanup, [cleanup])
 
-  /** Minta izin mikrofon lebih awal (dipanggil dari tombol, agar giliran berikutnya bisa mulai otomatis). */
-  const requestMic = useCallback(async () => {
-    if (!recorderSupport().media) return false
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      stream.getTracks().forEach((t) => t.stop())
-      setError(null)
-      return true
-    } catch {
-      setError('mic')
-      return false
-    }
-  }, [])
-
   const start = useCallback(async () => {
     cleanup()
     const s = (r.current = { finals: [], confidences: [], longPauses: 0, chunks: [], active: true, startedAt: Date.now(), lastHeard: null, sttOk: false, interim: '', failures: 0, viaTrack: true })
-    setElapsed(0); setLiveText(''); setSttError(null); setStatus('recording')
-    s.tick = setInterval(() => setElapsed(Math.floor((Date.now() - s.startedAt) / 1000)), 250)
+    setElapsed(0); setLiveText(''); setSttError(null); setError(null); setStatus('starting')
+    setMic({ label: '', level: 0, quiet: false, lost: false })
 
     if (recorderSupport().media) {
       try {
-        s.stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-        if (!s.active) { s.stream.getTracks().forEach((t) => t.stop()); return }
+        const stream = await openMic()
+        if (!s.active) { stream.getTracks().forEach((t) => t.stop()); return }
+        s.stream = stream
+        const track = stream.getAudioTracks()[0]
+        s.micLabel = track.label
+        track.onended = () => { if (s.active) { s.interrupted = true; setMic((m) => ({ ...m, level: 0, lost: true })) } }
         s.media = new MediaRecorder(s.stream)
         s.media.ondataavailable = (e) => e.data.size && s.chunks.push(e.data)
         s.media.start()
-      } catch {
-        setError('mic')
+        s.meter = watchLevel(stream, (level) => {
+          const now = Date.now()
+          if (now - (s.shownAt ?? 0) < 120) return
+          s.shownAt = now
+          setMic((m) => ({ ...m, level, quiet: now - s.startedAt > QUIET_AFTER_MS && isSilent(s.meter.peak()) }))
+        })
+        setMic((m) => ({ ...m, label: track.label }))
+      } catch (err) {
+        setError(err.name || 'Error')
       }
     }
+    if (!s.active) return
+    // Waktu dihitung setelah mikrofon siap: headset Bluetooth bisa butuh beberapa detik untuk tersambung
+    s.startedAt = Date.now()
+    s.tick = setInterval(() => setElapsed(Math.floor((Date.now() - s.startedAt) / 1000)), 250)
+    setStatus('recording')
 
     if (SpeechRecognition && (!s.stream || recorderSupport().sttWhileRecording)) {
       const rec = new SpeechRecognition()
@@ -150,6 +158,8 @@ export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
     s.active = false
     clearInterval(s.tick)
     clearTimeout(s.silentTimer)
+    const peak = s.meter?.peak() ?? null
+    s.meter?.stop()
     const durationSec = Math.round((Date.now() - s.startedAt) / 100) / 10
     const sttEnded = !s.rec || s.sttError ? null : new Promise((done) => { s.sttDone = done; setTimeout(done, STT_WAIT_MS) })
     try { s.rec?.stop() } catch { s.sttDone?.() }
@@ -164,9 +174,9 @@ export function useSpeechRecorder({ lang = 'en-GB', longPauseSec = 3 } = {}) {
       const blob = s.chunks.length ? new Blob(s.chunks, { type: s.media?.mimeType || 'audio/webm' }) : null
       const blobUrl = blob && URL.createObjectURL(blob)
       setStatus('idle')
-      resolve({ blob, blobUrl, durationSec, transcript: s.finals.join(' '), confidences: s.confidences, longPauses: s.longPauses, stt: s.sttOk, sttError: s.sttError ?? null })
+      resolve({ blob, blobUrl, durationSec, transcript: s.finals.join(' '), confidences: s.confidences, longPauses: s.longPauses, stt: s.sttOk, sttError: s.sttError ?? null, silent: Boolean(blob) && isSilent(peak), interrupted: Boolean(s.interrupted), micLabel: s.micLabel ?? '' })
     })
   }), [])
 
-  return { status, elapsed, liveText, error, sttError, start, stop, requestMic, support: recorderSupport() }
+  return { status, elapsed, liveText, error, mic, sttError, start, stop, support: recorderSupport() }
 }

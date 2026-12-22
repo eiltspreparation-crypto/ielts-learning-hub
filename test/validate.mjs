@@ -362,6 +362,13 @@ console.log('✓ Uji analisis Writing lulus (cek otomatis, cap band, nada surat,
   const resolvedNo = resolveSpeakingChecklist(speakingChecklist, noStt, {});
   assert.ok(resolvedNo.FC.find((i) => i.id === 'pace').isAuto === false);
   assert.ok(!resolvedNo.P.some((i) => i.id === 'clarity'), 'item khusus STT disembunyikan tanpa transkrip');
+  // Mikrofon: pilihan yang sudah dicabut kembali ke bawaan, izin ditolak tidak ditelan
+  const { openMic, setPreferredMic, isSilent } = await import('../src/utils/mic.js');
+  const err = (name) => Object.assign(new Error(name), { name });
+  setPreferredMic('bt');
+  assert.equal(await openMic({ getUserMedia: async (c) => { if (c.audio.deviceId) throw err('OverconstrainedError'); return 'bawaan'; } }), 'bawaan');
+  setPreferredMic('bt'); await assert.rejects(openMic({ getUserMedia: async () => { throw err('NotAllowedError'); } }), /NotAllowed/); setPreferredMic(null);
+  assert.ok(isSilent(0.002) && !isSilent(0.05) && !isSilent(null), 'level tak terukur bukan hening');
   // Transkrip dari AI mengisi yang kosong saja, sejajar dengan jawaban yang punya rekaman
   const { fillTranscripts } = await import('../src/utils/speaking.js');
   const rows = [{ blob: 1, transcript: '' }, { blob: null, transcript: '' }, { blob: 1, transcript: 'asli' }, { blob: 1, transcript: '' }];
