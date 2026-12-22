@@ -9,6 +9,7 @@ import { bandLabel } from '../../utils/scoring'
 import { addAttempt } from '../../utils/storage'
 import { speak, say, stopSpeaking, canSpeak, examinerVoice } from '../../utils/speech'
 import { spokenCard } from '../../utils/tts'
+import ExaminerAvatar, { AvatarToggle } from './ExaminerAvatar'
 import VoicePicker from './VoicePicker'
 import { formatTime } from '../../utils/timer'
 import { useSpeechRecorder, sttReason } from '../../hooks/useSpeechRecorder'
@@ -102,10 +103,16 @@ function TurnView({ turn, index, total, onDone, autoStart }) {
         {phase !== 'recording' && <div className="flex flex-wrap gap-1">
           <ExaminerButton text={turn.say} label="Ulangi pertanyaan" />
           {turn.cueCard && <ExaminerButton text={spokenCard(turn.cueCard)} label="Bacakan cue card" />}
+          <AvatarToggle />
         </div>}
       </div>
-      {turn.cueCard ? <CueCard card={turn.cueCard} /> : <p className="text-lg font-semibold">{turn.prompt}</p>}
-      {turn.part === 3 && <p className="text-xs text-slate-500 dark:text-slate-400">Kerangka: {part3Frame.join(' → ')}</p>}
+      <div className="flex flex-col gap-4 sm:flex-row">
+        <ExaminerAvatar listening={phase === 'recording'} className="w-56 sm:w-64" />
+        <div className="min-w-0 flex-1 space-y-3">
+          {turn.cueCard ? <CueCard card={turn.cueCard} /> : <p className="text-lg font-semibold">{turn.prompt}</p>}
+          {turn.part === 3 && <p className="text-xs text-slate-500 dark:text-slate-400">Kerangka: {part3Frame.join(' → ')}</p>}
+        </div>
+      </div>
 
       {phase === 'prep' && (
         <div className="space-y-2">

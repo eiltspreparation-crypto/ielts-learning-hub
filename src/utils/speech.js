@@ -15,6 +15,10 @@ export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis'
 let player = null // satu elemen audio dipakai bergantian, agar tetap boleh diputar otomatis setelah ketukan pertama
 let turn = 0 // bertambah setiap ada suara baru atau dihentikan, supaya audio yang terlambat dimuat tidak ikut terputar
 
+let current = null // suara yang sedang diputar, dibaca avatar penguji
+/** { audio, blob } untuk audio jadi/Kokoro, { text, pos, limit } untuk suara browser, atau null. */
+export const currentSpeech = () => current
+
 /** Tanda suara saat ini; berubah setiap ada suara baru atau dihentikan. */
 export const speechTurn = () => turn
 
@@ -25,18 +29,23 @@ export async function playBlob(blob) {
   try {
     player ??= new Audio()
     player.src = url
+    current = { audio: player, blob }
     await new Promise((resolve, reject) => {
       player.onended = resolve
       player.onerror = reject
       player.onpause = () => { if (mine !== turn) resolve() }
       player.play().catch(reject)
     })
-  } finally { URL.revokeObjectURL(url) }
+  } finally {
+    URL.revokeObjectURL(url)
+    if (current?.blob === blob) current = null
+  }
 }
 
 /** Hentikan semua suara yang sedang diputar. */
 export function stopSpeaking() {
   turn++
+  current = null
   player?.pause()
   if (canSpeak()) window.speechSynthesis.cancel()
 }
@@ -51,7 +60,19 @@ export function speak(text, lang = 'en-GB', { onEnd } = {}) {
   u.rate = 0.9
   const voice = synth.getVoices().find((v) => v.lang === lang) ?? synth.getVoices().find((v) => v.lang.startsWith('en'))
   if (voice) u.voice = voice
-  if (onEnd) { u.onend = onEnd; u.onerror = onEnd }
+  const speech = { text, pos: null, limit: null }
+  current = speech
+  u.onstart = () => { speech.pos ??= 0 }
+  u.onboundary = (e) => {
+    if (e.name === 'sentence') return
+    const end = text.indexOf(' ', e.charIndex)
+    speech.pos = e.charIndex
+    speech.limit = end < 0 ? text.length : end
+  }
+  u.onend = u.onerror = () => {
+    if (current === speech) current = null
+    onEnd?.()
+  }
   synth.speak(u)
   return true
 }

@@ -24,6 +24,7 @@ const defaultState = () => ({
   settings: {
     theme: 'light', // 'light' | 'dark'
     examinerVoice: 'isabella', // suara penguji Speaking: kunci TTS_VOICES (tts.js)
+    examinerAvatar: true, // tampilkan avatar penguji di Speaking
     lastBackupAt: null, // ISO, diisi saat backup diunduh
     backupSnoozeUntil: null, // ISO, pengingat backup disembunyikan sampai tanggal ini
     // AI Feedback: provider 'auto' | 'chrome' | 'gemini' | 'firebase' | 'off'. adult: pengguna menyatakan berusia 18+ (syarat Gemini). audio: setuju rekaman suara dikirim ke Gemini. API key TIDAK disimpan di sini.
