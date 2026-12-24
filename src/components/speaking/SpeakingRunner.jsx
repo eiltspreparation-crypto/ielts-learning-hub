@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Mic, Square, Volume2, RotateCcw, ChevronRight, Target, CheckCircle2, XCircle, Lock, Send, Award, AlertTriangle, Info, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowLeft, Mic, Square, Volume2, RotateCcw, ChevronRight, Target, CheckCircle2, XCircle, Lock, Send, Award, AlertTriangle, Info, ChevronDown, ChevronUp, History } from 'lucide-react'
 import { SPEAKING_CRITERIA } from '../../data/schema'
 import { speakingConfig, speakingTopics, speakingChecklist, part3Frame } from '../../data/speakingTopics'
 import { grammarRules } from '../../data/writingTopics'
@@ -23,6 +23,7 @@ import MicCheck, { LevelBar } from './MicLevel'
 import AiFeedbackPanel from '../writing/AiFeedbackPanel'
 import { micErrorText } from '../../utils/mic'
 import { keepRecordings } from '../../utils/recordings'
+import { speakingKey, loadSpeaking, saveSpeaking, clearSpeaking } from '../../utils/speakingSession'
 
 const KIND_LABEL = { part1: 'Part 1', part2: 'Part 2', part3: 'Part 3', test: 'Tes penuh' }
 
@@ -334,6 +335,22 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
   const submittingRef = useRef(false)
   const urlsRef = useRef([])
   const rec = useSpeechRecorder()
+  // Jawaban yang sudah direkam disimpan di perangkat agar tidak hilang saat halaman dimuat ulang atau ditutup
+  const storeKey = speakingKey(kind, item.id, { mock: Boolean(onComplete) })
+  const [saved, setSaved] = useState(null)
+  useEffect(() => {
+    let alive = true
+    loadSpeaking(storeKey, turns).then((s) => { if (alive) setSaved(s) })
+    return () => { alive = false }
+  }, [storeKey, turns])
+
+  const unfinished = stage === 'turns' || stage === 'review'
+  useEffect(() => {
+    if (!unfinished) return undefined
+    const onLeave = (e) => { e.preventDefault(); e.returnValue = '' }
+    window.addEventListener('beforeunload', onLeave)
+    return () => window.removeEventListener('beforeunload', onLeave)
+  }, [unfinished])
 
   useEffect(() => () => { urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); stopSpeaking() }, [])
 
@@ -341,12 +358,22 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
     if (res.blobUrl) urlsRef.current.push(res.blobUrl)
     const next = [...recorded, res]
     setRecorded(next)
+    saveSpeaking(storeKey, { turns, recorded: next })
     if (next.length >= turns.length) setStage('review')
+  }
+
+  const begin = () => { clearSpeaking(storeKey); setSaved(null); setStage('turns') }
+  const resume = () => {
+    const list = saved.recorded.map((t) => ({ ...t, blobUrl: t.blob ? URL.createObjectURL(t.blob) : null }))
+    urlsRef.current.push(...list.map((t) => t.blobUrl).filter(Boolean))
+    setRecorded(list); setAi(saved.ai); setSaved(null)
+    setStage(list.length >= turns.length ? 'review' : 'turns')
   }
 
   const submit = (bands, analysis) => {
     if (submittingRef.current) return
     submittingRef.current = true
+    clearSpeaking(storeKey)
     const turnData = toTurnData(recorded)
     const { id } = addAttempt({
       skill: 'speaking', module: `${KIND_LABEL[kind]} · ${title}`, testId: item.id, mode: onComplete ? 'mock' : kind,
@@ -360,7 +387,11 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
   }
 
   const aiTopic = { id: item.id, title: `${KIND_LABEL[kind]}: ${title}` }
-  const onAi = (fb) => { setAi(fb); setRecorded((list) => fillTranscripts(list, fb.transcripts)) }
+  const onAi = (fb) => {
+    const next = fillTranscripts(recorded, fb.transcripts)
+    setAi(fb); setRecorded(next)
+    if (stage === 'review') saveSpeaking(storeKey, { turns, recorded: next, ai: fb })
+  }
 
   const restart = () => {
     urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); urlsRef.current = []
@@ -382,9 +413,19 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
 
       {stage === 'intro' && (
         <div className="card space-y-3">
+          {saved && (
+            <div className="space-y-3 rounded-xl border border-brand-500 bg-brand-50/60 p-4 dark:border-brand-500/40 dark:bg-brand-500/10">
+              <p className="flex items-center gap-2 font-semibold"><History size={18} className="text-brand-600" /> Ada latihan yang belum selesai</p>
+              <p className="text-sm text-slate-700 dark:text-slate-200">{saved.recorded.length} dari {turns.length} jawaban sudah direkam · disimpan {new Date(saved.savedAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="btn-primary" onClick={resume}>Lanjutkan</button>
+                <button type="button" className="btn-ghost" onClick={begin}><RotateCcw size={16} /> Mulai ulang dari awal</button>
+              </div>
+            </div>
+          )}
           <p className="text-sm">{turns.length} pertanyaan. Examiner membacakan setiap pertanyaan dengan suara AI, lalu Anda menjawab dan rekaman berhenti otomatis di batas waktu{kind === 'part2' || kind === 'test' ? '; Part 2 diawali 1 menit persiapan' : ''}.</p>
           <ul className="list-disc space-y-0.5 pl-6 text-sm text-slate-600 dark:text-slate-300">
-            <li>Rekaman hanya disimpan di memori browser dan hilang saat halaman ditutup. Rekaman baru dikirim ke Google Gemini bila Anda memilih penilaian AI dari rekaman dan menyetujuinya.</li>
+            <li>Rekaman hanya disimpan di perangkat ini supaya latihan bisa dilanjutkan bila halaman tertutup, dan dihapus setelah Anda melihat estimasi band atau saat aplikasi dibuka lagi setelah 24 jam. Rekaman baru dikirim ke Google Gemini bila Anda memilih penilaian AI dari rekaman dan menyetujuinya.</li>
             {rec.support.stt && !rec.support.sttWhileRecording
               ? <li>Android tidak bisa merekam dan membuat transkrip bersamaan. Setelah latihan selesai, AI bisa membuat transkrip dan estimasi dari rekaman, bila Anda setuju.</li>
               : <li>Transkrip dibuat oleh fitur pengenalan suara bawaan browser{rec.support.stt ? ' (di Chrome diproses oleh server Google)' : ''}.</li>}
@@ -392,7 +433,7 @@ export default function SpeakingRunner({ kind, item, title, objectives, backTo, 
           </ul>
           <VoicePicker />
           <MicCheck />
-          <button type="button" className="btn-primary" onClick={() => setStage('turns')}>Mulai</button>
+          {!saved && <button type="button" className="btn-primary" onClick={begin}>Mulai</button>}
         </div>
       )}
 

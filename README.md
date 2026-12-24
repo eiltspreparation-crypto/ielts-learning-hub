@@ -68,6 +68,7 @@ src/utils/         scoring.js, storage.js, timer.js
 - **Pengecek grammar** berbasis aturan: 58 aturan, masing-masing diuji dengan contoh salah/benar dan tidak memicu temuan palsu pada teks contoh aplikasi.
 - **Mode ujian komputer**: highlight teks bacaan, tandai soal, bar navigasi nomor soal.
 - **Keamanan data**: pengingat backup di Dashboard dan permintaan penyimpanan permanen ke browser.
+- **Latihan bisa dilanjutkan**: tes Listening/Reading (`src/utils/testSession.js`) dan rekaman Speaking (`src/utils/speakingSession.js`, IndexedDB, maksimal 24 jam) disimpan di perangkat bila halaman tertutup.
 
 ## Login dan sinkronisasi progres (gratis, opsional)
 

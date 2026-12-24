@@ -18,7 +18,8 @@ import { grammarModules } from '../src/data/grammar.js';
 import { assignVoices, voiceGender, voiceQuality, hasNaturalVoice } from '../src/utils/voices.js';
 import { mergeRanges, segmentText } from '../src/utils/highlight.js';
 import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
-import { mergeStates, hasProgress } from '../src/utils/sync.js';
+import { packTurns, parseSpeaking, SPEAKING_MAX_AGE_MS } from '../src/utils/speakingSession.js';
+import { mergeStates, hasProgress, keepSince } from '../src/utils/sync.js';
 import { ttsTexts } from '../scripts/tts-texts.mjs';
 import { TTS_VOICES } from '../src/utils/tts.js';
 import { defaultState } from '../src/utils/storage.js';
@@ -555,6 +556,53 @@ console.log('✓ Uji suara Listening lulus (kualitas, gender, aksen beragam, pet
   const newer = { ...E, updatedAt: '2026-12-22T00:00:00Z', attempts: [{ id: 'a9', skill: 'reading', band: 7, date: '2026-12-22T00:00:00Z' }] };
   assert.equal(mergeStates(newer, afterReset, E).attempts.length, 1, 'latihan setelah reset tetap ada');
   assert.equal(hasProgress(E), false); assert.equal(hasProgress(L), true);
+}
+
+// Dua perangkat: mengerjakan latihan di satu perangkat tidak menimpa profil, pengaturan, dan mock test perangkat lain
+{
+  const E = defaultState();
+  const at = (d, h = 0) => `2026-12-${d}T${String(h).padStart(2, '0')}:00:00.000Z`;
+  const session = (results) => ({ mockId: 'M1', examType: 'academic', startedAt: at(20), results });
+  const A = { ...E, updatedAt: at(21), profile: { ...E.profile, targetBand: 8 }, profileAt: at(21), settings: { ...E.settings, theme: 'dark' }, settingsAt: at(21),
+    mockSession: session({ listening: { band: 7 } }), mockSessionAt: at(21) };
+  const B = { ...E, updatedAt: at(22), attempts: [{ id: 'b1', skill: 'reading', date: at(22) }] };
+  for (const m of [mergeStates(A, B, E), mergeStates(B, A, E)]) {
+    assert.equal(m.profile.targetBand, 8, 'target band tidak ditimpa perangkat lain'); assert.equal(m.settings.theme, 'dark');
+    assert.ok(m.mockSession.results.listening, 'mock test berjalan tidak hilang'); assert.equal(m.attempts.length, 1);
+    assert.equal(m.profileAt, at(21)); assert.equal(m.mockSessionAt, at(21));
+  }
+  // Sesi yang sama dikerjakan di dua perangkat, lalu dibatalkan atau diselesaikan
+  const A2 = { ...A, updatedAt: at(23), mockSession: session({ reading: { band: 6 } }), mockSessionAt: at(23) };
+  assert.deepEqual(Object.keys(mergeStates(A, A2, E).mockSession.results).sort(), ['listening', 'reading']);
+  assert.equal(mergeStates(A, { ...A, mockSession: null, mockSessionAt: at(23) }, E).mockSession, null, 'pembatalan tidak dihidupkan lagi');
+  // Data versi lama (tanpa stempel)
+  const old = { ...E, updatedAt: at(20), profile: { ...E.profile, name: 'Lama' }, mockSession: session({}) };
+  assert.equal(mergeStates(B, old, E).profile.name, 'Lama', 'profil bawaan tidak menimpa profil terisi');
+  assert.ok(mergeStates(B, old, E).mockSession);
+  assert.equal(mergeStates({ ...B, mocks: [{ id: 'm', mockId: 'M1', date: at(22) }] }, old, E).mockSession, null, 'mock yang sudah selesai tidak muncul lagi');
+  // Reset menghapus profil lama juga
+  assert.equal(mergeStates({ ...E, resetAt: at(24), updatedAt: at(24), profileAt: at(24), settingsAt: at(24), mockSessionAt: at(24) }, A, E).profile.targetBand, E.profile.targetBand);
+  // Nilai contoh dari versi lama dibuang
+  assert.equal(mergeStates({ ...E, attempts: [{ id: 'd', module: 'Data contoh', date: at(20) }] }, B, E).attempts.length, 1);
+
+  // Akun lain masuk: hanya progres setelah akun sebelumnya keluar yang dibawa
+  const S = { ...A, updatedAt: at(23), resetAt: at(23), attempts: [{ id: 'x', date: at(20) }, { id: 'y', date: at(23) }], studyDays: ['2026-12-10', '2026-12-23'],
+    lessons: { G01: { completed: true, updatedAt: at(20) }, G02: { completed: true, updatedAt: at(23) } } };
+  const k = keepSince(S, at(22), E);
+  assert.deepEqual(k.attempts.map((a) => a.id), ['y']); assert.deepEqual(Object.keys(k.lessons), ['G02']); assert.deepEqual(k.studyDays, ['2026-12-23']);
+  assert.equal(k.profile.targetBand, E.profile.targetBand); assert.equal(k.mockSession, null); assert.equal(k.resetAt, null);
+  assert.equal(hasProgress(keepSince(S, null, E)), false); assert.equal(hasProgress(keepSince(S, at(24), E)), false);
+}
+
+// Sesi Speaking tersimpan: hanya dipakai bila pertanyaannya sama dan belum kedaluwarsa
+{
+  const turns = [{ id: 't#0', part: 1, prompt: 'P', sample: 's' }, { id: 't#1', part: 1, prompt: 'Q' }];
+  const recorded = packTurns(turns, [{ ...turns[0], transcript: 'halo', durationSec: 9, blobUrl: 'blob:x' }]);
+  assert.deepEqual(recorded, [{ id: 't#0', transcript: 'halo', durationSec: 9 }]);
+  const raw = { v: 1, savedAt: 1000, recorded, ai: null };
+  assert.equal(parseSpeaking(raw, turns, 2000).recorded[0].prompt, 'P');
+  assert.equal(parseSpeaking(raw, turns, 1001 + SPEAKING_MAX_AGE_MS), null, 'kedaluwarsa');
+  assert.equal(parseSpeaking(raw, [{ id: 'lain' }], 2000), null, 'pertanyaan berubah'); assert.equal(parseSpeaking(null, turns), null);
 }
 console.log('✓ Uji sinkronisasi akun lulus (gabung riwayat, item terbaru, reset, idempoten)');
 

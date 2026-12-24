@@ -5,9 +5,13 @@
  */
 
 import { clearAllSessions, clearMockSessions } from './testSession.js'
+import { clearSpeakingSessions } from './speakingSession.js'
+import { DEMO_MODULE } from './sync.js'
 
 const STORAGE_KEY = 'ielts-hub:v1'
 const SCHEMA_VERSION = 1
+/** API key Gemini milik pengguna: sengaja terpisah dari state utama agar tidak ikut backup dan sinkron. */
+export const AI_KEY_STORAGE = 'ielts-hub:ai-key'
 
 export const SKILLS = ['listening', 'reading', 'writing', 'speaking']
 
@@ -52,6 +56,11 @@ const defaultState = () => ({
   // Sinkronisasi akun: kapan data terakhir berubah dan kapan terakhir direset (ISO)
   updatedAt: null,
   resetAt: null,
+  // Kapan profil, pengaturan, dan sesi mock test terakhir diubah (ISO), agar perubahan lain
+  // di satu perangkat tidak menimpa bagian ini di perangkat lain
+  profileAt: null,
+  settingsAt: null,
+  mockSessionAt: null,
 })
 
 const isBrowser = typeof window !== 'undefined' && !!window.localStorage
@@ -66,6 +75,7 @@ function read() {
     return {
       ...base,
       ...parsed,
+      attempts: (parsed.attempts ?? []).filter((a) => a.module !== DEMO_MODULE),
       profile: { ...base.profile, ...parsed.profile },
       settings: { ...base.settings, ...parsed.settings, ai: { ...base.settings.ai, ...parsed.settings?.ai } },
       lessons: parsed.lessons ?? {},
@@ -98,6 +108,8 @@ function write(state, source = 'local') {
   return state
 }
 
+const nowISO = () => new Date().toISOString()
+
 export const todayISO = (d = new Date()) => {
   const tz = d.getTimezoneOffset() * 60000
   return new Date(d.getTime() - tz).toISOString().slice(0, 10)
@@ -116,11 +128,11 @@ export function updateState(updater) {
 /* ---------- Profil & pengaturan ---------- */
 export const getProfile = () => read().profile
 export const saveProfile = (patch) =>
-  updateState((s) => ({ ...s, profile: { ...s.profile, ...patch } })).profile
+  updateState((s) => ({ ...s, profile: { ...s.profile, ...patch }, profileAt: nowISO() })).profile
 
 export const getSettings = () => read().settings
 export const saveSettings = (patch) =>
-  updateState((s) => ({ ...s, settings: { ...s.settings, ...patch } })).settings
+  updateState((s) => ({ ...s, settings: { ...s.settings, ...patch }, settingsAt: nowISO() })).settings
 
 /* ---------- Riwayat latihan ---------- */
 export const getAttempts = (skill) => {
@@ -211,21 +223,26 @@ export function saveWritingAi(topicId, ai) {
 }
 
 /* ---------- Mock test ---------- */
-export const startMockSession = (mockId, examType) => {
+const clearMockRuns = () => {
   clearMockSessions()
-  return updateState((s) => ({ ...s, mockSession: { mockId, examType, results: {}, startedAt: new Date().toISOString() } })).mockSession
+  clearSpeakingSessions({ mockOnly: true })
+}
+export const startMockSession = (mockId, examType) => {
+  clearMockRuns()
+  const now = nowISO()
+  return updateState((s) => ({ ...s, mockSession: { mockId, examType, results: {}, startedAt: now }, mockSessionAt: now })).mockSession
 }
 export const saveMockStep = (key, result) =>
-  updateState((s) => (s.mockSession ? { ...s, mockSession: { ...s.mockSession, results: { ...s.mockSession.results, [key]: result } } } : s)).mockSession
+  updateState((s) => (s.mockSession ? { ...s, mockSession: { ...s.mockSession, results: { ...s.mockSession.results, [key]: result } }, mockSessionAt: nowISO() } : s)).mockSession
 export const cancelMockSession = () => {
-  clearMockSessions()
-  return updateState((s) => ({ ...s, mockSession: null }))
+  clearMockRuns()
+  return updateState((s) => ({ ...s, mockSession: null, mockSessionAt: nowISO() }))
 }
 /** Simpan hasil akhir mock test dan tutup sesi. */
 export function finishMock(entry) {
-  clearMockSessions()
+  clearMockRuns()
   const record = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, date: new Date().toISOString(), ...entry }
-  updateState((s) => ({ ...s, mocks: [...s.mocks, record], mockSession: null, studyDays: withStudyDay(s) }))
+  updateState((s) => ({ ...s, mocks: [...s.mocks, record], mockSession: null, mockSessionAt: record.date, studyDays: withStudyDay(s) }))
   return record
 }
 
@@ -314,14 +331,22 @@ export function importData(json) {
   if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.attempts)) {
     throw new Error('Format file backup tidak valid.')
   }
-  return write({ ...defaultState(), ...parsed })
+  const now = nowISO()
+  return write({ ...defaultState(), ...parsed, profileAt: now, settingsAt: now, mockSessionAt: now })
+}
+
+/** Hapus data perangkat yang tersimpan di luar state utama: tes yang sedang berjalan, rekaman, dan API key. */
+function clearSideData() {
+  clearAllSessions()
+  clearSpeakingSessions()
+  try { window.localStorage.removeItem(AI_KEY_STORAGE) } catch { /* abaikan */ }
 }
 
 /** Reset semua data. resetAt dicatat agar data lama di akun cloud tidak muncul kembali saat sinkron. */
 export const resetAll = () => {
-  clearAllSessions()
-  const now = new Date().toISOString()
-  return write({ ...defaultState(), resetAt: now })
+  clearSideData()
+  const now = nowISO()
+  return write({ ...defaultState(), resetAt: now, profileAt: now, settingsAt: now, mockSessionAt: now })
 }
 
 /** Ganti seluruh state dengan data hasil sinkronisasi akun (tanpa memicu kiriman ulang). */
@@ -329,7 +354,7 @@ export const replaceState = (state) => write({ ...defaultState(), ...state }, 's
 
 /** Kosongkan data di perangkat ini saja (misalnya saat keluar akun di komputer bersama). */
 export const clearDevice = () => {
-  clearAllSessions()
+  clearSideData()
   const theme = read().settings.theme
   const base = defaultState()
   return write({ ...base, settings: { ...base.settings, theme } }, 'sync')

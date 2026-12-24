@@ -9,21 +9,21 @@
 import { roundBand } from './scoring.js'
 import { aiLogicConfig, isAiLogicEnabled, sharedModels } from '../config/firebase.js'
 import { audioForAi } from './recordings.js'
+import { AI_KEY_STORAGE } from './storage.js'
 import { SHARED_DAILY_LIMIT, remainingToday } from './aiQuota.js'
 import { withModelFallback } from './aiModels.js'
 
-const KEY_STORAGE = 'ielts-hub:ai-key' // sengaja terpisah dari state utama agar tidak ikut backup
 export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest'
 const GEMINI_URL = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
 
 /* ---------- API key (hanya di perangkat pengguna) ---------- */
 export function getGeminiKey() {
-  try { return window.localStorage.getItem(KEY_STORAGE) ?? '' } catch { return '' }
+  try { return window.localStorage.getItem(AI_KEY_STORAGE) ?? '' } catch { return '' }
 }
 export function setGeminiKey(key) {
   try {
-    if (key) window.localStorage.setItem(KEY_STORAGE, key.trim())
-    else window.localStorage.removeItem(KEY_STORAGE)
+    if (key) window.localStorage.setItem(AI_KEY_STORAGE, key.trim())
+    else window.localStorage.removeItem(AI_KEY_STORAGE)
   } catch { /* penyimpanan penuh / diblokir */ }
 }
 

@@ -236,7 +236,7 @@ function SignedOut() {
 
       {local && (
         <p className="rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800 dark:bg-brand-500/15 dark:text-brand-100">
-          Progres yang sudah ada di perangkat ini akan digabungkan ke akun Anda setelah masuk.
+          Progres di perangkat ini yang belum tersimpan di akun lain akan digabungkan ke akun Anda setelah masuk.
         </p>
       )}
 

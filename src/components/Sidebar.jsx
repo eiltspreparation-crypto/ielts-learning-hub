@@ -39,11 +39,11 @@ export default function Sidebar({ open, onClose }) {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4 short:space-y-3 short:py-2">
           {MENU_GROUPS.map((group) => (
             <div key={group.key}>
               {group.label && (
-                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <p className="mb-1.5 px-3 text-[11px] short:mb-0.5 font-semibold uppercase tracking-wider text-slate-400">
                   {group.label}
                 </p>
               )}
@@ -55,7 +55,7 @@ export default function Sidebar({ open, onClose }) {
                       end={path === '/'}
                       onClick={onClose}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${
+                        `flex items-center gap-3 rounded-xl px-3 py-2 text-sm short:py-1.5 font-medium transition ${
                           isActive
                             ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100'
                             : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -72,11 +72,11 @@ export default function Sidebar({ open, onClose }) {
           ))}
         </nav>
 
-        <div className="m-3 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 p-4 text-white">
-          <p className="text-sm font-semibold">100% gratis & offline</p>
-          <p className="mt-1 text-xs text-white/80">Progres tersimpan di perangkat Anda. Backup lewat menu Pengaturan.</p>
+        <div className={`m-3 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 p-4 text-white short:m-2 short:p-2 ${installable && !installed ? '' : 'short:hidden'}`}>
+          <p className="text-sm font-semibold short:hidden">100% gratis & offline</p>
+          <p className="mt-1 text-xs text-white/80 short:hidden">Progres tersimpan di perangkat Anda. Backup lewat menu Pengaturan.</p>
           {installable && !installed && (
-            <button type="button" onClick={install} className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">
+            <button type="button" onClick={install} className="mt-3 inline-flex items-center gap-1.5 short:mt-0 short:w-full short:justify-center rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">
               <Download size={14} /> Instal aplikasi
             </button>
           )}
