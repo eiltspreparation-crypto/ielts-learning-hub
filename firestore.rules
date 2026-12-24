@@ -31,21 +31,22 @@ service cloud.firestore {
         && request.resource.data.count ==
           (resource != null && wibDay(resource.data.updatedAt) == wibDay(request.time) ? resource.data.count + 1 : 1);
     }
-    // Hitungan hanya boleh dihapus saat akun dihapus, agar tidak bisa direset sendiri.
-    function accountRemoved(uid) {
-      return !existsAfter(/databases/$(database)/documents/users/$(uid));
+    // Hitungan hari ini tidak bisa dihapus, juga tidak bersama data progres: dokumen progres bisa
+    // dibuat lagi, jadi menghapus keduanya akan mengembalikan jatah. Hitungan hari sebelumnya boleh dihapus.
+    function usageExpired() {
+      return resource == null || wibDay(resource.data.updatedAt) != wibDay(request.time);
     }
     // AI Feedback: 3 kali sehari, sama dengan SHARED_DAILY_LIMIT.
     match /aiUsage/{uid} {
       allow get: if isOwner(uid);
       allow create, update: if isOwner(uid) && validUsage(3);
-      allow delete: if isOwner(uid) && accountRemoved(uid);
+      allow delete: if isOwner(uid) && usageExpired();
     }
     // Percakapan dengan penguji AI: 1 kali sehari.
     match /aiChatUsage/{uid} {
       allow get: if isOwner(uid);
       allow create, update: if isOwner(uid) && validUsage(1);
-      allow delete: if isOwner(uid) && accountRemoved(uid);
+      allow delete: if isOwner(uid) && usageExpired();
     }
     match /aiUnlimited/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
