@@ -1,0 +1,590 @@
+{
+ "id": "U04",
+ "title": "Nouns and Their Partners",
+ "lead": [],
+ "objectives": [
+  "choose a, an, the or no article",
+  "separate countable and uncountable nouns and use the right quantity words",
+  "use prepositions of time, place and data",
+  "compare two or more things accurately"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- choose *a*, *an*, *the* or no article;\n- separate countable and uncountable nouns and use the right quantity words;\n- use prepositions of time, place and data;\n- compare two or more things accurately."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "Compare these two sentences from a Task 1 answer:",
+    "- ✗ Number of tourist increased with 20% on 2019, and Bali was more popular place.\n- ✓ **The** number of tourist**s** increased **by** 20% **in** 2019, and Bali was **the most** popular place.",
+    "The main words are the same. The small words around the nouns make the second sentence correct.",
+    "**Bahasa Indonesia:** Bahasa Indonesia tidak memiliki artikel, dan kata benda tidak berubah bentuk saat jamak. Karena itu, *a/an/the* dan akhiran *-s* paling sering terlupa."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| Article | *A*, *an* or *the* | Kata sandang |\n| Countable noun | A noun with a singular and a plural form | Kata benda yang dapat dihitung |\n| Uncountable noun | A noun with no plural form | Kata benda yang tidak dapat dihitung |\n| Quantifier | A word for quantity: *much, many, few* | Kata jumlah |\n| Preposition | A word that links a noun to time, place or an idea | Kata depan |\n| Comparative | The form for comparing two things | Tingkat lebih |\n| Superlative | The form for the highest or lowest in a group | Tingkat paling |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 Articles: a, an, the",
+    "**Definition.** An article comes before a noun and shows whether the listener knows which one you mean.",
+    "**Explanation.** Ask two questions. *Is the noun singular and countable?* Then it needs a determiner. *Does the listener know which one?* Then use *the*.",
+    "**Pattern.**",
+    "| Use | When | Examples |\n| --- | --- | --- |\n| a + consonant sound | One of many, or first mention | a book, **a u**niversity /ˌjuː-/ |\n| an + vowel sound | One of many, or first mention | an apple, **an h**our /ˈaʊə/ |\n| the | Already known, only one, or superlative | the sun, the best way, the book on the desk |\n| no article | Things in general; most countries and cities | Books are useful. Health is important. Indonesia |",
+    "**Examples.**",
+    "- I bought **a** jacket. **The** jacket is blue. (First mention, then known.)\n- **Education** changes lives. (Education in general.)\n- **The education** she received was excellent. (A specific education.)\n- Countries with *the*: **the** Netherlands, **the** Philippines, **the** United Kingdom, **the** United States.",
+    "**Common mistakes.**",
+    "- ✗ She is *teacher*. → ✓ She is **a** teacher.\n- ✗ *The* life in the village is quiet. → ✓ **Life** in the village is quiet.\n- ✗ *an* university, *a* hour → ✓ **a** university, **an** hour. (Listen to the sound, not the letter.)",
+    {
+     "ex": "U04-ExerciseA",
+     "label": "Exercise A",
+     "body": [
+      "**Exercise A.** Write *a*, *an*, *the* or – (no article).",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "She is \\_\\_\\_ university lecturer.",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "accept": [
+        "a"
+       ],
+       "why": "*University* starts with the sound /j/, which is a consonant sound."
+      },
+      "2": {
+       "prompt": "\\_\\_\\_ sun rises in the east.",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "accept": [
+        "the"
+       ],
+       "why": "There is only one sun"
+      },
+      "3": {
+       "prompt": "I want to buy \\_\\_\\_ umbrella.",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "accept": [
+        "an"
+       ],
+       "why": "One of many, and *umbrella* begins with a vowel sound"
+      },
+      "4": {
+       "prompt": "\\_\\_\\_ education is important for everyone.",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "accept": [
+        "–"
+       ],
+       "why": "Education in general takes no article"
+      },
+      "5": {
+       "prompt": "I saw a film last night. \\_\\_\\_ film was about a farmer.",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "accept": [
+        "the"
+       ],
+       "why": "The film was mentioned in the sentence before, so the listener knows which one."
+      },
+      "6": {
+       "prompt": "He plays \\_\\_\\_ football every Saturday.",
+       "options": [
+        "a",
+        "an",
+        "the",
+        "–"
+       ],
+       "accept": [
+        "–"
+       ],
+       "why": "Sports take no article."
+      }
+     }
+    },
+    "### 4.2 Countable and uncountable nouns",
+    "**Definition.** Countable nouns can be counted one by one: *one chair, two chairs*. Uncountable nouns are seen as a mass or an idea: *water, information*.",
+    "**Explanation.** Uncountable nouns take a singular verb, have no plural *-s* and do not take *a/an*. To count them, add a unit: *a piece of advice, two bottles of water*.",
+    "**Pattern.**",
+    "| With plural countable nouns | With uncountable nouns | With both |\n| --- | --- | --- |\n| many, a few, few, fewer | much, a little, little, less | some, any, a lot of, more, most |\n| a large number of | a large amount of | plenty of |",
+    "*A few* and *a little* mean “some”. *Few* and *little* without *a* mean “not enough”.",
+    "**Examples.**",
+    "- **Many** students have **little** money. (Not enough money.)\n- We have **a little** time, so let’s have a coffee. (Some time.)\n- **Fewer** cars produce **less** pollution.",
+    "**Learn these uncountable nouns:** advice, equipment, evidence, furniture, homework, information, knowledge, luggage, money, news, progress, research, traffic, transport, work.",
+    "**Common mistakes.**",
+    "- ✗ *informations, advices, researches, equipments* → ✓ information, advice, research, equipment\n- ✗ *Much people* → ✓ **Many** people\n- ✗ *less students* → ✓ **fewer** students",
+    {
+     "ex": "U04-ExerciseB",
+     "label": "Exercise B",
+     "body": [
+      "**Exercise B.** Choose the correct word.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "How (much / many) money do you need?",
+       "options": [
+        "much",
+        "many"
+       ],
+       "accept": [
+        "much"
+       ],
+       "why": "*Money* is uncountable; you count dollars or rupiah"
+      },
+      "2": {
+       "prompt": "Only (a little / a few) people came to the meeting.",
+       "options": [
+        "a little",
+        "a few"
+       ],
+       "accept": [
+        "a few"
+       ],
+       "why": "*People* is a plural countable noun."
+      },
+      "3": {
+       "prompt": "The website gives useful (information / informations).",
+       "options": [
+        "information",
+        "informations"
+       ],
+       "accept": [
+        "information"
+       ],
+       "why": "*Information* has no plural"
+      },
+      "4": {
+       "prompt": "We had (a little / a few) time before the exam.",
+       "options": [
+        "a little",
+        "a few"
+       ],
+       "accept": [
+        "a little"
+       ],
+       "why": "*Time* is uncountable here; *a little* means “some”"
+      },
+      "5": {
+       "prompt": "(Less / Fewer) people buy printed newspapers now.",
+       "options": [
+        "Less",
+        "Fewer"
+       ],
+       "accept": [
+        "Fewer"
+       ],
+       "why": "*People* is countable and plural, so use *fewer*"
+      }
+     }
+    },
+    "### 4.3 Prepositions",
+    "**Definition.** A preposition links a noun to another part of the sentence. It often shows time, place or direction.",
+    "**Explanation.** Many prepositions have no direct translation. Learn them inside phrases, not alone.",
+    "**Pattern and examples.**",
+    "| Preposition | Time | Place |\n| --- | --- | --- |\n| at | at 9 a.m., at night | at the station, at home |\n| on | on Monday, on 5 May | on the wall, on the second floor |\n| in | in 2020, in June, in the morning | in Jakarta, in a room |\n| since / for | since 2019 / for five years | – |",
+    "**Prepositions for data (Writing Task 1)**",
+    "| Phrase | Example |\n| --- | --- |\n| rise/fall **by** (the change) | Sales rose **by** 10%. |\n| rise/fall **to** (the final figure) | Sales rose **to** 50%. |\n| **from** … **to** … | Sales rose **from** 40% **to** 50%. |\n| an increase/decrease **in** (the thing) | an increase **in** sales |\n| an increase **of** (the amount) | an increase **of** 200 units |\n| stand **at** / peak **at** | The figure peaked **at** 75%. |",
+    "**Word + preposition:** interested **in**, responsible **for**, similar **to**, different **from**, depend **on**, effect **on**, reason **for**, solution **to**, good **at**.",
+    "**Common mistakes.**",
+    "- ✗ I discussed *about* the plan. → ✓ I **discussed** the plan.\n- ✗ on *2020*, in *Monday* → ✓ **in** 2020, **on** Monday\n- ✗ I went to *abroad*. → ✓ I went **abroad**.\n- ✗ go to *home* → ✓ go **home**",
+    "**Bahasa Indonesia:** *Membahas tentang* menjadi *discuss* saja, tanpa *about*. Begitu juga *masuk ke ruangan* = *enter the room*, bukan *enter to the room*.",
+    {
+     "ex": "U04-ExerciseC",
+     "label": "Exercise C",
+     "body": [
+      "**Exercise C.** Write one preposition.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "I was born \\_\\_\\_ 17 August.",
+       "accept": [
+        "on"
+       ],
+       "why": "*On* goes with dates"
+      },
+      "2": {
+       "prompt": "The museum opens \\_\\_\\_ 9 a.m.",
+       "accept": [
+        "at"
+       ],
+       "why": "*At* goes with clock times"
+      },
+      "3": {
+       "prompt": "She has lived here \\_\\_\\_ five years.",
+       "accept": [
+        "for"
+       ],
+       "why": "Use *for* with a length of time and *since* with a starting point."
+      },
+      "4": {
+       "prompt": "Smoking has a bad effect \\_\\_\\_ health.",
+       "accept": [
+        "on"
+       ],
+       "why": "*Effect* takes *on*"
+      },
+      "5": {
+       "prompt": "There was an increase \\_\\_\\_ sales.",
+       "accept": [
+        "in"
+       ],
+       "why": "*An increase **in*** names the thing that changed. ***From** … to* gives the start and the end."
+      },
+      "6": {
+       "prompt": "He is interested \\_\\_\\_ history.",
+       "accept": [
+        "in"
+       ],
+       "why": "*Interested* takes *in*"
+      },
+      "7": {
+       "prompt": "The figure rose \\_\\_\\_ 20% to 35%.",
+       "accept": [
+        "from"
+       ],
+       "why": "*An increase **in*** names the thing that changed. ***From** … to* gives the start and the end."
+      }
+     }
+    },
+    "### 4.4 Comparatives and superlatives",
+    "**Definition.** A comparative compares two things. A superlative shows the top or bottom of a group of three or more.",
+    "**Pattern.**",
+    "| Adjective | Comparative | Superlative |\n| --- | --- | --- |\n| One syllable: cheap | cheap**er** than | the cheap**est** |\n| Ends in one vowel + one consonant: big | big**ger** than | the big**gest** |\n| Ends in -y: busy | bus**ier** than | the bus**iest** |\n| Longer: expensive | **more** expensive than | the **most** expensive |\n| Irregular: good / bad / far | better / worse / further | the best / the worst / the furthest |",
+    "**Explanation.** Use *as … as* for equal things and *not as … as* for unequal things. Add a degree word to be more exact: *slightly, much, far, considerably*.",
+    "**Examples.**",
+    "- Trains are **much faster than** buses.\n- The south is **not as crowded as** the north.\n- Tokyo was **by far the largest** city in the table.\n- The price in 2020 was **twice as high as** the price in 2010.\n- **The more** you practise, **the better** you become.",
+    "**Common mistakes.**",
+    "- ✗ *more cheaper* → ✓ **cheaper**\n- ✗ *the most big* → ✓ **the biggest**\n- ✗ The population of China is larger than *Japan*. → ✓ … larger than **that of Japan**. (Compare a population with a population.)",
+    {
+     "ex": "U04-ExerciseD",
+     "label": "Exercise D",
+     "body": [
+      "**Exercise D.** Write the correct form of the adjective.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Jakarta is \\_\\_\\_ (large) than Bogor.",
+       "accept": [
+        "larger"
+       ],
+       "why": "One syllable + *than*: *larger*"
+      },
+      "2": {
+       "prompt": "This is the \\_\\_\\_ (expensive) phone in the shop.",
+       "accept": [
+        "most expensive"
+       ],
+       "self": true,
+       "why": "*The* + a long adjective: *most expensive*"
+      },
+      "3": {
+       "prompt": "Her English is \\_\\_\\_ (good) than mine.",
+       "accept": [
+        "better"
+       ],
+       "why": "*Good* is irregular: *better*"
+      },
+      "4": {
+       "prompt": "Today is not as \\_\\_\\_ (hot) as yesterday.",
+       "accept": [
+        "hot"
+       ],
+       "why": "The adjective does not change between *as* and *as*."
+      },
+      "5": {
+       "prompt": "The bus is \\_\\_\\_ (cheap) than the plane, but it takes longer.",
+       "accept": [
+        "cheaper"
+       ],
+       "why": "One syllable + *than*: *cheaper*"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "This short description uses invented data.",
+    "| Town | Average monthly rent (US$) | Average journey to work (minutes) |\n| --- | --- | --- |\n| Aldon | 300 | 45 |\n| Brill | 450 | 30 |\n| Corley | 600 | 15 |",
+    "> Corley is **the most expensive** of **the** three towns, with **an** average rent **of** $600. This is **twice as high as** the rent **in** Aldon. However, people **in** Corley have **the shortest** journey to work, **at** 15 minutes. In general, **the higher** the rent, **the shorter** the journey.",
+    "Notice *the three towns* (known from the table), *an average rent of $600* (preposition for data) and three kinds of comparison."
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | Common collocation |\n| --- | --- | --- | --- | --- |\n| amount | noun | /əˈmaʊnt/ | jumlah (tak terhitung) | a large amount **of** water |\n| equipment | noun, uncountable | /ɪˈkwɪpmənt/ | peralatan | sports equipment |\n| evidence | noun, uncountable | /ˈevɪdəns/ | bukti | strong evidence |\n| figure | noun | /ˈfɪɡə/ | angka | the figure rose **to** 40% |\n| journey | noun | /ˈdʒɜːni/ | perjalanan | a long journey |\n| research | noun, uncountable | /rɪˈsɜːtʃ/ | penelitian | carry out research |\n| slightly | adverb | /ˈslaɪtli/ | sedikit | slightly higher than |",
+    "**Synonyms for Task 1:** *amount* (uncountable) and *number* (countable) are not equal. Write *the **number** of cars* but *the **amount** of traffic*."
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: The Noun Check",
+   "blocks": [
+    "For each noun, ask four questions in this order.",
+    "1. Is it countable? If not, use no *a/an* and no plural.\n2. Is it singular or plural? If plural, add *-s* or the irregular form.\n3. Does the reader know which one? If yes, use *the*.\n4. Which preposition does this noun or verb take?",
+    "Try it: ✗ *Government gave advices for student.*",
+    "- *government*: known in the country → **the** government\n- *advice*: uncountable → **advice**\n- *student*: general and plural → **students**\n- *give advice **to***\n- ✓ **The government gave advice to students.**"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice:",
+    "1. **Listening:** plural *-s* is quiet but important. Use grammar to check it: *three ticket**s***.\n2. **Reading:** look for the superlative trap. *One of the oldest* does not mean *the oldest*.\n3. **Writing Task 1:** separate *by* (change) and *to* (result). They give different facts.\n4. **Speaking Part 3:** comparisons make answers longer in a natural way: *Older people are usually more careful with money than teenagers.*",
+    "**Bahasa Indonesia:** *Rose by 10%* berarti naik sebesar 10%. *Rose to 10%* berarti naik hingga mencapai 10%. Salah preposisi berarti salah data."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Correction | Why |\n| --- | --- | --- |\n| I have a homework. | I have **some homework**. | Uncountable |\n| Internet is useful. | **The internet** is useful. | *Internet* normally takes *the* |\n| Two childs | Two **children** | Irregular plural |\n| He is good in maths. | He is good **at** maths. | Fixed preposition |\n| It is more better. | It is **better** (*or* much better). | One comparative form only |\n| Most of people agree. | **Most people** agree. | No *of* without *the* |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    {
+     "ex": "U04-TaskE",
+     "label": "Task E",
+     "body": [
+      "**Task E.** Use the hint to correct each sentence.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "My uncle is engineer. (article)",
+       "accept": [
+        "My uncle is an engineer."
+       ],
+       "self": true,
+       "why": "A job needs an article, and *engineer* begins with a vowel sound"
+      },
+      "2": {
+       "prompt": "She gave me many informations. (uncountable)",
+       "accept": [
+        "She gave me a lot of information."
+       ],
+       "self": true,
+       "why": "*Information* takes *a lot of* or *some*, never *many* or *-s*"
+      },
+      "3": {
+       "prompt": "The course starts in Monday. (preposition)",
+       "accept": [
+        "The course starts on Monday."
+       ],
+       "self": true,
+       "why": "*On* goes with days"
+      },
+      "4": {
+       "prompt": "This road is more dangerous that that one. (comparison word)",
+       "accept": [
+        "This road is more dangerous than that one."
+       ],
+       "self": true,
+       "why": "*Than* follows a comparative; *that* is a different word"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U04-TaskF",
+     "label": "Task F",
+     "body": [
+      "**Task F.** Correct one mistake in each sentence.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The amount of tourists has increased.",
+       "accept": [
+        "The number of tourists has increased."
+       ],
+       "self": true,
+       "why": "*Tourists* is countable, so use *number*, not *amount*"
+      },
+      "2": {
+       "prompt": "Sales fell to 10%, from 50% to 40%.",
+       "accept": [
+        "Sales fell by 10 percentage points, from 50% to 40%."
+       ],
+       "self": true,
+       "why": "From 50% to 40% is a change of 10 percentage points. *To 10%* would mean the final figure was 10%."
+      },
+      "3": {
+       "prompt": "It was the most cold day of the year.",
+       "accept": [
+        "It was the coldest day of the year."
+       ],
+       "self": true,
+       "why": "One syllable: *cold, colder, the coldest*"
+      },
+      "4": {
+       "prompt": "We discussed about the environment.",
+       "accept": [
+        "We discussed the environment."
+       ],
+       "self": true,
+       "why": "*Discuss* takes a direct object"
+      },
+      "5": {
+       "prompt": "There were less accidents in 2022.",
+       "accept": [
+        "There were fewer accidents in 2022."
+       ],
+       "self": true,
+       "why": "*Accidents* is countable, so use *fewer*"
+      },
+      "6": {
+       "prompt": "The salaries in Oslo are higher than Lisbon.",
+       "accept": [
+        "The salaries in Oslo are higher than those in Lisbon."
+       ],
+       "self": true,
+       "why": "Compare salaries with salaries, not with a city. *Those in* replaces *the salaries in*."
+      }
+     }
+    },
+    {
+     "ex": "U04-TaskG",
+     "label": "Task G",
+     "body": [
+      "**Task G.** Write three or four sentences about this invented table. Use one superlative, one comparative and one data preposition.",
+      "| Drink | Price (US$) | Cups sold per day |\n| --- | --- | --- |\n| Tea | 1 | 120 |\n| Coffee | 2 | 200 |\n| Juice | 3 | 80 |"
+     ],
+     "sample": "Coffee was **the most popular** drink, with sales **of** 200 cups per day. Juice was **more expensive than** tea and coffee, **at** $3. It was also the least popular drink. Tea was the cheapest, but it sold **fewer** cups **than** coffee."
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Exercise A:** 1 a · 2 The · 3 an · 4 – · 5 The · 6 –\n- **Exercise B:** 1 much · 2 a few · 3 information · 4 a little · 5 Fewer\n- **Exercise C:** 1 on · 2 at · 3 for · 4 on · 5 in · 6 in · 7 from\n- **Exercise D:** 1 larger · 2 most expensive · 3 better · 4 hot · 5 cheaper\n- **Task E:** 1 My uncle is **an** engineer. · 2 She gave me **a lot of information**. · 3 The course starts **on** Monday. · 4 This road is more dangerous **than** that one.\n- **Task F:** 1 The **number** of tourists has increased. · 2 Sales fell **by** 10 percentage points, from 50% to 40%. · 3 It was the **coldest** day of the year. · 4 We **discussed** the environment. · 5 There were **fewer** accidents in 2022. · 6 The salaries in Oslo are higher than **those in** Lisbon.\n- **Task G, sample:** Coffee was **the most popular** drink, with sales **of** 200 cups per day. Juice was **more expensive than** tea and coffee, **at** $3. It was also the least popular drink. Tea was the cheapest, but it sold **fewer** cups **than** coffee."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "- **A1:** *University* starts with the sound /j/, which is a consonant sound.\n- **A5:** The film was mentioned in the sentence before, so the listener knows which one.\n- **A6:** Sports take no article.\n- **B2:** *People* is a plural countable noun.\n- **C3:** Use *for* with a length of time and *since* with a starting point.\n- **C5 and C7:** *An increase **in*** names the thing that changed. ***From** … to* gives the start and the end.\n- **D4:** The adjective does not change between *as* and *as*.\n- **F2:** From 50% to 40% is a change of 10 percentage points. *To 10%* would mean the final figure was 10%.\n- **F6:** Compare salaries with salaries, not with a city. *Those in* replaces *the salaries in*.",
+    "### Other answers explained",
+    "| Question | Explanation |\n| --- | --- |\n| A2 | There is only one sun |\n| A3 | One of many, and *umbrella* begins with a vowel sound |\n| A4 | Education in general takes no article |\n| B1 | *Money* is uncountable; you count dollars or rupiah |\n| B3 | *Information* has no plural |\n| B4 | *Time* is uncountable here; *a little* means “some” |\n| B5 | *People* is countable and plural, so use *fewer* |\n| C1 | *On* goes with dates |\n| C2 | *At* goes with clock times |\n| C4 | *Effect* takes *on* |\n| C6 | *Interested* takes *in* |\n| D1 | One syllable + *than*: *larger* |\n| D2 | *The* + a long adjective: *most expensive* |\n| D3 | *Good* is irregular: *better* |\n| D5 | One syllable + *than*: *cheaper* |\n| E1 | A job needs an article, and *engineer* begins with a vowel sound |\n| E2 | *Information* takes *a lot of* or *some*, never *many* or *-s* |\n| E3 | *On* goes with days |\n| E4 | *Than* follows a comparative; *that* is a different word |\n| F1 | *Tourists* is countable, so use *number*, not *amount* |\n| F3 | One syllable: *cold, colder, the coldest* |\n| F4 | *Discuss* takes a direct object |\n| F5 | *Accidents* is countable, so use *fewer* |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "A singular countable noun needs a determiner. Uncountable nouns such as *information* and *advice* have no plural. Use *by* for a change and *to* for a result. Use *-er* or *more*, never both. Compare the same kind of thing on each side."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "- [ ] I can explain why I chose *a*, *an*, *the* or no article.\n- [ ] I can list ten uncountable nouns.\n- [ ] I can use *by*, *to*, *from*, *in* and *of* with data.\n- [ ] I can write correct comparatives and superlatives.\n- [ ] I scored at least 24 out of 33 in Exercises A–D and Tasks E–F.",
+    "Keep a list of every noun + preposition phrase you got wrong. Review it for five minutes a day this week."
+   ]
+  }
+ ],
+ "tracks": {}
+}

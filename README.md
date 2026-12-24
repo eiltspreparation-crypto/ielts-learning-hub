@@ -20,7 +20,7 @@ Semuanya gratis: tanpa domain, server, atau API berbayar.
 ## Tahap pengembangan
 
 1. Tampilan aplikasi (Dashboard)
-2. Grammar dan Vocabulary
+2. Materi dasar Basic IELTS (32 unit) dan flashcard kosakata
 3. Listening dan Reading
 4. Writing
 5. Speaking
@@ -51,7 +51,7 @@ npm run lint
 ```
 public/            audio/, images/, icons/, manifest.json
 src/components/    Navbar, Sidebar, Footer, Timer, QuestionCard, ComingSoon, BandChart
-src/pages/         Dashboard, Listening, Reading, Writing, Speaking, Grammar, Vocabulary, MockTest, Progress, Settings
+src/pages/         Dashboard, Listening, Reading, Writing, Speaking, Course (Basic IELTS), Vocabulary, MockTest, Progress, Settings
 src/data/          bank soal, materi, dan modules.js (daftar menu/modul)
 src/data/packages/ paket mock test, satu JSON per paket (dibuat oleh scripts/import-packages.mjs)
 src/hooks/         useAppState (state LocalStorage yang reaktif)
@@ -124,6 +124,18 @@ npx firebase-tools emulators:start --only auth,firestore --project demo-ielts
 VITE_FIREBASE_API_KEY=demo VITE_FIREBASE_AUTH_DOMAIN=demo-ielts.firebaseapp.com VITE_FIREBASE_PROJECT_ID=demo-ielts \
 VITE_FIREBASE_APP_ID=1:1:web:1 VITE_FIREBASE_EMULATOR=1 npm run dev
 ```
+
+## Materi Basic IELTS
+
+Naskah sumber ada di `content/basic-ielts.md` dan naskah rekaman di `content/basic-ielts-tracks.json`. Setelah mengubahnya, jalankan:
+
+```bash
+node scripts/import-course.mjs   # membuat ulang src/data/course/ dan src/data/vocabulary.js
+npm test
+```
+
+Rekaman: simpan MP3 di `public/audio/course/` dengan nama `track-<unit>-<nomor>.mp3`, misalnya Track 7.1 menjadi `track-7-1.mp3`.
+Aplikasi langsung memakainya. Selama file belum ada, naskahnya dibacakan suara browser. Daftar 36 track ada di `content/basic-ielts-tracks.json`.
 
 ## Suara AI penguji dan kosakata
 

@@ -1,0 +1,2274 @@
+{
+ "id": "U31B",
+ "title": "Level 3: Exam Simulation 2",
+ "lead": [
+  "This is a second original test at the same level. It is **not** an official test, and its difficulty has not been measured on real candidates. Steps 1–9 are the same as in the first simulation, so read them there. Leave at least one week between the two tests, and work on your main limit in between.",
+  "**Bahasa Indonesia:** Bandingkan hasil kedua simulasi *per bagian*, bukan hanya totalnya. Jawaban ada di tab *Kunci & pembahasan*.",
+  "General Training candidates do Sections 1 and 2 at the end of the Reading paper, and then Passage 1 as Section 3."
+ ],
+ "objectives": [],
+ "sections": [
+  {
+   "step": 10,
+   "title": "Guided Practice: Listening and Reading",
+   "blocks": [
+    "# Listening",
+    {
+     "ex": "U31B-L-Q1–10",
+     "label": "1–10",
+     "body": [
+      "### Part 1: questions 1–10",
+      {
+       "audio": "31.5"
+      },
+      "Play Track 31.5. Complete the notes. Write **ONE WORD AND/OR A NUMBER** for each answer.",
+      "| Bramble Farm Holidays: booking |  |\n| --- | --- |\n| Name of cottage | **1** \\_\\_\\_ Cottage |\n| Number of people | **2** \\_\\_\\_ |\n| Date of arrival | **3** \\_\\_\\_ August |\n| Number of nights | **4** \\_\\_\\_ |\n| Total price | £**5** \\_\\_\\_ |\n| Deposit | £**6** \\_\\_\\_ |\n| Customer | Helen **7** \\_\\_\\_ |\n| Dogs allowed only in | the **8** \\_\\_\\_ |\n| Customer should bring | **9** \\_\\_\\_ |\n| Key is kept | in a box beside the **10** \\_\\_\\_ |",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "accept": [
+        "Willow"
+       ],
+       "why": "Oak Cottage is taken; “Willow Cottage is free”"
+      },
+      "2": {
+       "accept": [
+        "five",
+        "5"
+       ],
+       "why": "Four in the family plus her mother: “five altogether”. It sleeps six"
+      },
+      "3": {
+       "accept": [
+        "fourteenth",
+        "14th",
+        "14"
+       ],
+       "why": "The day after the thirteenth"
+      },
+      "4": {
+       "accept": [
+        "six",
+        "6"
+       ],
+       "why": "They wanted a week, but “let’s say six nights”"
+      },
+      "5": {
+       "accept": [
+        "480"
+       ],
+       "why": "6 × £80 = £480"
+      },
+      "6": {
+       "accept": [
+        "ninety",
+        "90"
+       ],
+       "why": "£120 is usual; for less than a week it is £90"
+      },
+      "7": {
+       "accept": [
+        "Brandt"
+       ],
+       "why": "Spelled B-R-A-N-D-T"
+      },
+      "8": {
+       "accept": [
+        "kitchen"
+       ],
+       "why": "“as long as they stay in the kitchen”"
+      },
+      "9": {
+       "accept": [
+        "towels"
+       ],
+       "why": "Sheets are provided; “please bring your own towels”"
+      },
+      "10": {
+       "accept": [
+        "gate"
+       ],
+       "why": "The box is “next to the gate”; the front door was the old place"
+      }
+     }
+    },
+    "### Part 2: questions 11–20",
+    "Play Track 31.6.",
+    {
+     "audio": "31.6"
+    },
+    {
+     "ex": "U31B-L-Q11–15",
+     "label": "Questions 11–15",
+     "body": [
+      "**Questions 11–15.** Choose the correct letter, A, B or C.",
+      {
+       "q": [
+        "11"
+       ]
+      },
+      {
+       "q": [
+        "12"
+       ]
+      },
+      {
+       "q": [
+        "13"
+       ]
+      },
+      {
+       "q": [
+        "14"
+       ]
+      },
+      {
+       "q": [
+        "15"
+       ]
+      }
+     ],
+     "questions": {
+      "11": {
+       "prompt": "The festival began as",
+       "choices": [
+        {
+         "key": "A",
+         "text": "a party for fishermen."
+        },
+        {
+         "key": "B",
+         "text": "a school event."
+        },
+        {
+         "key": "C",
+         "text": "a plan to attract tourists."
+        }
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "“it started… as a party for the fishermen”; schools joined later"
+      },
+      "12": {
+       "prompt": "What is new this year?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "Visitors have to pay to enter."
+        },
+        {
+         "key": "B",
+         "text": "The festival is in a different month."
+        },
+        {
+         "key": "C",
+         "text": "The festival lasts longer."
+        }
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "Three days instead of two; the month and free entry have not changed"
+      },
+      "13": {
+       "prompt": "How does the speaker advise most visitors to reach the festival?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "by bus from outside the town"
+        },
+        {
+         "key": "B",
+         "text": "by train"
+        },
+        {
+         "key": "C",
+         "text": "by bicycle"
+        }
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "Leave the car outside town and take a bus. There are no trains, and cycling is only for people nearby"
+      },
+      "14": {
+       "prompt": "Visitors are asked to bring",
+       "choices": [
+        {
+         "key": "A",
+         "text": "a plate."
+        },
+        {
+         "key": "B",
+         "text": "a cup."
+        },
+        {
+         "key": "C",
+         "text": "a rubbish bag."
+        }
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“bring a cup from home”; no plate is needed"
+      },
+      "15": {
+       "prompt": "This year, the money will help",
+       "choices": [
+        {
+         "key": "A",
+         "text": "a hospital."
+        },
+        {
+         "key": "B",
+         "text": "a lifeboat."
+        },
+        {
+         "key": "C",
+         "text": "a school."
+        }
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "The primary school; the hospital and lifeboat were helped in the past"
+      }
+     }
+    },
+    {
+     "ex": "U31B-L-Q16–20",
+     "label": "Questions 16–20",
+     "body": [
+      "**Questions 16–20.** What does the speaker say about each event? Choose **FIVE** answers from the box and write the correct letter, A–G.",
+      "|  | Information |\n| --- | --- |\n| A | Tickets must be bought in advance. |\n| B | It is only for children. |\n| C | It is in a different place from before. |\n| D | It has a new judge. |\n| E | It is cheaper for local people. |\n| F | It includes live music. |\n| G | It will be shown on television. |",
+      {
+       "q": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+       ]
+      }
+     ],
+     "questions": {
+      "16": {
+       "prompt": "Opening dinner",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "No tickets at the door; buy before Thursday"
+      },
+      "17": {
+       "prompt": "Bread workshop",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“only for people under twelve”. The church hall is “as usual”, so C is wrong"
+      },
+      "18": {
+       "prompt": "Fish market",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "It moves from the harbour wall to the square"
+      },
+      "19": {
+       "prompt": "Street kitchen",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "F"
+       ],
+       "why": "Four bands will be playing"
+      },
+      "20": {
+       "prompt": "Cake competition",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "Mrs Oakley is replaced by a television baker. The competition itself is not on television"
+      }
+     }
+    },
+    "### Part 3: questions 21–30",
+    "Play Track 31.7.",
+    {
+     "audio": "31.7"
+    },
+    {
+     "ex": "U31B-L-Q21–25",
+     "label": "Questions 21–25",
+     "body": [
+      "**Questions 21–25.** Choose the correct letter, A, B or C.",
+      {
+       "q": [
+        "21"
+       ]
+      },
+      {
+       "q": [
+        "22"
+       ]
+      },
+      {
+       "q": [
+        "23"
+       ]
+      },
+      {
+       "q": [
+        "24"
+       ]
+      },
+      {
+       "q": [
+        "25"
+       ]
+      }
+     ],
+     "questions": {
+      "21": {
+       "prompt": "Why did Ella and Marcus choose this topic?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "They read an article about it."
+        },
+        {
+         "key": "B",
+         "text": "They disagreed with each other."
+        },
+        {
+         "key": "C",
+         "text": "Their tutor suggested it."
+        }
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“we had an argument”; articles exist, but they are not the reason"
+      },
+      "22": {
+       "prompt": "In the first trial, the students with laptops",
+       "choices": [
+        {
+         "key": "A",
+         "text": "wrote more words."
+        },
+        {
+         "key": "B",
+         "text": "got much better results."
+        },
+        {
+         "key": "C",
+         "text": "finished more quickly."
+        }
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "“wrote much more”; the test results were almost the same"
+      },
+      "23": {
+       "prompt": "What was the main problem with the first trial?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "There were too few people."
+        },
+        {
+         "key": "B",
+         "text": "The talk was too long."
+        },
+        {
+         "key": "C",
+         "text": "The test was too easy."
+        }
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“The questions weren’t difficult enough”; group size “isn’t the real problem”"
+      },
+      "24": {
+       "prompt": "What surprised Ella?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "Many students do not read their notes again."
+        },
+        {
+         "key": "B",
+         "text": "Most students prefer to use a pen."
+        },
+        {
+         "key": "C",
+         "text": "Few students attend all their lectures."
+        }
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "“more than half never look at them at all”"
+      },
+      "25": {
+       "prompt": "Dr Khan suggests that they should",
+       "choices": [
+        {
+         "key": "A",
+         "text": "use a shorter recording."
+        },
+        {
+         "key": "B",
+         "text": "add another group."
+        },
+        {
+         "key": "C",
+         "text": "interview the participants."
+        }
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“Why not add a third one…?”"
+      }
+     }
+    },
+    {
+     "ex": "U31B-L-Q26–30",
+     "label": "Questions 26–30",
+     "body": [
+      "**Questions 26–30.** Complete the plan. Write **ONE WORD ONLY** for each answer.",
+      "> **Second experiment**\n>\n> - Participants: first-year **26** \\_\\_\\_ students\n> - Recording: a talk about **27** \\_\\_\\_\n> - Test: after one **28** \\_\\_\\_\n> - To encourage people to return: give each person a **29** \\_\\_\\_\n> - Present the results as a **30** \\_\\_\\_",
+      {
+       "q": [
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+       ]
+      }
+     ],
+     "questions": {
+      "26": {
+       "accept": [
+        "history"
+       ],
+       "why": "“first-year history students”; psychology students were used before"
+      },
+      "27": {
+       "accept": [
+        "bees"
+       ],
+       "why": "“a recording about bees”; the first talk was about memory"
+      },
+      "28": {
+       "accept": [
+        "week"
+       ],
+       "why": "“we’ll wait for a week”"
+      },
+      "29": {
+       "accept": [
+        "voucher"
+       ],
+       "why": "Vouchers from the student shop; one each, so the singular fits after *a*"
+      },
+      "30": {
+       "accept": [
+        "poster"
+       ],
+       "why": "Marcus does not like speaking, and a full report is not needed"
+      }
+     }
+    },
+    {
+     "ex": "U31B-L-Q31–40",
+     "label": "31–40",
+     "body": [
+      "### Part 4: questions 31–40",
+      {
+       "audio": "31.8"
+      },
+      "Play Track 31.8. Complete the notes. Write **ONE WORD ONLY** for each answer.",
+      "> **The history of lighthouses**\n>\n> **Alexandria**\n>\n> - purpose: to guide ships into the **31** \\_\\_\\_\n> - finally destroyed by **32** \\_\\_\\_\n>\n> **Early lighthouses**\n>\n> - towers with fires that burned wood or **33** \\_\\_\\_\n>\n> **Eddystone Rocks, England**\n>\n> - 1698: Winstanley’s tower, made of **34** \\_\\_\\_\n> - 1703: destroyed by a **35** \\_\\_\\_\n> - Smeaton’s tower: its shape was copied from a **36** \\_\\_\\_\n> - its stone blocks fitted together like a **37** \\_\\_\\_\n>\n> **Light and people**\n>\n> - Fresnel’s lens used less **38** \\_\\_\\_\n> - the main complaint of keepers was **39** \\_\\_\\_\n> - many old lighthouses are now **40** \\_\\_\\_",
+      {
+       "q": [
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+       ]
+      }
+     ],
+     "questions": {
+      "31": {
+       "accept": [
+        "harbour"
+       ],
+       "why": "“to guide ships safely into the harbour”"
+      },
+      "32": {
+       "accept": [
+        "earthquakes"
+       ],
+       "why": "“it wasn’t war… but a series of earthquakes”"
+      },
+      "33": {
+       "accept": [
+        "coal"
+       ],
+       "why": "“Some burned wood, and others used coal”"
+      },
+      "34": {
+       "accept": [
+        "wood"
+       ],
+       "why": "“It was made of wood”"
+      },
+      "35": {
+       "accept": [
+        "storm"
+       ],
+       "why": "“a terrible storm hit the country”"
+      },
+      "36": {
+       "accept": [
+        "oak",
+        "tree"
+       ],
+       "why": "“an old oak tree is wide at the bottom”"
+      },
+      "37": {
+       "accept": [
+        "puzzle"
+       ],
+       "why": "“like the pieces of a puzzle”"
+      },
+      "38": {
+       "accept": [
+        "glass"
+       ],
+       "why": "“It needed much less glass”"
+      },
+      "39": {
+       "accept": [
+        "loneliness"
+       ],
+       "why": "“What they mention again and again is loneliness”; *danger* is the common idea"
+      },
+      "40": {
+       "accept": [
+        "hotels"
+       ],
+       "why": "A few are museums, but “a surprising number” are hotels"
+      }
+     }
+    },
+    "# Reading: Academic",
+    "Answer all 40 questions in 60 minutes.",
+    "### Reading Passage 1: questions 1–13",
+    "> **Going Up: A Short History of the Lift**\n>\n> Without the lift, the modern city could not exist. Few people will climb more than five or six floors every day, and until the middle of the nineteenth century this simple fact decided how tall most buildings could be. The lift changed that. Yet the machine itself was not a new idea. What was new was the belief that it was safe.\n>\n> Machines for raising goods are very old. In the Colosseum in Rome, wild animals were brought up to the arena in wooden cages, which teams of men lifted by turning large wheels. Similar machines were later used in mines and in tall warehouses. They all had the same weakness. They hung from a rope, and if the rope broke, everything fell. For a sack of flour, this was a pity. For a person, it was a disaster, and sensible people used the stairs.\n>\n> The man who solved the problem was Elisha Otis, a mechanic who worked for a company that made beds in Yonkers, near New York. In the early 1850s he was asked to move heavy equipment between the floors of the factory. He designed a platform with a strong spring at the top. While the rope was tight, it held the spring flat. If the rope broke, the spring opened and pushed two pieces of metal into the sides of the shaft, and the platform stopped at once.\n>\n> Otis started a business, but at first there was little interest. So in 1854, he arranged a performance. At a great exhibition in New York, he stood on a platform high above the crowd and ordered the rope to be cut. The platform fell a few centimetres and stopped. “All safe,” he told the audience. Orders began to arrive. In 1857, his company installed a passenger lift in a five-storey shop on Broadway, which sold glass and china. It was driven by a steam engine and moved more slowly than a person walks. Many visitors came to see it, but customers did not trust it, and it was closed after about three years.\n>\n> By the 1870s, however, lifts were appearing in offices and hotels, and they turned the value of a building upside down. Before that time, the best rooms were on the first or second floor. The rooms under the roof were hot in summer, cold in winter and tiring to reach, and they were given to servants. Once a machine did the climbing, the top floors became attractive. They had light, clean air and wonderful views, and their price rose. The word *penthouse*, which had once meant a simple shelter built against a wall, came to mean the most expensive flat in the building.\n>\n> In 1880, the German engineer Werner von Siemens showed the first electric lift at an exhibition in Mannheim. Electricity soon replaced steam. Early lifts still needed a trained operator, who controlled the speed and opened the doors. Automatic lifts were possible by the beginning of the twentieth century, but passengers disliked them. They stepped in, saw nobody in uniform and stepped out again. This began to change in 1945, when thousands of operators in New York went on strike. For several days, a great many people could not reach their offices, and the city lost a fortune. The owners of buildings became much more interested in lifts without operators. To make passengers feel safe, companies added a telephone, a large red button marked *stop* and a calm recorded voice. Within twenty years or so, the operator had almost disappeared.\n>\n> Today, the limit is once again the rope. In a very tall building, a steel rope becomes so heavy that it can hardly carry its own weight, and one journey of more than about five hundred metres is impractical. Passengers in the highest towers therefore change lifts on the way up. Engineers are now testing lighter materials, and even lifts that move without any rope at all. If they succeed, Otis’s spring may finally be out of work.",
+    {
+     "ex": "U31B-A-Q1–7",
+     "label": "Questions 1–7",
+     "body": [
+      "**Questions 1–7.** Do these statements agree with the information in the passage? Write *TRUE*, *FALSE* or *NOT GIVEN*.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Lifting machines were first used in the nineteenth century.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "Machines for raising goods were used in ancient Rome"
+      },
+      "2": {
+       "prompt": "Otis was employed by a manufacturer of beds when he designed his safety device.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“a mechanic who worked for a company that made beds”"
+      },
+      "3": {
+       "prompt": "Otis’s business was successful from the beginning.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "“at first there was little interest”"
+      },
+      "4": {
+       "prompt": "The lift in the shop on Broadway used steam power.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“driven by a steam engine”"
+      },
+      "5": {
+       "prompt": "Siemens’ lift was faster than earlier lifts.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "The passage says that it was electric, but does not compare its speed"
+      },
+      "6": {
+       "prompt": "Lifts without operators could have been used before 1945.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "They “were possible by the beginning of the twentieth century”"
+      },
+      "7": {
+       "prompt": "Most lift operators later found work in other industries.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "The operators’ later work is not mentioned"
+      }
+     }
+    },
+    {
+     "ex": "U31B-A-Q8–13",
+     "label": "Questions 8–13",
+     "body": [
+      "**Questions 8–13.** Complete the notes. Write **ONE WORD ONLY** from the passage for each answer.",
+      "> - Otis’s invention: when the rope broke, a **8** \\_\\_\\_ pushed metal into the sides of the shaft\n> - before lifts, rooms at the top of a building were for **9** \\_\\_\\_\n> - after lifts, people paid more for light, air and good **10** \\_\\_\\_\n> - 1945: during the strike, many people could not get to their **11** \\_\\_\\_\n> - automatic lifts were given a stop button, a telephone and a recorded **12** \\_\\_\\_\n> - very tall buildings: the main problem is the weight of the **13** \\_\\_\\_",
+      {
+       "q": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+       ]
+      }
+     ],
+     "questions": {
+      "8": {
+       "accept": [
+        "spring"
+       ],
+       "why": "“the spring opened and pushed two pieces of metal”"
+      },
+      "9": {
+       "accept": [
+        "servants"
+       ],
+       "why": "“they were given to servants”"
+      },
+      "10": {
+       "accept": [
+        "views"
+       ],
+       "why": "“light, clean air and wonderful views”"
+      },
+      "11": {
+       "accept": [
+        "offices"
+       ],
+       "why": "“could not reach their offices”"
+      },
+      "12": {
+       "accept": [
+        "voice"
+       ],
+       "why": "“a calm recorded voice”"
+      },
+      "13": {
+       "accept": [
+        "rope"
+       ],
+       "why": "“a steel rope becomes so heavy”"
+      }
+     }
+    },
+    "### Reading Passage 2: questions 14–26",
+    "> **Plants on the Move**\n>\n> **A** A plant spends its life in one place, and for its children this is a problem. A seed that falls straight down will grow, if it grows at all, in the shade of its parent. It will have to fight for the same light, water and minerals, and any disease that attacks the parent will soon find the young plant too. It is therefore no surprise that plants have developed so many ways of sending their seeds away.\n>\n> **B** The simplest helper is the wind. The seeds of the maple tree have a wing and turn like tiny helicopters, which keeps them in the air for longer. The dandelion uses another method. Its seed hangs below a circle of about a hundred fine hairs. This looks like a parachute, but a parachute is solid, whereas the dandelion’s hairs are mostly empty space. In 2018, a team in Edinburgh explained how it works. As air passes between the hairs, a ring of moving air forms just above the seed and stays there, holding it up. Nobody had seen this kind of ring in nature before.\n>\n> **C** Other plants depend on water. The coconut is the best-known example. Under its smooth skin there is a thick layer of fibre that contains a great deal of air, so the nut floats, and its hard shell keeps the salt out. A coconut can drift for weeks or even months and still grow when it reaches a beach. Seeds from tropical America are regularly found on the coasts of Scotland and Norway, although the climate there gives them no chance.\n>\n> **D** Animals are also useful, whether they wish to be or not. The seeds of the burdock are covered with small hooks that hold on to fur and clothing. In the 1940s, a Swiss engineer called George de Mestral came home from a walk and found them all over his trousers and his dog. Out of curiosity, he put one under a microscope and saw how the hooks caught the loops in the cloth. After years of experiments, he produced a new kind of fastener with hooks on one side and loops on the other. It is now used on shoes, on bags and in spacecraft.\n>\n> **E** Many plants pay for their transport. They surround their seeds with sweet, colourful fruit, and an animal that eats the fruit later drops the seeds somewhere else, together with some natural fertiliser. Some plants are careful about their customers. The chilli contains a substance that burns the mouths of mammals, whose teeth would crush its seeds. Birds do not feel the burning at all. They swallow the seeds whole and carry them a long way.\n>\n> **F** A less familiar partnership involves ants. The seeds of violets and of thousands of other plants carry a small, oily package on the outside. Ants take the seed home, feed the package to their young and throw the seed onto their rubbish heap. For the seed, this is an excellent result. It is underground, hidden from birds and mice, and surrounded by rich soil.\n>\n> **G** A few plants need no help. As the squirting cucumber ripens, pressure builds up inside it, until it breaks from its stem and shoots its seeds several metres through the air. And some seeds travel not through space but through time. In 2005, scientists in Israel planted a date seed that had been found in the ruins of an ancient fortress. Tests showed that it was about two thousand years old. A few weeks later, a green leaf appeared. The tree is still growing today. Its parent died before most of the countries on our maps existed.",
+    {
+     "ex": "U31B-A-Q14–19",
+     "label": "Questions 14–19",
+     "body": [
+      "**Questions 14–19.** Which paragraph, A–G, contains this information?",
+      {
+       "q": [
+        "14"
+       ]
+      },
+      {
+       "q": [
+        "15"
+       ]
+      },
+      {
+       "q": [
+        "16"
+       ]
+      },
+      {
+       "q": [
+        "17"
+       ]
+      },
+      {
+       "q": [
+        "18"
+       ]
+      },
+      {
+       "q": [
+        "19"
+       ]
+      }
+     ],
+     "questions": {
+      "14": {
+       "prompt": "an invention that was inspired by a plant",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "D: de Mestral’s fastener"
+      },
+      "15": {
+       "prompt": "a seed that waited a very long time before it grew",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "G"
+       ],
+       "why": "G: the date seed that was about two thousand years old"
+      },
+      "16": {
+       "prompt": "the disadvantages of growing close to a parent plant",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "A: shade, competition and disease"
+      },
+      "17": {
+       "prompt": "a reward for insects",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "F"
+       ],
+       "why": "F: the oily package for ants. E also describes payment, but for birds and other animals, not insects"
+      },
+      "18": {
+       "prompt": "a recent discovery about the movement of air",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "B: the ring of air explained in 2018"
+      },
+      "19": {
+       "prompt": "seeds that arrive in places where they cannot survive",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "C: tropical seeds on the coasts of Scotland and Norway"
+      }
+     }
+    },
+    {
+     "ex": "U31B-A-Q20–23",
+     "label": "Questions 20–23",
+     "body": [
+      "**Questions 20–23.** Match each statement with the correct plant, A–F.",
+      "|  | Plant |\n| --- | --- |\n| A | dandelion |\n| B | coconut |\n| C | burdock |\n| D | chilli |\n| E | violet |\n| F | squirting cucumber |",
+      {
+       "q": [
+        "20"
+       ]
+      },
+      {
+       "q": [
+        "21"
+       ]
+      },
+      {
+       "q": [
+        "22"
+       ]
+      },
+      {
+       "q": [
+        "23"
+       ]
+      }
+     ],
+     "questions": {
+      "20": {
+       "prompt": "It uses pressure to throw out its seeds.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "F"
+       ],
+       "why": "G: the squirting cucumber (F in the list)"
+      },
+      "21": {
+       "prompt": "Its seed is protected from salt water.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "C: the coconut’s hard shell “keeps the salt out” (B)"
+      },
+      "22": {
+       "prompt": "It has a substance that keeps some animals away.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "E: the chilli burns the mouths of mammals (D)"
+      },
+      "23": {
+       "prompt": "Its seeds hold on to passing animals.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "D: burdock hooks hold on to fur (C)"
+      }
+     }
+    },
+    {
+     "ex": "U31B-A-Q24–26",
+     "label": "Questions 24–26",
+     "body": [
+      "**Questions 24–26.** Complete the sentences. Write **ONE WORD ONLY** from the passage.",
+      {
+       "q": [
+        "24"
+       ]
+      },
+      {
+       "q": [
+        "25"
+       ]
+      },
+      {
+       "q": [
+        "26"
+       ]
+      }
+     ],
+     "questions": {
+      "24": {
+       "prompt": "The hairs above a dandelion seed consist mostly of empty \\_\\_\\_.",
+       "accept": [
+        "space"
+       ],
+       "why": "“mostly empty space”"
+      },
+      "25": {
+       "prompt": "De Mestral studied the seeds with a \\_\\_\\_.",
+       "accept": [
+        "microscope"
+       ],
+       "why": "“put one under a microscope”"
+      },
+      "26": {
+       "prompt": "Ants leave the seeds on a heap of \\_\\_\\_.",
+       "accept": [
+        "rubbish"
+       ],
+       "why": "“onto their rubbish heap”"
+      }
+     }
+    },
+    "### Reading Passage 3: questions 27–40",
+    "> **In Praise of Boredom?**\n>\n> Look at any queue. Twenty years ago, the people in it would have been staring at the back of the next person’s head, reading the notices on the wall or simply waiting. Today, almost everybody is looking at a phone. The empty minutes that used to be scattered through the day have been filled, and boredom, which was once as common as rain, is becoming rare. Should we be pleased?\n>\n> It is clear that we do not enjoy being left with nothing to do. In a study published in 2014, Timothy Wilson and his colleagues in the United States asked people to sit alone in an empty room for up to fifteen minutes and entertain themselves with their own thoughts. In one version, there was a button that gave a small electric shock. All the participants had tried the shock beforehand, and those whose results were counted had said that they would pay money not to feel it again. Nevertheless, twelve of the eighteen men and six of the twenty-four women pressed the button at least once. The story was repeated around the world as proof that human beings cannot bear their own minds. I am not convinced. Forty-two people in a strange laboratory are not the human race, and some of them may only have been curious. But the result does suggest that doing nothing is harder than it sounds.\n>\n> The same year brought better news. In Britain, Sandi Mann and Rebekah Cadman gave volunteers a very dull task: they had to copy telephone numbers from a directory. Afterwards, these people were asked to think of as many uses as possible for a pair of plastic cups. They found more than a group who had not done the boring job. In a second experiment, some volunteers did not write the numbers but only read them, which is even duller, and their ideas were more original still. The researchers believe that a boring task lets the mind wander, and that a wandering mind makes unusual connections.\n>\n> Since then, boredom has become fashionable. Magazine articles tell us to put away our phones and wait for brilliant ideas. I would advise some caution. To find a new use for a plastic cup is a pleasant game, but it is a long way from writing a novel or solving an engineering problem. Ideas of that kind come to people who have spent years filling their minds with a subject. Boredom may open the door, but there has to be somebody in the house.\n>\n> There is also a kind of boredom that deserves no praise at all. A person who is bored on a train knows that the journey will end. A person who is bored at work, every day, for years, does not. Long-term boredom of this kind has been connected with stress, mistakes and poor health. When a writer explains how useful it is to be bored, it is fair to ask whether he has ever spent eight hours putting lids on boxes.\n>\n> Perhaps it is best to think of boredom as we think of hunger. Hunger is not good or bad. It is a signal that the body needs something. In the same way, several psychologists see boredom as a message that what we are doing is not worth our attention, and that we should look for something better. What matters is how we reply. To pick up the phone at the first sign of an empty moment is like eating sweets whenever we feel hungry. The feeling goes away for a while, but nothing has been provided that we really need.\n>\n> This has consequences for children. Many parents feel guilty if a child complains of having nothing to do, and quickly arrange a class, a game or a screen. I would suggest that they wait. A bored child is not a neglected child. After half an hour of complaints, he or she usually finds something, and the finding is the point. It may not produce a genius, but it teaches children to notice what interests them.\n>\n> As for me, I have stopped using my phone at the bus stop. I should like to report that I have had a great idea there. So far, I have not. I have, however, learned the names of three dogs and their owners, and I now know which of my neighbours sings.",
+    {
+     "ex": "U31B-A-Q27–31",
+     "label": "Questions 27–31",
+     "body": [
+      "**Questions 27–31.** Do these statements agree with the views of the writer? Write *YES*, *NO* or *NOT GIVEN*.",
+      {
+       "q": [
+        "27"
+       ]
+      },
+      {
+       "q": [
+        "28"
+       ]
+      },
+      {
+       "q": [
+        "29"
+       ]
+      },
+      {
+       "q": [
+        "30"
+       ]
+      },
+      {
+       "q": [
+        "31"
+       ]
+      }
+     ],
+     "questions": {
+      "27": {
+       "prompt": "Phones have made boredom less common.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "Empty minutes have been filled, and boredom “is becoming rare”"
+      },
+      "28": {
+       "prompt": "Wilson’s study proves that people cannot bear their own thoughts.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "No"
+       ],
+       "why": "“I am not convinced”"
+      },
+      "29": {
+       "prompt": "Older people are better at dealing with boredom than younger people.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "The writer does not compare ages"
+      },
+      "30": {
+       "prompt": "Being bored at work for a long time can be harmful.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "Long-term boredom is connected with stress, mistakes and poor health"
+      },
+      "31": {
+       "prompt": "Parents should quickly find an activity for a child who is bored.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "No"
+       ],
+       "why": "“I would suggest that they wait”"
+      }
+     }
+    },
+    {
+     "ex": "U31B-A-Q32–35",
+     "label": "Questions 32–35",
+     "body": [
+      "**Questions 32–35.** Choose the correct letter, A, B, C or D.",
+      {
+       "q": [
+        "32"
+       ]
+      },
+      {
+       "q": [
+        "33"
+       ]
+      },
+      {
+       "q": [
+        "34"
+       ]
+      },
+      {
+       "q": [
+        "35"
+       ]
+      }
+     ],
+     "questions": {
+      "32": {
+       "prompt": "Before the experiment with the button, the participants whose results were counted",
+       "choices": [
+        {
+         "key": "A",
+         "text": "had been told that the shock was dangerous."
+        },
+        {
+         "key": "B",
+         "text": "had said that they would pay to avoid the shock."
+        },
+        {
+         "key": "C",
+         "text": "had been paid to take part."
+        },
+        {
+         "key": "D",
+         "text": "had never experienced the shock."
+        }
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "They had tried the shock and “would pay money not to feel it again”"
+      },
+      "33": {
+       "prompt": "In Mann and Cadman’s second experiment, the volunteers who only read the numbers",
+       "choices": [
+        {
+         "key": "A",
+         "text": "refused to finish the task."
+        },
+        {
+         "key": "B",
+         "text": "found fewer uses for the cups."
+        },
+        {
+         "key": "C",
+         "text": "produced the most original ideas."
+        },
+        {
+         "key": "D",
+         "text": "remembered more of the numbers."
+        }
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“their ideas were more original still”"
+      },
+      "34": {
+       "prompt": "Why does the writer mention a novel?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "to show that the cup test measures only a small kind of creativity"
+        },
+        {
+         "key": "B",
+         "text": "to recommend reading as a cure for boredom"
+        },
+        {
+         "key": "C",
+         "text": "to prove that writers are often bored"
+        },
+        {
+         "key": "D",
+         "text": "to give an example of a boring book"
+        }
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "The cup test “is a long way from writing a novel”"
+      },
+      "35": {
+       "prompt": "In the last paragraph, the writer",
+       "choices": [
+        {
+         "key": "A",
+         "text": "claims that his experiment has made him more creative."
+        },
+        {
+         "key": "B",
+         "text": "regrets that he has given up his phone."
+        },
+        {
+         "key": "C",
+         "text": "complains about his neighbours."
+        },
+        {
+         "key": "D",
+         "text": "describes a small but pleasant result."
+        }
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "No great idea, but he knows his neighbours and their dogs"
+      }
+     }
+    },
+    {
+     "ex": "U31B-A-Q36–40",
+     "label": "Questions 36–40",
+     "body": [
+      "**Questions 36–40.** Complete the summary with words from the box. Write the correct letter, A–I.",
+      "> Boredom can be compared to **36** \\_\\_\\_. Neither is good or bad in itself. It is a **37** \\_\\_\\_ which tells us that our present activity is not **38** \\_\\_\\_. If we always reach for a phone, we get only **39** \\_\\_\\_ relief, as we do when we eat **40** \\_\\_\\_.",
+      "|  |  |  |  |\n| --- | --- | --- | --- |\n| A | valuable | F | vegetables |\n| B | hunger | G | temporary |\n| C | sweets | H | tiredness |\n| D | signal | I | permanent |\n| E | difficult |  |  |",
+      {
+       "q": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+       ]
+      }
+     ],
+     "questions": {
+      "36": {
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“think of boredom as we think of hunger”"
+      },
+      "37": {
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "“It is a signal”"
+      },
+      "38": {
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "“not worth our attention” = not valuable"
+      },
+      "39": {
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "G"
+       ],
+       "why": "“The feeling goes away for a while” = temporary"
+      },
+      "40": {
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“like eating sweets whenever we feel hungry”"
+      }
+     }
+    },
+    "# Reading: General Training",
+    "Answer Sections 1 and 2. Then do **Passage 1, Going Up**, as Section 3 (questions 28–40 = questions 1–13 of that passage). You have 60 minutes. All places and companies are invented.",
+    "### Section 1: questions 1–14",
+    "> **Notice to Residents of Hillside Court**\n>\n> **Work on the water pipes, Monday 12 to Wednesday 14 May**\n>\n> The water pipes in our building are more than forty years old and will be replaced next week. The work will be done one floor at a time, beginning with the ground floor.\n>\n> There will be no water in your flat between 9 a.m. and 4 p.m. on the day when your floor is being repaired. You will receive a card with the exact date by Friday. We suggest that you fill some bottles the evening before. During the work, you may use the bathroom next to the laundry room, which has a separate supply.\n>\n> The engineers will need to enter every kitchen for about an hour. If you cannot be at home, please leave a key with Mr Doyle at the front desk. He will go in with the engineers and stay until they have finished.\n>\n> When the water returns, it may look brown. This is not dangerous. Let it run for five minutes, and it will become clear. Do not use your washing machine until then.\n>\n> The lift will work normally. Residents will not be charged for the repairs.",
+    {
+     "ex": "U31B-G-Q1–7",
+     "label": "Questions 1–7",
+     "body": [
+      "**Questions 1–7.** Write *TRUE*, *FALSE* or *NOT GIVEN*.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The work will start at the top of the building.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "“beginning with the ground floor”"
+      },
+      "2": {
+       "prompt": "Residents will be told in advance when their own water will be turned off.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "A card with the exact date arrives by Friday"
+      },
+      "3": {
+       "prompt": "The whole building will be without any water during the day.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "One floor at a time, and the bathroom near the laundry room still has water"
+      },
+      "4": {
+       "prompt": "Mr Doyle has worked at Hillside Court for many years.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "We only learn that he is at the front desk"
+      },
+      "5": {
+       "prompt": "Engineers may enter a flat when the resident is out.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "With a key, and Mr Doyle goes in with them"
+      },
+      "6": {
+       "prompt": "Brown water should be reported to the front desk.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "It is not dangerous; let it run for five minutes"
+      },
+      "7": {
+       "prompt": "The repairs are free for residents.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“Residents will not be charged”"
+      }
+     }
+    },
+    "> **Volunteers Needed in Marlford**\n>\n> **A Riverside Library.** Help children aged 6 to 9 with reading. Tuesdays and Thursdays after school. We check the background of all volunteers, so please apply early.\n>\n> **B Community Garden.** Plant, water and harvest with us. No experience needed. Come on any morning you like, and take home some of what we grow.\n>\n> **C Meals on Wheels.** Deliver hot lunches to older people. You must have a driving licence and your own car. We pay for the petrol.\n>\n> **D Marlford Museum.** Welcome visitors at weekends. We especially need people who speak Polish, Arabic or Chinese. A one-day training course is provided.\n>\n> **E Paws Animal Home.** Walk our dogs, in all weathers! You must be over 18 and be able to come at least twice a week for six months.",
+    {
+     "ex": "U31B-G-Q8–14",
+     "label": "Questions 8–14",
+     "body": [
+      "**Questions 8–14.** Which advertisement, A–E, matches each statement? You may use any letter more than once.",
+      {
+       "q": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+       ]
+      }
+     ],
+     "questions": {
+      "8": {
+       "prompt": "You need your own vehicle.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "C: “your own car”"
+      },
+      "9": {
+       "prompt": "You can choose when to come.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "B: “any morning you like”"
+      },
+      "10": {
+       "prompt": "Knowledge of another language is useful.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "D: Polish, Arabic or Chinese"
+      },
+      "11": {
+       "prompt": "You must promise to help for a certain length of time.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "E"
+       ],
+       "why": "E: at least twice a week for six months"
+      },
+      "12": {
+       "prompt": "You will be given some food that you helped to produce.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "B: take home some of what is grown. C delivers lunches but does not give you food"
+      },
+      "13": {
+       "prompt": "Some of your costs will be paid.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "C: petrol is paid"
+      },
+      "14": {
+       "prompt": "You will teach a skill to young people.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "A: reading"
+      }
+     }
+    },
+    "### Section 2: questions 15–27",
+    "> **Preparing for a Job Interview**\n>\n> Good preparation takes about two hours, and it is the best way to feel calm on the day.\n>\n> **Research.** Read the company’s website, especially the page with the latest news. Write down two questions that you would like to ask. An interviewer who hears no questions may think that you are not interested.\n>\n> **Examples.** Interviewers often begin with the words “Tell me about a time when…”. Prepare three short stories from your work or studies: a problem that you solved, a success and a mistake. For the mistake, explain what you learned.\n>\n> **Clothes.** Choose your clothes the day before. If you are not sure what people wear in the company, be a little more formal.\n>\n> **The journey.** Plan to arrive ten minutes early. If you are going to be late, telephone. Do not send a message, because it may not be read in time.\n>\n> **Afterwards.** Send a short email to thank the interviewer within a day. If you are not successful, ask politely for feedback. Many companies will give it.",
+    {
+     "ex": "U31B-G-Q15–21",
+     "label": "Questions 15–21",
+     "body": [
+      "**Questions 15–21.** Complete the sentences. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** from the text.",
+      {
+       "q": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+       ]
+      }
+     ],
+     "questions": {
+      "15": {
+       "prompt": "You need approximately \\_\\_\\_ to prepare well.",
+       "accept": [
+        "2 hours",
+        "two hours"
+       ],
+       "why": "“Good preparation takes about two hours”"
+      },
+      "16": {
+       "prompt": "On the website, look carefully at the \\_\\_\\_.",
+       "accept": [
+        "latest news"
+       ],
+       "why": "“the page with the latest news”"
+      },
+      "17": {
+       "prompt": "You should have \\_\\_\\_ ready to ask the interviewer.",
+       "accept": [
+        "2 questions",
+        "two questions"
+       ],
+       "why": "“Write down two questions”"
+      },
+      "18": {
+       "prompt": "When you describe a mistake, say what you \\_\\_\\_.",
+       "accept": [
+        "learned"
+       ],
+       "why": "“explain what you learned”"
+      },
+      "19": {
+       "prompt": "If you are not certain about clothes, dress slightly \\_\\_\\_.",
+       "accept": [
+        "more formal"
+       ],
+       "why": "“be a little more formal”"
+      },
+      "20": {
+       "prompt": "If you are delayed, you should \\_\\_\\_.",
+       "accept": [
+        "telephone"
+       ],
+       "why": "“If you are going to be late, telephone”"
+      },
+      "21": {
+       "prompt": "If you do not get the job, ask for \\_\\_\\_.",
+       "accept": [
+        "feedback"
+       ],
+       "why": "“ask politely for feedback”"
+      }
+     }
+    },
+    "> **Hotel Staff: What to Do When a Guest Complains**\n>\n> 1. Listen without interrupting. Do not explain anything yet. Most guests become calmer when they have finished speaking.\n> 2. Apologise, even if the problem is not your fault. Use the guest’s name.\n> 3. Repeat the main points, so that the guest knows you have understood.\n> 4. Offer a solution. You may move a guest to another room or give a free breakfast without asking anyone. Only a manager can reduce the bill.\n> 5. Say exactly when the problem will be solved. Never promise a time that you cannot keep.\n> 6. Write the complaint in the blue book at reception before the end of your shift.\n> 7. Telephone the guest later to check that everything is now satisfactory.",
+    {
+     "ex": "U31B-G-Q22–27",
+     "label": "Questions 22–27",
+     "body": [
+      "**Questions 22–27.** Complete the notes. Write **ONE WORD ONLY** from the text for each answer.",
+      "> - do not interrupt; the guest will probably become **22** \\_\\_\\_\n> - say sorry and use the guest’s **23** \\_\\_\\_\n> - you may offer a different room or a free **24** \\_\\_\\_\n> - ask a **25** \\_\\_\\_ if the guest wants to pay less\n> - record the complaint before your **26** \\_\\_\\_ finishes\n> - contact the guest again by **27** \\_\\_\\_",
+      {
+       "q": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27"
+       ]
+      }
+     ],
+     "questions": {
+      "22": {
+       "accept": [
+        "calmer"
+       ],
+       "why": "“Most guests become calmer”"
+      },
+      "23": {
+       "accept": [
+        "name"
+       ],
+       "why": "“Use the guest’s name”"
+      },
+      "24": {
+       "accept": [
+        "breakfast"
+       ],
+       "why": "“give a free breakfast”"
+      },
+      "25": {
+       "accept": [
+        "manager"
+       ],
+       "why": "“Only a manager can reduce the bill”"
+      },
+      "26": {
+       "accept": [
+        "shift"
+       ],
+       "why": "“before the end of your shift”"
+      },
+      "27": {
+       "accept": [
+        "telephone"
+       ],
+       "why": "“Telephone the guest later”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice: Writing and Speaking",
+   "blocks": [
+    "# Writing",
+    "You have 60 minutes for both tasks.",
+    "### Writing Task 1: Academic",
+    "Spend about 20 minutes. Write at least 150 words.",
+    "*The bar chart below shows how the employees of one company travelled to work in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.*",
+    {
+     "img": "images/course/perjalanan-kerja.webp",
+     "alt": "How employees of one company travelled to work (%) (Travel to work, 2015 and 2025 · invented figures)"
+    },
+    "### Writing Task 1: General Training",
+    "Spend about 20 minutes. Write at least 150 words.",
+    "*A friend has agreed to look after your home while you are away for two weeks. Write a letter to your friend. In your letter:*",
+    "- *thank your friend for helping you*\n- *explain what he or she needs to do*\n- *say what to do if there is a problem*",
+    "*Begin your letter: Dear …,*",
+    {
+     "sample": "### Writing Task 1 General Training: sample (about Band 7–8, course estimate)\n\n> Dear Maya,\n>\n> Thank you so much for agreeing to look after our flat while we’re in Makassar. It’s a huge relief to know that somebody I trust will be there.\n>\n> There isn’t a lot to do. Could you water the plants on the balcony every two days? The one in the blue pot is greedy, so please give it a bit extra. Our cat, Moci, needs a cup of dry food in the morning and another in the evening. He’ll pretend that he hasn’t eaten for a week, but don’t believe him! If you have time, please bring in the post as well.\n>\n> I don’t expect any trouble, but if something breaks, ring Mr Hadi downstairs. He has a spare key, and he can fix almost anything. The vet’s number is on the fridge in case Moci isn’t well. For anything else, just send me a message, and I’ll answer as soon as I can.\n>\n> Please make yourself at home and eat whatever you find in the kitchen. I’ll bring you something nice from Sulawesi.\n>\n> Lots of love,\n>\n> Dini"
+    },
+    "### Writing Task 2: Academic and General Training",
+    "Spend about 40 minutes. Write at least 250 words.",
+    "*In many cities, people hardly know the neighbours who live close to them. What are the reasons for this? What can be done to bring neighbours closer together? Give reasons for your answer and include any relevant examples from your own knowledge or experience.*",
+    {
+     "sample": "### Writing Task 2: sample (about Band 7–8, course estimate)\n\n> In the past, people often borrowed sugar or tools from the house next door. In a modern city, it is quite possible to live beside somebody for years without learning his or her name. This essay looks at why this happens and suggests what can be done about it.\n>\n> The first reason is the way in which people live. Many city residents leave home early, spend an hour or two in traffic and come back exhausted. When they finally close the door, they want peace, not conversation. In addition, people move more often than they used to. A family that rents a flat for one year may feel that it is not worth making friends. Buildings also play a part. In a tall block with a lift and an underground car park, neighbours can go for weeks without meeting.\n>\n> The most useful step would be to give people a place and a reason to meet. A small garden, a bench near the entrance or a room for shared activities can make a great difference, and planners could require these in every new building. Residents themselves can do a lot as well. In my own street, a retired teacher started a monthly breakfast to which everyone brings one dish. At first only six people came. Now there are more than forty, and they look after each other’s children and keys.\n>\n> Technology, which is often blamed for isolation, may help too. A message group for one building makes it easy to ask for advice or to offer things that are no longer needed. It works best, however, when it leads to real meetings.\n>\n> In conclusion, neighbours remain strangers mainly because of busy lives, frequent moves and buildings that keep them apart. Shared spaces and small regular events cost little, and they can turn a group of addresses into a community.\n\n### Writing Task 2: a weaker answer (about Band 5, course estimate)\n\n> Nowadays people in city do not know their neighbour. It is because people is busy and individualist. They only think about their self. They work from morning until night and they play handphone in the house.\n>\n> To solve this problem, people must have awareness. Government also must make a program for the neighbour, for example sport or cleaning together. If people often meet, they will be close.\n>\n> In my village the people is very friendly and help each other. When there is wedding, everyone come and help to cook. It is different with the city.\n>\n> So in conclusion, neighbour is important for our life because if we have problem, they can help us."
+    },
+    "# Speaking",
+    "Ask a partner to be the examiner, or read each question aloud and answer it. Record everything.",
+    "### Part 1 (4–5 minutes)",
+    "1. What is your full name? What may I call you?\n2. Where are you living at the moment?\n3. What do you like about that place?\n4. Let’s talk about gifts. When do people in your country give gifts?\n5. What was the last gift that you gave to someone?\n6. Is it difficult to choose a gift?\n7. Let’s talk about public transport. How often do you use it?\n8. What do you usually do during a journey?\n9. Would you like to change anything about the transport in your area?",
+    "### Part 2 (one minute to prepare, one to two minutes to speak)",
+    "> Describe a mistake that taught you something.\n>\n> You should say:\n>\n> - what the mistake was\n> - when and where it happened\n> - what you did afterwards\n>\n> and explain what you learned from it.",
+    "Follow-up: *Have you told many people about this?*",
+    "### Part 3 (4–5 minutes)",
+    "1. Why do some people find it hard to admit a mistake?\n2. Should teachers correct every mistake that a student makes?\n3. Do young people make more mistakes than older people?\n4. How should a company react when an employee makes a serious mistake?\n5. Will computers make fewer mistakes than people in the future?",
+    "When you have finished, open the tab **Unit 31: Second Simulation Answers**."
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "### Listening",
+    "| Part | Answers |\n| --- | --- |\n| 1 | 1 Willow · 2 5 / five · 3 14 / 14th / fourteenth · 4 6 / six · 5 480 · 6 90 / ninety · 7 Brandt · 8 kitchen · 9 towels · 10 gate |\n| 2 | 11 A · 12 C · 13 A · 14 B · 15 C · 16 A · 17 B · 18 C · 19 F · 20 D |\n| 3 | 21 B · 22 A · 23 C · 24 A · 25 B · 26 history · 27 bees · 28 week · 29 voucher · 30 poster |\n| 4 | 31 harbour · 32 earthquakes · 33 coal · 34 wood · 35 storm · 36 tree / oak · 37 puzzle · 38 glass · 39 loneliness · 40 hotels |",
+    "### Academic Reading",
+    "| Passage | Answers |\n| --- | --- |\n| 1 | 1 FALSE · 2 TRUE · 3 FALSE · 4 TRUE · 5 NOT GIVEN · 6 TRUE · 7 NOT GIVEN · 8 spring · 9 servants · 10 views · 11 offices · 12 voice · 13 rope |\n| 2 | 14 D · 15 G · 16 A · 17 F · 18 B · 19 C · 20 F · 21 B · 22 D · 23 C · 24 space · 25 microscope · 26 rubbish |\n| 3 | 27 YES · 28 NO · 29 NOT GIVEN · 30 YES · 31 NO · 32 B · 33 C · 34 A · 35 D · 36 B · 37 D · 38 A · 39 G · 40 C |",
+    "### General Training Reading",
+    "| Section | Answers |\n| --- | --- |\n| 1 | 1 FALSE · 2 TRUE · 3 FALSE · 4 NOT GIVEN · 5 TRUE · 6 FALSE · 7 TRUE · 8 C · 9 B · 10 D · 11 E · 12 B · 13 C · 14 A |\n| 2 | 15 two hours / 2 hours · 16 latest news · 17 two questions / 2 questions · 18 learned · 19 more formal · 20 telephone · 21 feedback · 22 calmer · 23 name · 24 breakfast · 25 manager · 26 shift · 27 telephone |\n| 3 | 28–40: the same as questions 1–13 of Passage 1 |",
+    "### Writing Task 1 Academic: sample (about Band 7–8, course estimate)",
+    "> The bar chart compares the ways in which the employees of one company travelled to work in 2015 and in 2025.\n>\n> Overall, the car lost its leading position over the ten years, while public transport and cycling became more popular. By 2025, buses and trains were the most common choice, although only by a small margin.\n>\n> In 2015, more than half of the staff, 52%, came to work by car. This was almost twice the figure for buses and trains, which stood at 28%. Ten years later, the share of drivers had fallen to 34%, whereas the proportion of employees who used public transport had risen to 36%.\n>\n> The most rapid growth was in cycling. Only 8% of the staff used a bicycle in 2015, and it was the least popular option at that time. By 2025, the figure had more than doubled to 18%, so that cyclists outnumbered those who walked. The percentage of employees who came on foot was the only one that did not change, and it remained at 12% in both years.",
+    "### Writing Task 1 General Training: sample (about Band 7–8, course estimate)",
+    "> Dear Maya,\n>\n> Thank you so much for agreeing to look after our flat while we’re in Makassar. It’s a huge relief to know that somebody I trust will be there.\n>\n> There isn’t a lot to do. Could you water the plants on the balcony every two days? The one in the blue pot is greedy, so please give it a bit extra. Our cat, Moci, needs a cup of dry food in the morning and another in the evening. He’ll pretend that he hasn’t eaten for a week, but don’t believe him! If you have time, please bring in the post as well.\n>\n> I don’t expect any trouble, but if something breaks, ring Mr Hadi downstairs. He has a spare key, and he can fix almost anything. The vet’s number is on the fridge in case Moci isn’t well. For anything else, just send me a message, and I’ll answer as soon as I can.\n>\n> Please make yourself at home and eat whatever you find in the kitchen. I’ll bring you something nice from Sulawesi.\n>\n> Lots of love,\n>\n> Dini",
+    "### Writing Task 2: sample (about Band 7–8, course estimate)",
+    "> In the past, people often borrowed sugar or tools from the house next door. In a modern city, it is quite possible to live beside somebody for years without learning his or her name. This essay looks at why this happens and suggests what can be done about it.\n>\n> The first reason is the way in which people live. Many city residents leave home early, spend an hour or two in traffic and come back exhausted. When they finally close the door, they want peace, not conversation. In addition, people move more often than they used to. A family that rents a flat for one year may feel that it is not worth making friends. Buildings also play a part. In a tall block with a lift and an underground car park, neighbours can go for weeks without meeting.\n>\n> The most useful step would be to give people a place and a reason to meet. A small garden, a bench near the entrance or a room for shared activities can make a great difference, and planners could require these in every new building. Residents themselves can do a lot as well. In my own street, a retired teacher started a monthly breakfast to which everyone brings one dish. At first only six people came. Now there are more than forty, and they look after each other’s children and keys.\n>\n> Technology, which is often blamed for isolation, may help too. A message group for one building makes it easy to ask for advice or to offer things that are no longer needed. It works best, however, when it leads to real meetings.\n>\n> In conclusion, neighbours remain strangers mainly because of busy lives, frequent moves and buildings that keep them apart. Shared spaces and small regular events cost little, and they can turn a group of addresses into a community.",
+    "### Writing Task 2: a weaker answer (about Band 5, course estimate)",
+    "> Nowadays people in city do not know their neighbour. It is because people is busy and individualist. They only think about their self. They work from morning until night and they play handphone in the house.\n>\n> To solve this problem, people must have awareness. Government also must make a program for the neighbour, for example sport or cleaning together. If people often meet, they will be close.\n>\n> In my village the people is very friendly and help each other. When there is wedding, everyone come and help to cook. It is different with the city.\n>\n> So in conclusion, neighbour is important for our life because if we have problem, they can help us.",
+    "### Speaking: sample answers (about Band 7, course estimate)",
+    "**Part 1**",
+    "- **1:** *My name’s Arif Wicaksono, but everyone calls me Arif.*\n- **2:** *I’m renting a room in Semarang, near the university.*\n- **3:** *It’s cheap, and I can walk to my classes. The landlady also makes very good soup.*\n- **4:** *Mostly at weddings and when a baby is born. At the end of Ramadan, people often send each other baskets of food, too.*\n- **5:** *I gave my sister a pair of running shoes last month, because she’d just joined a club.*\n- **6:** *For my father, it is. Whatever I ask, he says he doesn’t need anything.*\n- **7:** *Two or three times a week. I take the bus if it’s raining, but otherwise I walk.*\n- **8:** *I usually listen to something. If I read, I feel sick.*\n- **9:** *I’d like the buses to run later. The last one leaves at eight, which is far too early.*",
+    "**Part 2**",
+    "> I’m going to describe a mistake that I made when I was working in a bakery, about four years ago. It was my first job, and I wanted to impress everybody.\n>\n> One evening, a customer phoned to order a birthday cake for the next day. The shop was busy, so I didn’t write anything down. I was sure I’d remember. When I made my notes later, I wrote “Happy birthday, Diana”. She came to collect it the next morning, opened the box and went very quiet. The cake was for her grandfather, and his name was Dirman.\n>\n> I wanted to disappear. I thought about blaming the telephone, but in the end I just told her that it was my fault. My boss came out of the kitchen, took off the top layer and wrote the name again in ten minutes. He didn’t charge her anything, and I offered to pay for the cake from my wages. He refused, but he did ask me what I’d do differently.\n>\n> I learned two things that day. The first is very practical: I now write everything down at once, and I repeat it to the other person. The second is about being honest. The customer wasn’t happy, of course, but she calmed down as soon as I admitted it. She even came back the following year. She ordered another cake, and she spelled the name for me three times!",
+    "Follow-up: *Yes, it’s become a bit of a family joke. My brother still calls me Diana.*",
+    "**Part 3**",
+    "1. *I think they’re afraid of looking stupid, especially in front of people who depend on them. In some workplaces, people are punished for mistakes, so of course they hide them.*\n2. *Not every one, no. If a student is interrupted all the time, he’ll stop speaking. I’d correct the mistakes that make the meaning unclear and leave the small ones for later.*\n3. *They probably make different ones. Young people take more risks because they’ve got less experience. Older people may repeat an old mistake because they’ve always done it that way.*\n4. *First, it should find out why it happened. If the person was tired after a twelve-hour day, the real mistake was the timetable. Dismissing somebody might feel strong, but the next person could easily do the same.*\n5. *For calculations, they already do. But a computer can be completely wrong and still sound certain, so I doubt we’ll ever be able to stop checking.*"
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "### Listening Parts 1 and 2",
+    "| Question | Evidence and distractor |\n| --- | --- |\n| 1 | Oak Cottage is taken; “Willow Cottage is free” |\n| 2 | Four in the family plus her mother: “five altogether”. It sleeps six |\n| 3 | The day after the thirteenth |\n| 4 | They wanted a week, but “let’s say six nights” |\n| 5 | 6 × £80 = £480 |\n| 6 | £120 is usual; for less than a week it is £90 |\n| 7 | Spelled B-R-A-N-D-T |\n| 8 | “as long as they stay in the kitchen” |\n| 9 | Sheets are provided; “please bring your own towels” |\n| 10 | The box is “next to the gate”; the front door was the old place |\n| 11 | “it started… as a party for the fishermen”; schools joined later |\n| 12 | Three days instead of two; the month and free entry have not changed |\n| 13 | Leave the car outside town and take a bus. There are no trains, and cycling is only for people nearby |\n| 14 | “bring a cup from home”; no plate is needed |\n| 15 | The primary school; the hospital and lifeboat were helped in the past |\n| 16 | No tickets at the door; buy before Thursday |\n| 17 | “only for people under twelve”. The church hall is “as usual”, so C is wrong |\n| 18 | It moves from the harbour wall to the square |\n| 19 | Four bands will be playing |\n| 20 | Mrs Oakley is replaced by a television baker. The competition itself is not on television |",
+    "### Listening Parts 3 and 4",
+    "| Question | Evidence and distractor |\n| --- | --- |\n| 21 | “we had an argument”; articles exist, but they are not the reason |\n| 22 | “wrote much more”; the test results were almost the same |\n| 23 | “The questions weren’t difficult enough”; group size “isn’t the real problem” |\n| 24 | “more than half never look at them at all” |\n| 25 | “Why not add a third one…?” |\n| 26 | “first-year history students”; psychology students were used before |\n| 27 | “a recording about bees”; the first talk was about memory |\n| 28 | “we’ll wait for a week” |\n| 29 | Vouchers from the student shop; one each, so the singular fits after *a* |\n| 30 | Marcus does not like speaking, and a full report is not needed |\n| 31 | “to guide ships safely into the harbour” |\n| 32 | “it wasn’t war… but a series of earthquakes” |\n| 33 | “Some burned wood, and others used coal” |\n| 34 | “It was made of wood” |\n| 35 | “a terrible storm hit the country” |\n| 36 | “an old oak tree is wide at the bottom” |\n| 37 | “like the pieces of a puzzle” |\n| 38 | “It needed much less glass” |\n| 39 | “What they mention again and again is loneliness”; *danger* is the common idea |\n| 40 | A few are museums, but “a surprising number” are hotels |",
+    "### Academic Reading Passage 1",
+    "| Question | Evidence |\n| --- | --- |\n| 1 | Machines for raising goods were used in ancient Rome |\n| 2 | “a mechanic who worked for a company that made beds” |\n| 3 | “at first there was little interest” |\n| 4 | “driven by a steam engine” |\n| 5 | The passage says that it was electric, but does not compare its speed |\n| 6 | They “were possible by the beginning of the twentieth century” |\n| 7 | The operators’ later work is not mentioned |\n| 8 | “the spring opened and pushed two pieces of metal” |\n| 9 | “they were given to servants” |\n| 10 | “light, clean air and wonderful views” |\n| 11 | “could not reach their offices” |\n| 12 | “a calm recorded voice” |\n| 13 | “a steel rope becomes so heavy” |",
+    "### Academic Reading Passage 2",
+    "| Question | Evidence |\n| --- | --- |\n| 14 | D: de Mestral’s fastener |\n| 15 | G: the date seed that was about two thousand years old |\n| 16 | A: shade, competition and disease |\n| 17 | F: the oily package for ants. E also describes payment, but for birds and other animals, not insects |\n| 18 | B: the ring of air explained in 2018 |\n| 19 | C: tropical seeds on the coasts of Scotland and Norway |\n| 20 | G: the squirting cucumber (F in the list) |\n| 21 | C: the coconut’s hard shell “keeps the salt out” (B) |\n| 22 | E: the chilli burns the mouths of mammals (D) |\n| 23 | D: burdock hooks hold on to fur (C) |\n| 24 | “mostly empty space” |\n| 25 | “put one under a microscope” |\n| 26 | “onto their rubbish heap” |",
+    "### Academic Reading Passage 3",
+    "| Question | Evidence |\n| --- | --- |\n| 27 | Empty minutes have been filled, and boredom “is becoming rare” |\n| 28 | “I am not convinced” |\n| 29 | The writer does not compare ages |\n| 30 | Long-term boredom is connected with stress, mistakes and poor health |\n| 31 | “I would suggest that they wait” |\n| 32 | They had tried the shock and “would pay money not to feel it again” |\n| 33 | “their ideas were more original still” |\n| 34 | The cup test “is a long way from writing a novel” |\n| 35 | No great idea, but he knows his neighbours and their dogs |\n| 36 | “think of boredom as we think of hunger” |\n| 37 | “It is a signal” |\n| 38 | “not worth our attention” = not valuable |\n| 39 | “The feeling goes away for a while” = temporary |\n| 40 | “like eating sweets whenever we feel hungry” |",
+    "### General Training Sections 1 and 2",
+    "| Question | Evidence |\n| --- | --- |\n| 1 | “beginning with the ground floor” |\n| 2 | A card with the exact date arrives by Friday |\n| 3 | One floor at a time, and the bathroom near the laundry room still has water |\n| 4 | We only learn that he is at the front desk |\n| 5 | With a key, and Mr Doyle goes in with them |\n| 6 | It is not dangerous; let it run for five minutes |\n| 7 | “Residents will not be charged” |\n| 8 | C: “your own car” |\n| 9 | B: “any morning you like” |\n| 10 | D: Polish, Arabic or Chinese |\n| 11 | E: at least twice a week for six months |\n| 12 | B: take home some of what is grown. C delivers lunches but does not give you food |\n| 13 | C: petrol is paid |\n| 14 | A: reading |\n| 15 | “Good preparation takes about two hours” |\n| 16 | “the page with the latest news” |\n| 17 | “Write down two questions” |\n| 18 | “explain what you learned” |\n| 19 | “be a little more formal” |\n| 20 | “If you are going to be late, telephone” |\n| 21 | “ask politely for feedback” |\n| 22 | “Most guests become calmer” |\n| 23 | “Use the guest’s name” |\n| 24 | “give a free breakfast” |\n| 25 | “Only a manager can reduce the bill” |\n| 26 | “before the end of your shift” |\n| 27 | “Telephone the guest later” |",
+    "### Writing: assessment and improvement",
+    "| Answer | Strong points | Limits and next step |\n| --- | --- | --- |\n| Task 1 Academic sample | Overview names the main change; figures are grouped and compared | Could compare drivers with everyone else in 2025 |\n| Task 1 GT sample | Friendly tone throughout; all three points covered with detail | Could give the dates of the trip |\n| Task 2 sample | Both questions answered; solutions match the causes; real example | The technology paragraph could be more specific |\n| Task 2 weaker answer | Both questions are touched; the village example is relevant | Far under 250 words; ideas listed; frequent errors |",
+    "**Repairing the weaker answer**",
+    "| Original | Repair |\n| --- | --- |\n| *people is busy and individualist* | *people **are** busy and value their privacy* |\n| *They only think about their self* | Delete it, or explain: *After a long day, many people simply want to rest* |\n| *play handphone* | *use their phones* |\n| *people must have awareness* | Name an action: *residents could hold a monthly breakfast* |\n| *It is different with the city* | *This is different **from** life in a city, where…* |\n| The conclusion says why neighbours are useful | Answer the questions again: reasons and solutions |",
+    "### Speaking: what to listen for",
+    "Use the four checks from the first simulation. In Part 2, also check that your story uses past tenses and ends with a lesson, because the card asks what you learned."
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "One test shows where you are. Two tests show in which direction you are moving. A change of two or three marks is normal and may only be luck. A clear change in the same part of both tests is real information."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "| Paper | First simulation | Second simulation | What changed? |\n| --- | --- | --- | --- |\n| Listening | / 40 | / 40 |  |\n| Reading | / 40 | / 40 |  |\n| Writing |  |  |  |\n| Speaking |  |  |  |",
+    "- [ ] I waited at least one week between the two tests.\n- [ ] I compared the results part by part.\n- [ ] I read the explanation for every wrong answer.\n- [ ] I have updated my performance report in Unit 32."
+   ]
+  }
+ ],
+ "tracks": {
+  "31.5": {
+   "title": "Mock test 2, Part 1",
+   "sec": 279,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Part one. You will hear a woman phoning about renting a holiday cottage. First, you have some time to look at questions one to five."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions one to five."
+    },
+    {
+     "speaker": "Owner",
+     "text": "Bramble Farm Holidays, good morning."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Good morning. I saw your website, and I'd like to rent one of your cottages this summer. I was interested in Oak Cottage."
+    },
+    {
+     "speaker": "Owner",
+     "text": "Ah, Oak Cottage is very popular. When were you thinking of?"
+    },
+    {
+     "speaker": "Caller",
+     "text": "The middle of August."
+    },
+    {
+     "speaker": "Owner",
+     "text": "Then I'm afraid it's taken. But Willow Cottage is free, and it's very similar. It's a little further from the road, so it's quieter."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Willow. That sounds nice. Does it have a garden?"
+    },
+    {
+     "speaker": "Owner",
+     "text": "Yes, a small one, with a table and chairs. How many of you will there be?"
+    },
+    {
+     "speaker": "Caller",
+     "text": "Well, there are four in our family, but my mother's just decided to come too. So five altogether."
+    },
+    {
+     "speaker": "Owner",
+     "text": "That's no problem. It sleeps six. And which day would you like to arrive?"
+    },
+    {
+     "speaker": "Caller",
+     "text": "My husband finishes work on the thirteenth, so we'd like to come the day after that."
+    },
+    {
+     "speaker": "Owner",
+     "text": "The fourteenth of August. And how long would you like to stay?"
+    },
+    {
+     "speaker": "Caller",
+     "text": "We wanted a whole week, but we have to be back for a birthday party. So let's say six nights."
+    },
+    {
+     "speaker": "Owner",
+     "text": "Six nights. Let me see. The price is eighty pounds a night, so that's four hundred and eighty pounds for the stay."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Four hundred and eighty. That's fine."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Before you hear the rest of the conversation, you have some time to look at questions six to ten."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions six to ten."
+    },
+    {
+     "speaker": "Owner",
+     "text": "To keep the cottage for you, I'd need a deposit. We usually ask for a hundred and twenty pounds, but for less than a week it's ninety."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Ninety pounds. I can pay that by card now."
+    },
+    {
+     "speaker": "Owner",
+     "text": "Lovely. What name shall I put?"
+    },
+    {
+     "speaker": "Caller",
+     "text": "It's Helen Brandt. That's B-R-A-N-D-T."
+    },
+    {
+     "speaker": "Owner",
+     "text": "With a D and a T. Got it."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Oh, and I forgot to ask. We have a small dog. Is that all right?"
+    },
+    {
+     "speaker": "Owner",
+     "text": "Dogs are welcome, as long as they stay in the kitchen. There's a stone floor there, so it's easy to clean. We don't allow them in the bedrooms or the living room."
+    },
+    {
+     "speaker": "Caller",
+     "text": "That's fair. She sleeps in our kitchen at home. Is there anything we should bring?"
+    },
+    {
+     "speaker": "Owner",
+     "text": "The beds are made up for you, so you don't need any sheets. But please bring your own towels. We stopped providing those last year."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Towels. OK. And is there a shop nearby?"
+    },
+    {
+     "speaker": "Owner",
+     "text": "There's one in the village, about ten minutes on foot. It's small, but it has fresh bread every morning. For anything else, you'd have to go to the supermarket in town."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Good. And will somebody be there when we arrive? We might be quite late."
+    },
+    {
+     "speaker": "Owner",
+     "text": "You don't need to worry about that. We leave the key in a little metal box next to the gate. It used to be under a flowerpot by the front door, but people kept losing it! I'll send you the number that opens the box."
+    },
+    {
+     "speaker": "Caller",
+     "text": "Perfect. Thank you very much."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "That is the end of part one. You now have thirty seconds to check your answers."
+    }
+   ]
+  },
+  "31.6": {
+   "title": "Mock test 2, Part 2",
+   "sec": 324,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Part two. You will hear a man on local radio talking about a food festival. First, you have some time to look at questions eleven to fifteen."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions eleven to fifteen."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "Hello, everyone. I'm Colin Marsh, and I'm here to tell you about the Harlow Bay Food Festival, which begins this Friday."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "A lot of visitors think that the festival was invented by the council to bring in tourists. In fact, it's much older than that. It started more than sixty years ago as a party for the fishermen, when they came home at the end of the season. Everybody brought a dish, and they ate together on the beach. The schools joined in later."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "So, what's different this year? We thought about moving it to July, when the weather's better, but most people wanted to keep it in September. And entry is free, as it always has been. What has changed is the length. We've always had two days, but this time there'll be three, because we simply had too many things to fit in."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "Now, how to get here. Please don't try to drive into the centre, because the main car park will be full of tents. The railway line is being repaired this weekend, so there won't be any trains. You can cycle, of course, if you live close by. But for most of you, the best idea is to leave the car at the sports ground, just outside town, and take one of our buses. They run every ten minutes."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "We're also trying to be a bit greener. Last year we filled two hundred bags with rubbish, and most of that was paper cups. So this time we're asking everyone to bring a cup from home. You don't need a plate or a fork. All the food stalls will be using ones that can be washed."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "And finally, where does the money go? Every stall gives us ten per cent of what it earns. In the past, that's helped the hospital, and two years ago it paid for a new lifeboat. This year, it's going to the primary school, which needs a new roof for its library."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Before you hear the rest of the talk, you have some time to look at questions sixteen to twenty."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions sixteen to twenty."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "Let me tell you about some of the events."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "On Friday evening, there's the opening dinner. Three local chefs are cooking together, and it's always wonderful. There are only eighty seats, though, and we can't sell any at the door. So if you'd like to come, please get your ticket from our website before Thursday."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "On Saturday morning, we have the bread workshop. You'll find it in the church hall, as usual. I'm sorry to disappoint the grown-ups, but this one's only for people under twelve. Parents can have a coffee next door while they wait."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "Then there's the fish market. If you've been before, you'll remember it beside the old harbour wall. Well, the wall isn't safe at the moment, so don't look for it there. This year, you'll find it in the square in front of the library."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "From midday on Saturday, the street kitchen will be open. Fifteen stalls, with food from fifteen different countries. And while you're eating, you can listen to four bands from the area. They'll be playing until ten at night."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "And on Sunday afternoon, it's the cake competition. For the last twenty years, the winner has been chosen by our good friend Mrs Oakley."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "She's decided that she's eaten enough cake, so this time the decision will be made by a baker from the television. I'm not allowed to tell you her name, but I think you'll recognise her."
+    },
+    {
+     "speaker": "Organiser",
+     "text": "So, please come along, and bring your appetite!"
+    },
+    {
+     "speaker": "Narrator",
+     "text": "That is the end of part two. You now have thirty seconds to check your answers."
+    }
+   ]
+  },
+  "31.7": {
+   "title": "Mock test 2, Part 3",
+   "sec": 323,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Part three. You will hear two psychology students, Ella and Marcus, talking to their tutor about an experiment. First, you have some time to look at questions twenty-one to twenty-five."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions twenty-one to twenty-five."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "Hello, both of you. So, you're comparing notes that are written by hand with notes that are typed on a laptop. How did you come up with that?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "Well, there have been several articles about it, of course. But the truth is, we had an argument."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "We did. I type everything, and Ella says that I never remember a word of it. So we decided to find out who was right."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "That's an honest answer. And you've already done a first trial, I believe."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Yes, with twenty students. We played them a short talk. Half of them typed their notes, and half used a pen."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "And what did you find?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "The people with laptops wrote much more. Nearly twice as many words. But when we tested them, there was hardly any difference between the two groups."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "Most of them got nine or ten out of ten."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "Ah. And what does that tell you?"
+    },
+    {
+     "speaker": "Marcus",
+     "text": "At first we thought that the groups were too small. But that isn't the real problem. The questions weren't difficult enough. If everybody gets full marks, you can't see any difference."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "Exactly. I'm glad you noticed that. Was there anything that you didn't expect?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "Yes. We asked people what they usually do with their notes after a lecture. I thought they'd say that they read them again before the exam. But more than half never look at them at all."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I wasn't surprised. I'm one of them."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "That's an interesting result in itself. It means that writing the notes may be more important than having them. In fact, I have a suggestion. At the moment, you've got two groups, pen and laptop. Why not add a third one, that only listens and doesn't take any notes?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "Oh, I like that. Then we'd know whether taking notes helps at all."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "It means finding more people, but I think it's worth it."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Before you hear the rest of the discussion, you have some time to look at questions twenty-six to thirty."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions twenty-six to thirty."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "So, let's plan the second experiment. Who are you going to use?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "Last time they were all our friends from psychology, and some of them guessed what we were testing. So this time we'd like to ask first-year history students."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "Good. They won't have any special knowledge. And what will they listen to?"
+    },
+    {
+     "speaker": "Marcus",
+     "text": "We had a talk about memory before, which wasn't very clever, if you think about it. We've found a recording about bees. It's twelve minutes long, and it's full of facts that most people don't know."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "That sounds suitable. And when will you give them the test? Straight afterwards?"
+    },
+    {
+     "speaker": "Ella",
+     "text": "We did that last time. But in real life, nobody has an exam five minutes after a lecture. So we'll wait for a week."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "Yes, that's far more realistic. But will they come back? People forget, or they lose interest."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "We thought about that. We can't pay them, but the student shop has agreed to give us some vouchers. Everyone who comes to the second meeting will get one."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "Very sensible. And how will you present your results? You don't have to write a full report this time."
+    },
+    {
+     "speaker": "Ella",
+     "text": "We could give a talk, but Marcus hates speaking in public."
+    },
+    {
+     "speaker": "Marcus",
+     "text": "I really do. So we'd prefer to make a poster, if that's allowed."
+    },
+    {
+     "speaker": "Dr Khan",
+     "text": "It is. Just make sure that there isn't too much text on it. Come and see me again when you've got your results."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "That is the end of part three. You now have thirty seconds to check your answers."
+    }
+   ]
+  },
+  "31.8": {
+   "title": "Mock test 2, Part 4",
+   "sec": 349,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Part four. You will hear part of a lecture about the history of lighthouses. First, you have some time to look at questions thirty-one to forty."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Now listen, and answer questions thirty-one to forty."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "Good morning, everyone. Today we're going to look at a kind of building that has saved more lives than any hospital, although nobody ever lived in one for pleasure. I mean the lighthouse."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "The most famous lighthouse of the ancient world stood in Egypt, at Alexandria. It was built in the third century before Christ, and it was probably around a hundred metres tall. The coast there is very flat, with nothing to help a sailor find his way, so the purpose of the tower was to guide ships safely into the harbour. It stood for well over a thousand years. In the end, it wasn't war that destroyed it, but a series of earthquakes. Some of its stones can still be seen under the water."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "For many centuries after that, lighthouses hardly changed. They were simply towers with a fire on top. Some burned wood, and others used coal. Coal gave a better light, but it had to be carried up the stairs all night long, and in heavy rain the fire often went out."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "The great challenge was to build a lighthouse not on the coast, but on a rock in the open sea. In England, there was a dangerous group of rocks called the Eddystone. In sixteen ninety-eight, a man called Henry Winstanley built a tower there. It was made of wood, and it was decorated like a small palace. Winstanley was so proud of it that he said he'd like to be inside it during the worst weather there ever was. Five years later, he got his wish. In November seventeen oh three, a terrible storm hit the country. Winstanley was in the tower that night. By the morning, there was nothing left of it."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "About fifty years later, an engineer called John Smeaton was asked to build a new one. He wanted a shape that could stand up to the wind, and he found it in nature. He noticed that an old oak tree is wide at the bottom, and becomes narrower as it goes up. So he gave his tower the same shape. He also used granite, which is a very hard stone. And he had each block cut in a special way, so that it locked into the ones next to it, like the pieces of a puzzle. The tower was finished in seventeen fifty-nine, and it stood for more than a century. In fact, it was the rock below it that began to break up, not the building."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "The next great step was in the light itself. In the eighteen twenties, a French scientist, Augustin Fresnel, invented a new kind of lens."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "Before that, a powerful lens had to be extremely thick, and so it was far too heavy. Fresnel's lens was made of many separate rings. It needed much less glass, but it could send a beam of light more than thirty kilometres out to sea."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "And what about the people who looked after the light? We often imagine that the keeper's life was dangerous. Sometimes it was. But if you read their letters and diaries, that isn't what they complain about. What they mention again and again is loneliness. On a rock lighthouse, three men might spend two months together, without seeing anybody else."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "During the twentieth century, electricity and computers gradually took over their work. In Britain, the last keepers left in nineteen ninety-eight. Ships now find their way by satellite, and some people ask whether we still need lighthouses at all. Many sailors say yes, because a satellite system can fail. As for the buildings, they're finding a new life. A few are museums, and a surprising number have been turned into hotels. So if you'd like to know how a keeper felt, you can pay to find out."
+    },
+    {
+     "speaker": "Lecturer",
+     "text": "Next time, we'll move from the sea to the mountains."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "That is the end of part four. You now have thirty seconds to check your answers."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1093 @@
+{
+ "id": "U29",
+ "title": "Level 1: Basic Foundation",
+ "lead": [],
+ "objectives": [
+  "check your knowledge of basic grammar and vocabulary",
+  "show that you understand short conversations and texts",
+  "write correct simple and compound sentences",
+  "see which units to study again"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- check your knowledge of basic grammar and vocabulary;\n- show that you understand short conversations and texts;\n- write correct simple and compound sentences;\n- see which units to study again."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "This unit has four mini quizzes and four weekly assessments. All questions are original. They are not official IELTS questions, and Level 1 is easier than the real test.",
+    "**Bahasa Indonesia:** Kuis ini alat untuk menemukan kelemahan, bukan untuk menghakimi. Nilai rendah hanya berarti ada unit yang perlu diulang."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| Mini quiz | Five to eight questions on one point | Kuis singkat |\n| Weekly assessment | Twelve questions on several points | Penilaian mingguan |\n| Diagnosis | Finding the reason for an error | Diagnosis |\n| Careless error | You know the rule but missed it | Salah karena kurang teliti |\n| Knowledge gap | You do not know the rule yet | Belum menguasai |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 How to use this level",
+    "| Week | Mini quiz | Weekly assessment | Units checked |\n| --- | --- | --- | --- |\n| 1 | Quiz 1 | Assessment 1 | 2, 3 |\n| 2 | Quiz 2 | Assessment 2 | 4, 5, 26 |\n| 3 | Quiz 3 (audio) | Assessment 3 | 6, 7, 10 |\n| 4 | Quiz 4 | Assessment 4 | 15, 21 |",
+    "### 4.2 After each quiz",
+    "1. Mark it with the key.\n2. Read the explanation for every wrong answer.\n3. Write **C** (careless) or **G** (gap) beside it.\n4. For each **G**, return to the unit named in the explanation."
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "> *He \\_\\_\\_ in a bakery.* (work / works)\n>\n> Your answer: *work*. Key: *works*.",
+    "| Question to ask | Answer |\n| --- | --- |\n| Do I know the rule? | Yes: *he* takes *-s* |\n| Type of error | C, careless |\n| Action | Circle *he, she, it* before I check my answers |"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary for Tests",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | Collocation |\n| --- | --- | --- | --- | --- |\n| choose | verb | /tʃuːz/ | memilih | choose the correct answer |\n| complete | verb | /kəmˈpliːt/ | melengkapi | complete the sentence |\n| correct | adjective, verb | /kəˈrekt/ | benar; memperbaiki | correct the mistake |\n| match | verb | /mætʃ/ | mencocokkan | match A with B |\n| gap | noun | /ɡæp/ | bagian kosong | fill the gap |"
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: Five Checks",
+   "blocks": [
+    "Before you finish a quiz, check:",
+    "1. Does the verb agree with the subject?\n2. Does the tense match the time?\n3. Does a singular countable noun have *a, an* or *the*?\n4. Do plural nouns have *-s*?\n5. Is there one main verb in each clause?"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice: work without a dictionary, set a timer, and answer every question. In the real Listening and Reading tests, a wrong answer does not lose extra marks, so a guess is better than an empty space."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Better |\n| --- | --- |\n| Looking at the key too early | Finish the whole quiz first |\n| Repeating the same quiz the next day | Restudy the unit, then repeat it after a week |\n| Counting only the score | Count the type of error |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice: Mini Quizzes",
+   "blocks": [
+    {
+     "ex": "U29-Quiz1",
+     "label": "Quiz 1",
+     "body": [
+      "### Mini quiz 1: sentences and tenses (8 minutes)",
+      "Choose the correct answer.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "My parents \\_\\_\\_ in a small village. (live / lives)",
+       "options": [
+        "live",
+        "lives"
+       ],
+       "accept": [
+        "live"
+       ],
+       "why": "*Parents* is plural"
+      },
+      "2": {
+       "prompt": "She \\_\\_\\_ not like coffee. (do / does)",
+       "options": [
+        "do",
+        "does"
+       ],
+       "accept": [
+        "does"
+       ],
+       "why": "*She* takes *does not*"
+      },
+      "3": {
+       "prompt": "We \\_\\_\\_ a film last night. (watch / watched)",
+       "options": [
+        "watch",
+        "watched"
+       ],
+       "accept": [
+        "watched"
+       ],
+       "why": "*Last night* is finished"
+      },
+      "4": {
+       "prompt": "Look! It \\_\\_\\_ . (rains / is raining)",
+       "options": [
+        "rains",
+        "is raining"
+       ],
+       "accept": [
+        "is raining"
+       ],
+       "why": "*Look!* shows an action happening now"
+      },
+      "5": {
+       "prompt": "I have known him \\_\\_\\_ 2018. (since / for)",
+       "options": [
+        "since",
+        "for"
+       ],
+       "accept": [
+        "since"
+       ],
+       "why": "*Since* + a point in time; *for* + a length of time"
+      },
+      "6": {
+       "prompt": "\\_\\_\\_ they at home yesterday? (Were / Did)",
+       "options": [
+        "Were",
+        "Did"
+       ],
+       "accept": [
+        "Were"
+       ],
+       "why": "With *at home* there is no other verb, so use *be*"
+      },
+      "7": {
+       "prompt": "The boy \\_\\_\\_ very tired after the match. (was / were)",
+       "options": [
+        "was",
+        "were"
+       ],
+       "accept": [
+        "was"
+       ],
+       "why": "*The boy* is singular"
+      },
+      "8": {
+       "prompt": "They \\_\\_\\_ finished the work yet. (haven’t / didn’t)",
+       "options": [
+        "haven’t",
+        "didn’t"
+       ],
+       "accept": [
+        "haven’t"
+       ],
+       "why": "*Finished* + *yet* needs the present perfect; *didn’t* takes V1"
+      }
+     }
+    },
+    {
+     "ex": "U29-Quiz2",
+     "label": "Quiz 2",
+     "body": [
+      "### Mini quiz 2: nouns and small words (8 minutes)",
+      "Choose the correct answer.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "She is \\_\\_\\_ honest person. (a / an)",
+       "options": [
+        "a",
+        "an"
+       ],
+       "accept": [
+        "an"
+       ],
+       "why": "The *h* in *honest* is silent, so it begins with a vowel sound"
+      },
+      "2": {
+       "prompt": "There are three \\_\\_\\_ on the table. (knife / knives)",
+       "options": [
+        "knife",
+        "knives"
+       ],
+       "accept": [
+        "knives"
+       ],
+       "why": "*Knife* becomes *knives*"
+      },
+      "3": {
+       "prompt": "I need \\_\\_\\_ information. (some / an)",
+       "options": [
+        "some",
+        "an"
+       ],
+       "accept": [
+        "some"
+       ],
+       "why": "*Information* is uncountable"
+      },
+      "4": {
+       "prompt": "The meeting is \\_\\_\\_ Monday. (on / in)",
+       "options": [
+        "on",
+        "in"
+       ],
+       "accept": [
+        "on"
+       ],
+       "why": "*On* + day"
+      },
+      "5": {
+       "prompt": "This road is \\_\\_\\_ than that one. (more narrow long / narrower)",
+       "options": [
+        "more narrow long",
+        "narrower"
+       ],
+       "accept": [
+        "narrower"
+       ],
+       "why": "*Narrow* takes *-er*; one comparative form is enough"
+      },
+      "6": {
+       "prompt": "He was born \\_\\_\\_ July. (at / in)",
+       "options": [
+        "at",
+        "in"
+       ],
+       "accept": [
+        "in"
+       ],
+       "why": "*In* + month"
+      },
+      "7": {
+       "prompt": "How \\_\\_\\_ sugar do you want? (many / much)",
+       "options": [
+        "many",
+        "much"
+       ],
+       "accept": [
+        "much"
+       ],
+       "why": "*Sugar* is uncountable"
+      },
+      "8": {
+       "prompt": "\\_\\_\\_ sun rises in the east. (A / The)",
+       "options": [
+        "A",
+        "The"
+       ],
+       "accept": [
+        "The"
+       ],
+       "why": "There is only one sun for us, so *the*"
+      }
+     }
+    },
+    {
+     "ex": "U29-Quiz3",
+     "label": "Quiz 3",
+     "body": [
+      "### Mini quiz 3: listening (8 minutes)",
+      {
+       "audio": "29.1"
+      },
+      "Play Track 29.1. Write **ONE WORD AND/OR A NUMBER**.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Conversation 1: The post office is opposite the \\_\\_\\_.",
+       "accept": [
+        "bank"
+       ],
+       "why": "“It’s opposite the bank”"
+      },
+      "2": {
+       "prompt": "Conversation 1: It closes at \\_\\_\\_.",
+       "accept": [
+        "half past four",
+        "4.30"
+       ],
+       "why": "“It closes at half past four”"
+      },
+      "3": {
+       "prompt": "Conversation 2: They will meet on \\_\\_\\_.",
+       "accept": [
+        "Wednesday"
+       ],
+       "why": "Tuesday is not possible; “Is Wednesday OK?” – “Yes”"
+      },
+      "4": {
+       "prompt": "Conversation 2: They will go to the \\_\\_\\_.",
+       "accept": [
+        "park"
+       ],
+       "why": "The woman suggests the cinema, but the man prefers the park"
+      },
+      "5": {
+       "prompt": "Conversation 3: The gloves now cost £\\_\\_\\_.",
+       "accept": [
+        "7.50"
+       ],
+       "why": "£15 is the old price; half is £7.50"
+      },
+      "6": {
+       "prompt": "Conversation 3: The man takes the \\_\\_\\_ gloves.",
+       "accept": [
+        "grey"
+       ],
+       "why": "Brown is not available; “I’ll take the grey ones”"
+      }
+     }
+    },
+    {
+     "ex": "U29-Quiz4",
+     "label": "Quiz 4",
+     "body": [
+      "### Mini quiz 4: useful speaking answers (6 minutes)",
+      "Choose the better answer.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "*Where do you live?* (a) I live in Depok, not far from the station. (b) Yes, I live.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "accept": [
+        "a"
+       ],
+       "why": "(a) answers *where* and adds a detail"
+      },
+      "2": {
+       "prompt": "*What did you do yesterday?* (a) I go to the market. (b) I went to the market with my aunt.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "accept": [
+        "b"
+       ],
+       "why": "*Yesterday* needs the past"
+      },
+      "3": {
+       "prompt": "*Do you like cooking?* (a) I do, especially soup. (b) Cooking is preparing food.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "accept": [
+        "a"
+       ],
+       "why": "(b) gives a definition, not an answer about you"
+      },
+      "4": {
+       "prompt": "*Why are you learning English?* (a) Because I want to work abroad. (b) Since two years.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "accept": [
+        "a"
+       ],
+       "why": "*Why* needs a reason; *since two years* is about time and is also incorrect"
+      },
+      "5": {
+       "prompt": "*Is your town big?* (a) No, it’s quite small, but it’s lively. (b) Big town.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "accept": [
+        "a"
+       ],
+       "why": "(a) is a full sentence with a contrast"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice: Weekly Assessments",
+   "blocks": [
+    "Allow 20 minutes for each. Each has 12 points.",
+    "### Weekly assessment 1: sentence building",
+    {
+     "ex": "U29-1A",
+     "label": "1A",
+     "body": [
+      "**Part A.** Correct one mistake in each sentence.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "My sister work in a bank.",
+       "accept": [
+        "My sister works in a bank."
+       ],
+       "self": true,
+       "why": "*My sister* = she"
+      },
+      "2": {
+       "prompt": "I am live in Medan.",
+       "accept": [
+        "I live in Medan."
+       ],
+       "self": true,
+       "why": "*Am* + V1 is not possible"
+      },
+      "3": {
+       "prompt": "They was late yesterday.",
+       "accept": [
+        "They were late yesterday."
+       ],
+       "self": true,
+       "why": "*They* takes *were*"
+      },
+      "4": {
+       "prompt": "Budi is teacher.",
+       "accept": [
+        "Budi is a teacher."
+       ],
+       "self": true,
+       "why": "A job needs *a* or *an*"
+      },
+      "5": {
+       "prompt": "We don’t went to school last Friday.",
+       "accept": [
+        "We didn’t go to school last Friday."
+       ],
+       "self": true,
+       "why": "*Didn’t* + V1"
+      },
+      "6": {
+       "prompt": "She has two childs.",
+       "accept": [
+        "She has two children."
+       ],
+       "self": true,
+       "why": "*Child* has an irregular plural"
+      }
+     }
+    },
+    {
+     "ex": "U29-1B",
+     "label": "1B",
+     "body": [
+      "**Part B.** Put the words in order.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "every / walks / day / he / to school",
+       "accept": [
+        "He walks to school every day."
+       ],
+       "self": true,
+       "why": "Subject + verb + place + time"
+      },
+      "2": {
+       "prompt": "is / my / kitchen / in / the / mother",
+       "accept": [
+        "My mother is in the kitchen."
+       ],
+       "self": true,
+       "why": "*My mother* is the subject; *is* is the verb"
+      },
+      "3": {
+       "prompt": "do / where / live / you / ?",
+       "accept": [
+        "Where do you live?"
+       ],
+       "self": true,
+       "why": "Question word + *do* + subject + V1"
+      }
+     }
+    },
+    {
+     "ex": "U29-1C",
+     "label": "1C",
+     "body": [
+      "**Part C.** Put the verb in the correct form.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "I usually \\_\\_\\_ (get) up at five.",
+       "accept": [
+        "get"
+       ],
+       "why": "*Usually* shows a habit"
+      },
+      "2": {
+       "prompt": "They \\_\\_\\_ (build) this bridge in 1990.",
+       "accept": [
+        "built"
+       ],
+       "why": "*In 1990* is finished; *build* becomes *built*"
+      },
+      "3": {
+       "prompt": "She \\_\\_\\_ (study) at the moment.",
+       "accept": [
+        "is studying"
+       ],
+       "self": true,
+       "why": "*At the moment* = now"
+      }
+     }
+    },
+    "### Weekly assessment 2: words and connections",
+    {
+     "ex": "U29-2A",
+     "label": "2A",
+     "body": [
+      "**Part A.** Choose the correct word.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Could you \\_\\_\\_ me your umbrella? (lend / borrow)",
+       "options": [
+        "lend",
+        "borrow"
+       ],
+       "accept": [
+        "lend"
+       ],
+       "why": "You give, so *lend me*"
+      },
+      "2": {
+       "prompt": "The film was good, \\_\\_\\_ it was too long. (but / so)",
+       "options": [
+        "but",
+        "so"
+       ],
+       "accept": [
+        "but"
+       ],
+       "why": "Good and too long are opposite ideas"
+      },
+      "3": {
+       "prompt": "She gave me good \\_\\_\\_. (advice / advices)",
+       "options": [
+        "advice",
+        "advices"
+       ],
+       "accept": [
+        "advice"
+       ],
+       "why": "*Advice* has no plural"
+      },
+      "4": {
+       "prompt": "I was tired, \\_\\_\\_ I went to bed early. (because / so)",
+       "options": [
+        "because",
+        "so"
+       ],
+       "accept": [
+        "so"
+       ],
+       "why": "The second part is the result"
+      },
+      "5": {
+       "prompt": "The traffic is \\_\\_\\_ this morning. (heavy / crowded)",
+       "options": [
+        "heavy",
+        "crowded"
+       ],
+       "accept": [
+        "heavy"
+       ],
+       "why": "*Heavy traffic* is the collocation"
+      },
+      "6": {
+       "prompt": "He is good \\_\\_\\_ mathematics. (at / in)",
+       "options": [
+        "at",
+        "in"
+       ],
+       "accept": [
+        "at"
+       ],
+       "why": "*Good at* a skill"
+      }
+     }
+    },
+    {
+     "ex": "U29-2B",
+     "label": "2B",
+     "body": [
+      "**Part B.** Write the opposite.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "arrive",
+       "accept": [
+        "depart",
+        "leave"
+       ],
+       "why": "Check opposites in the first tables of the unit"
+      },
+      "2": {
+       "prompt": "crowded",
+       "accept": [
+        "quiet",
+        "empty"
+       ],
+       "why": "Check opposites in the first tables of the unit"
+      },
+      "3": {
+       "prompt": "polite",
+       "accept": [
+        "impolite",
+        "rude"
+       ],
+       "why": "Check opposites in the first tables of the unit"
+      }
+     }
+    },
+    {
+     "ex": "U29-2C",
+     "label": "2C",
+     "body": [
+      "**Part C.** Join the sentences with the word in brackets.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "It was raining. We played football. (although)",
+       "accept": [
+        "Although it was raining, we played football."
+       ],
+       "self": true,
+       "why": "*Although* introduces the surprising fact"
+      },
+      "2": {
+       "prompt": "I have a friend. She lives in Bali. (who)",
+       "accept": [
+        "I have a friend who lives in Bali."
+       ],
+       "self": true,
+       "why": "*Who* replaces *she*"
+      },
+      "3": {
+       "prompt": "The shop was closed. It was a holiday. (because)",
+       "accept": [
+        "The shop was closed because it was a holiday."
+       ],
+       "self": true,
+       "why": "*Because* introduces the reason"
+      }
+     }
+    },
+    "### Weekly assessment 3: reading a short text",
+    "> **Market Garden Day**\n>\n> Every spring, the people of Lowmoor clean the old garden behind the market. The work began in 2016, when a teacher called Mrs Ellis brought ten of her pupils to plant tomatoes. Now more than sixty people come each year.\n>\n> This year’s event is on Saturday 9 April, from 8 a.m. to noon. In the past it was on a Sunday, but the market is closed on Sundays, and people wanted to buy breakfast there. Tools are free to use, but please bring your own gloves.\n>\n> At midday, everybody shares a hot meal. It is cooked by the pupils, not by the restaurant, as it was last year. Vegetables from the garden are given to families who need them. They are never sold.",
+    {
+     "ex": "U29-3A",
+     "label": "3A",
+     "body": [
+      "**Part A.** Write *True*, *False* or *Not Given*.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Mrs Ellis started the event with a group of pupils.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“a teacher called Mrs Ellis brought ten of her pupils”"
+      },
+      "2": {
+       "prompt": "This year’s event is on a Sunday.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "It is on Saturday; Sunday was in the past"
+      },
+      "3": {
+       "prompt": "Visitors must bring their own tools.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "“Tools are free to use”; only gloves are needed"
+      },
+      "4": {
+       "prompt": "The event finished late last year.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "The text says nothing about last year’s finishing time"
+      },
+      "5": {
+       "prompt": "The pupils will cook the meal this year.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“cooked by the pupils, not by the restaurant”"
+      },
+      "6": {
+       "prompt": "The vegetables are sold at the market.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "“They are never sold”"
+      }
+     }
+    },
+    {
+     "ex": "U29-3B",
+     "label": "3B",
+     "body": [
+      "**Part B.** Answer with **NO MORE THAN TWO WORDS AND/OR A NUMBER**.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "In which year did the work begin?",
+       "accept": [
+        "2016"
+       ],
+       "why": "1 “The work began in 2016” · 2 “to plant tomatoes” · 3 “bring your own gloves”"
+      },
+      "2": {
+       "prompt": "What did the first pupils plant?",
+       "accept": [
+        "tomatoes"
+       ],
+       "why": "1 “The work began in 2016” · 2 “to plant tomatoes” · 3 “bring your own gloves”"
+      },
+      "3": {
+       "prompt": "What should people bring?",
+       "accept": [
+        "gloves"
+       ],
+       "why": "1 “The work began in 2016” · 2 “to plant tomatoes” · 3 “bring your own gloves”"
+      }
+     }
+    },
+    {
+     "ex": "U29-3C",
+     "label": "3C",
+     "body": [
+      "**Part C.** What do these words refer to?",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "*it* in “In the past **it** was on a Sunday”",
+       "accept": [
+        "the event"
+       ],
+       "self": true,
+       "why": "Each word points back: 1 to *this year’s event* · 2 to *the market* · 3 to *vegetables*"
+      },
+      "2": {
+       "prompt": "*there* in “buy breakfast **there**”",
+       "accept": [
+        "at the market",
+        "the market"
+       ],
+       "self": true,
+       "why": "Each word points back: 1 to *this year’s event* · 2 to *the market* · 3 to *vegetables*"
+      },
+      "3": {
+       "prompt": "*They* in “**They** are never sold”",
+       "accept": [
+        "the vegetables"
+       ],
+       "self": true,
+       "why": "Each word points back: 1 to *this year’s event* · 2 to *the market* · 3 to *vegetables*"
+      }
+     }
+    },
+    "### Weekly assessment 4: writing and speaking",
+    {
+     "ex": "U29-4A",
+     "label": "4A",
+     "body": [
+      "**Part A.** Which sentence is the best topic sentence for a paragraph about the benefits of walking? (1 point)",
+      "- (a) I walked to school yesterday.\n- (b) Walking has several benefits for our health.\n- (c) Shoes are expensive.",
+      {
+       "q": [
+        "1"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "accept": [
+        "b"
+       ],
+       "why": "(b) gives a general idea about benefits; (a) is one event, and (c) is another topic"
+      }
+     },
+     "sample": "b"
+    },
+    {
+     "ex": "U29-4B",
+     "label": "4B",
+     "body": [
+      "**Part B.** Write a paragraph of 60–80 words: *My favourite place in my town*. (6 points: one for each check in the key)"
+     ],
+     "sample": "> My favourite place in my town is the old harbour. It is only ten minutes from my house, so I often go there after dinner. Fishermen repair their nets, and children fly kites near the water. I like it because the air is cool and nobody is in a hurry. Sometimes I buy grilled corn and sit on the wall. When I have a problem, the harbour helps me to think clearly.\n\nGive one point for each *yes*: a topic sentence · one topic only · at least one reason · correct verb forms · at least one linking word · 60–80 words."
+    },
+    {
+     "ex": "U29-4C",
+     "label": "4C",
+     "body": [
+      "**Part C.** Record a 45-second answer: *Describe your daily routine.* (5 points: one for each check in the key)"
+     ],
+     "sample": "*I usually get up at half past five. After praying, I help my mother in the kitchen, and then I go to work by motorbike. I start at eight and finish at four. In the evening, I study English for an hour. I normally go to bed at about ten, because I’m always sleepy by then!*\n\nGive one point for each *yes*: present simple · time words · linking words · clear final sounds · no long silence."
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "**Mini quizzes**",
+    "- **Quiz 1:** 1 live · 2 does · 3 watched · 4 is raining · 5 since · 6 Were · 7 was · 8 haven’t\n- **Quiz 2:** 1 an · 2 knives · 3 some · 4 on · 5 narrower · 6 in · 7 much · 8 The\n- **Quiz 3:** 1 bank · 2 4.30 / half past four · 3 Wednesday · 4 park · 5 7.50 · 6 grey\n- **Quiz 4:** 1 a · 2 b · 3 a · 4 a · 5 a",
+    "**Weekly assessments**",
+    "- **1A:** 1 My sister **works** in a bank. · 2 I **live** in Medan. · 3 They **were** late yesterday. · 4 Budi is **a** teacher. · 5 We **didn’t go** to school last Friday. · 6 She has two **children**.\n- **1B:** 1 He walks to school every day. · 2 My mother is in the kitchen. · 3 Where do you live?\n- **1C:** 1 get · 2 built · 3 is studying\n- **2A:** 1 lend · 2 but · 3 advice · 4 so · 5 heavy · 6 at\n- **2B:** 1 leave / depart · 2 empty / quiet · 3 rude / impolite\n- **2C:** 1 Although it was raining, we played football. · 2 I have a friend who lives in Bali. · 3 The shop was closed because it was a holiday.\n- **3A:** 1 True · 2 False · 3 False · 4 Not Given · 5 True · 6 False\n- **3B:** 1 2016 · 2 tomatoes · 3 gloves\n- **3C:** 1 the event · 2 (at) the market · 3 the vegetables\n- **4A:** b",
+    "**4B, sample (72 words):**",
+    "> My favourite place in my town is the old harbour. It is only ten minutes from my house, so I often go there after dinner. Fishermen repair their nets, and children fly kites near the water. I like it because the air is cool and nobody is in a hurry. Sometimes I buy grilled corn and sit on the wall. When I have a problem, the harbour helps me to think clearly.",
+    "Give one point for each *yes*: a topic sentence · one topic only · at least one reason · correct verb forms · at least one linking word · 60–80 words.",
+    "**4C, sample:** *I usually get up at half past five. After praying, I help my mother in the kitchen, and then I go to work by motorbike. I start at eight and finish at four. In the evening, I study English for an hour. I normally go to bed at about ten, because I’m always sleepy by then!*",
+    "Give one point for each *yes*: present simple · time words · linking words · clear final sounds · no long silence."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "| Question | Explanation | Study |\n| --- | --- | --- |\n| Quiz 1.1 | *Parents* is plural | Unit 3 |\n| Quiz 1.2 | *She* takes *does not* | Unit 3 |\n| Quiz 1.3 | *Last night* is finished | Unit 3 |\n| Quiz 1.4 | *Look!* shows an action happening now | Unit 3 |\n| Quiz 1.5 | *Since* + a point in time; *for* + a length of time | Unit 3 |\n| Quiz 1.6 | With *at home* there is no other verb, so use *be* | Unit 2 |\n| Quiz 1.7 | *The boy* is singular | Unit 3 |\n| Quiz 1.8 | *Finished* + *yet* needs the present perfect; *didn’t* takes V1 | Unit 3 |\n| Quiz 2.1 | The *h* in *honest* is silent, so it begins with a vowel sound | Unit 4 |\n| Quiz 2.2 | *Knife* becomes *knives* | Unit 4 |\n| Quiz 2.3 | *Information* is uncountable | Unit 4 |\n| Quiz 2.4 | *On* + day | Unit 4 |\n| Quiz 2.5 | *Narrow* takes *-er*; one comparative form is enough | Unit 4 |\n| Quiz 2.6 | *In* + month | Unit 4 |\n| Quiz 2.7 | *Sugar* is uncountable | Unit 4 |\n| Quiz 2.8 | There is only one sun for us, so *the* | Unit 4 |\n| Quiz 3.1 | “It’s opposite the bank” | Unit 7 |\n| Quiz 3.2 | “It closes at half past four” | Unit 7 |\n| Quiz 3.3 | Tuesday is not possible; “Is Wednesday OK?” – “Yes” | Unit 9 |\n| Quiz 3.4 | The woman suggests the cinema, but the man prefers the park | Unit 9 |\n| Quiz 3.5 | £15 is the old price; half is £7.50 | Unit 7 |\n| Quiz 3.6 | Brown is not available; “I’ll take the grey ones” | Unit 9 |\n| Quiz 4.1 | (a) answers *where* and adds a detail | Unit 21 |\n| Quiz 4.2 | *Yesterday* needs the past | Unit 21 |\n| Quiz 4.3 | (b) gives a definition, not an answer about you | Unit 21 |\n| Quiz 4.4 | *Why* needs a reason; *since two years* is about time and is also incorrect | Unit 21 |\n| Quiz 4.5 | (a) is a full sentence with a contrast | Unit 21 |\n| 1A1 | *My sister* = she | Unit 3 |\n| 1A2 | *Am* + V1 is not possible | Unit 2 |\n| 1A3 | *They* takes *were* | Unit 3 |\n| 1A4 | A job needs *a* or *an* | Unit 4 |\n| 1A5 | *Didn’t* + V1 | Unit 3 |\n| 1A6 | *Child* has an irregular plural | Unit 4 |\n| 1B1 | Subject + verb + place + time | Unit 2 |\n| 1B2 | *My mother* is the subject; *is* is the verb | Unit 2 |\n| 1B3 | Question word + *do* + subject + V1 | Unit 2 |\n| 1C1 | *Usually* shows a habit | Unit 3 |\n| 1C2 | *In 1990* is finished; *build* becomes *built* | Unit 3 |\n| 1C3 | *At the moment* = now | Unit 3 |\n| 2A1 | You give, so *lend me* | Unit 26 |\n| 2A2 | Good and too long are opposite ideas | Unit 5 |\n| 2A3 | *Advice* has no plural | Unit 26 |\n| 2A4 | The second part is the result | Unit 5 |\n| 2A5 | *Heavy traffic* is the collocation | Unit 28 |\n| 2A6 | *Good at* a skill | Unit 4 |\n| 2B | Check opposites in the first tables of the unit | Unit 26 |\n| 2C1 | *Although* introduces the surprising fact | Unit 5 |\n| 2C2 | *Who* replaces *she* | Unit 5 |\n| 2C3 | *Because* introduces the reason | Unit 5 |\n| 3A1 | “a teacher called Mrs Ellis brought ten of her pupils” | Unit 10 |\n| 3A2 | It is on Saturday; Sunday was in the past | Unit 10 |\n| 3A3 | “Tools are free to use”; only gloves are needed | Unit 10 |\n| 3A4 | The text says nothing about last year’s finishing time | Unit 12 |\n| 3A5 | “cooked by the pupils, not by the restaurant” | Unit 10 |\n| 3A6 | “They are never sold” | Unit 10 |\n| 3B | 1 “The work began in 2016” · 2 “to plant tomatoes” · 3 “bring your own gloves” | Unit 13 |\n| 3C | Each word points back: 1 to *this year’s event* · 2 to *the market* · 3 to *vegetables* | Unit 10 |\n| 4A | (b) gives a general idea about benefits; (a) is one event, and (c) is another topic | Unit 15 |\n| 4B, 4C | Use the checks in the key. If you miss two or more, study the unit again | Units 15, 21 |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "Level 1 checks the tools that all four skills need: correct verbs, noun forms, word order and basic links. Your list of gaps is more useful than your score."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "| Test | Score | Careless errors | Gaps | Unit to repeat |\n| --- | --- | --- | --- | --- |\n| Mini quiz 1 | / 8 |  |  |  |\n| Mini quiz 2 | / 8 |  |  |  |\n| Mini quiz 3 | / 6 |  |  |  |\n| Mini quiz 4 | / 5 |  |  |  |\n| Weekly assessment 1 | / 12 |  |  |  |\n| Weekly assessment 2 | / 12 |  |  |  |\n| Weekly assessment 3 | / 12 |  |  |  |\n| Weekly assessment 4 | / 12 |  |  |  |\n| **Total** | / 75 |  |  |  |",
+    "| Total | Next step (study advice) |\n| --- | --- |\n| 0–37 | Repeat Units 2–5 before you continue |\n| 38–52 | Repeat only the units with gaps |\n| 53–75 | Go to Level 2 |",
+    "- [ ] I marked every error C or G.\n- [ ] I restudied each unit with a gap.\n- [ ] I completed all four weekly assessments."
+   ]
+  }
+ ],
+ "tracks": {
+  "29.1": {
+   "title": "Three short conversations",
+   "sec": 60,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Conversation one."
+    },
+    {
+     "speaker": "Man",
+     "text": "Excuse me. Where can I buy a stamp?"
+    },
+    {
+     "speaker": "Woman",
+     "text": "At the post office. It's opposite the bank."
+    },
+    {
+     "speaker": "Man",
+     "text": "Is it open now?"
+    },
+    {
+     "speaker": "Woman",
+     "text": "Yes, but it closes at half past four."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Conversation two."
+    },
+    {
+     "speaker": "Woman",
+     "text": "Hi, Ben. Are we still meeting on Tuesday?"
+    },
+    {
+     "speaker": "Man",
+     "text": "I'm sorry, I can't. I have a dentist appointment. Is Wednesday OK?"
+    },
+    {
+     "speaker": "Woman",
+     "text": "Yes, that's fine. Shall we go to the cinema?"
+    },
+    {
+     "speaker": "Man",
+     "text": "I'd prefer a walk in the park. The weather is going to be nice."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Conversation three."
+    },
+    {
+     "speaker": "Man",
+     "text": "How much are these gloves?"
+    },
+    {
+     "speaker": "Woman",
+     "text": "They're fifteen pounds, but today they're half price. So that's seven pounds fifty."
+    },
+    {
+     "speaker": "Man",
+     "text": "Great. Do you have them in brown?"
+    },
+    {
+     "speaker": "Woman",
+     "text": "No, only black or grey."
+    },
+    {
+     "speaker": "Man",
+     "text": "I'll take the grey ones, please."
+    }
+   ]
+  }
+ }
+}

@@ -16,7 +16,7 @@ const Listening = lazy(() => import('./pages/Listening'))
 const Reading = lazy(() => import('./pages/Reading'))
 const Writing = lazy(() => import('./pages/Writing'))
 const Speaking = lazy(() => import('./pages/Speaking'))
-const Grammar = lazy(() => import('./pages/Grammar'))
+const Course = lazy(() => import('./pages/Course'))
 const Vocabulary = lazy(() => import('./pages/Vocabulary'))
 const MockTest = lazy(() => import('./pages/MockTest'))
 const Progress = lazy(() => import('./pages/Progress'))
@@ -74,8 +74,10 @@ export default function App() {
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/speaking/lesson/:lessonId" element={<Speaking />} />
             <Route path="/speaking/:kind/:itemId" element={<Speaking />} />
-            <Route path="/grammar" element={<Grammar />} />
-            <Route path="/grammar/:moduleId" element={<Grammar />} />
+            <Route path="/materi" element={<Course />} />
+            <Route path="/materi/:unitId" element={<Course />} />
+            {/* Tautan lama ke modul Grammar */}
+            <Route path="/grammar/*" element={<Navigate to="/materi" replace />} />
             <Route path="/vocabulary" element={<Vocabulary />} />
             <Route path="/vocabulary/:setId" element={<Vocabulary />} />
             <Route path="/mock-test" element={<MockTest />} />

@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard, Headphones, BookOpen, PenLine, Mic, SpellCheck, Library, Timer, TrendingUp, Settings, GraduationCap, UserRound,
+  LayoutDashboard, Headphones, BookOpen, PenLine, Mic, BookMarked, Library, Timer, TrendingUp, Settings, GraduationCap, UserRound,
 } from 'lucide-react'
 
 /**
@@ -23,10 +23,10 @@ export const MODULES = [
     description: 'Task 1 (grafik/surat) dan Task 2 (essay) dengan checklist kriteria.' },
   { path: '/speaking', key: 'speaking', label: 'Speaking', icon: Mic, group: 'skills', color: 'rose', stage: 5,
     description: 'Part 1–3, cue card, timer, rekaman suara, dan speech-to-text.' },
-  { path: '/grammar', key: 'grammar', label: 'Grammar', icon: SpellCheck, group: 'foundation', color: 'violet', stage: 2,
-    description: 'Tenses, parts of speech, clause, agreement, comparison.' },
-  { path: '/vocabulary', key: 'vocabulary', label: 'Vocabulary', icon: Library, group: 'foundation', color: 'teal', stage: 2,
-    description: 'Academic word list, sinonim, paraphrasing, collocations.' },
+  { path: '/materi', key: 'course', label: 'Basic IELTS', icon: BookMarked, group: 'foundation', color: 'violet', stage: 2,
+    description: '32 unit: dasar bahasa Inggris, empat skill, kosakata, dan latihan ujian.' },
+  { path: '/vocabulary', key: 'vocabulary', label: 'Kosakata', icon: Library, group: 'foundation', color: 'teal', stage: 2,
+    description: 'Flashcard kata dari setiap unit Basic IELTS, dengan pelafalan UK dan US.' },
   { path: '/mock-test', key: 'mocktest', label: 'Mock Test', icon: Timer, group: 'exam', color: 'indigo', stage: 6,
     description: 'Simulasi ujian lengkap dengan batas waktu resmi.' },
   { path: '/progress', key: 'progress', label: 'Progress', icon: TrendingUp, group: 'exam', color: 'fuchsia', stage: 7,
@@ -42,7 +42,7 @@ export const MODULES = [
 export const MENU_GROUPS = [
   { key: 'main', label: null },
   { key: 'skills', label: 'IELTS Skills' },
-  { key: 'foundation', label: 'Fondasi' },
+  { key: 'foundation', label: 'Materi Dasar' },
   { key: 'exam', label: 'Ujian & Evaluasi' },
   { key: 'other', label: 'Lainnya' },
 ]

@@ -1,0 +1,583 @@
+{
+ "id": "U05",
+ "title": "Connecting and Polishing",
+ "lead": [],
+ "objectives": [
+  "join ideas with the right conjunction or linking word",
+  "write simple, compound and complex sentences",
+  "change active sentences into the passive and know when to use it",
+  "punctuate sentences correctly and avoid common spelling mistakes"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- join ideas with the right conjunction or linking word;\n- write simple, compound and complex sentences;\n- change active sentences into the passive and know when to use it;\n- punctuate sentences correctly and avoid common spelling mistakes."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "Read the same ideas in two versions.",
+    "- **Version 1:** Online study is cheap. It is flexible. Some students feel lonely. They stop studying.\n- **Version 2:** Online study is cheap and flexible. However, some students stop studying because they feel lonely.",
+    "Both versions are grammatical. The second is easier to follow, because the connections are visible. In IELTS Writing, clear connections help Coherence and Cohesion, and a mix of sentence types helps Grammatical Range and Accuracy.",
+    "**Bahasa Indonesia:** Kalimat kompleks bukan berarti kalimat panjang. Artinya, ada satu gagasan utama dan satu gagasan pendukung yang dihubungkan dengan benar."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| Clause | A group of words with a subject and a verb | Klausa |\n| Independent clause | A clause that can stand alone | Induk kalimat |\n| Dependent clause | A clause that needs another clause | Anak kalimat |\n| Conjunction | A word that joins words or clauses | Kata hubung |\n| Passive voice | The subject receives the action | Kalimat pasif |\n| Comma splice | Two sentences joined only by a comma | Dua kalimat yang hanya dipisah koma |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 Conjunctions",
+    "**Definition.** A conjunction joins words, phrases or clauses and shows how they are related.",
+    "**Explanation.** Four groups of connecting words look similar but follow different grammar.",
+    "**Pattern.**",
+    "| Group | Pattern | Example |\n| --- | --- | --- |\n| Coordinating conjunction: *and, but, or, so* | Clause, **but** clause. | It rained, **but** we went out. |\n| Subordinating conjunction: *because, although, when, if, unless, while* | **Although** clause, clause. | **Although** it rained, we went out. |\n| Preposition: *because of, despite, in spite of* | **Despite** + noun or V-ing, clause. | **Despite** the rain, we went out. |\n| Linking adverb: *however, therefore, moreover* | Sentence. **However,** sentence. | It rained. **However,** we went out. |",
+    "**Examples by meaning.**",
+    "| Meaning | Words |\n| --- | --- |\n| Addition | and, also, in addition, moreover |\n| Contrast | but, although, while, whereas, however |\n| Reason | because, since, as, because of |\n| Result | so, therefore, as a result |\n| Condition | if, unless |\n| Time | when, while, before, after, until |",
+    "**Common mistakes.**",
+    "- ✗ *Although* he is rich, *but* he is not happy. → ✓ **Although** he is rich, he is not happy.\n- ✗ *Because* she was ill, *so* she stayed home. → ✓ **Because** she was ill, she stayed home.\n- ✗ *Despite* it was late, … → ✓ **Although** it was late, … *or* **Despite** the late hour, …",
+    "**Bahasa Indonesia:** Pola *meskipun … tetapi …* dan *karena … maka …* tidak dipakai dalam bahasa Inggris. Pilih satu kata hubung saja.",
+    {
+     "ex": "U05-ExerciseA",
+     "label": "Exercise A",
+     "body": [
+      "**Exercise A.** Choose the correct word.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "I was tired, (so / because) I went to bed.",
+       "options": [
+        "so",
+        "because"
+       ],
+       "accept": [
+        "so"
+       ],
+       "why": "Tiredness is the reason; going to bed is the result, so use *so*"
+      },
+      "2": {
+       "prompt": "(Although / Despite) the rain, the match continued.",
+       "options": [
+        "Although",
+        "Despite"
+       ],
+       "accept": [
+        "Despite"
+       ],
+       "why": "*The rain* is a noun phrase, so you need the preposition *despite*."
+      },
+      "3": {
+       "prompt": "You can take a bus (or / but) walk.",
+       "options": [
+        "or",
+        "but"
+       ],
+       "accept": [
+        "or"
+       ],
+       "why": "*Or* gives a choice between two things"
+      },
+      "4": {
+       "prompt": "(Unless / If) you practise, you will not improve.",
+       "options": [
+        "Unless",
+        "If"
+       ],
+       "accept": [
+        "Unless"
+       ],
+       "why": "*Unless you practise* means *if you do not practise*."
+      },
+      "5": {
+       "prompt": "She stayed at home (because / because of) she was ill.",
+       "options": [
+        "because",
+        "because of"
+       ],
+       "accept": [
+        "because"
+       ],
+       "why": "*She was ill* is a clause; *because of* needs a noun"
+      }
+     }
+    },
+    "### 4.2 Simple, compound and complex sentences",
+    "**Definition.** Sentences are named by the number and type of their clauses.",
+    "**Pattern and examples.**",
+    "| Type | Pattern | Example |\n| --- | --- | --- |\n| Simple | One independent clause | Many people work from home. |\n| Compound | Independent clause + *and/but/or/so* + independent clause | The work is easy, **but** the pay is low. |\n| Complex | Independent clause + dependent clause | People move to cities **because** they need work. |",
+    "**Explanation.** Count the clauses, not the words. *My two older brothers and their wives live and work in Medan* is long, but it has one subject group, so it is a simple sentence.",
+    "Three useful kinds of dependent clause:",
+    "| Kind | Starts with | Example |\n| --- | --- | --- |\n| Adverbial | because, when, although, if | **When prices rise**, people spend less. |\n| Relative | who, which, that, where | Students **who live near campus** save time. |\n| Noun | that, what, how, whether | Many people believe **that cars should be banned**. |",
+    "**Common mistakes.**",
+    "- Fragment: ✗ *Because transport is expensive.* → ✓ Many people walk **because transport is expensive**.\n- Comma splice: ✗ *The city is noisy, I like it.* → ✓ The city is noisy, **but** I like it.\n- Repeated pronoun: ✗ *The man who he lives next door…* → ✓ The man **who lives** next door…",
+    {
+     "ex": "U05-ExerciseB",
+     "label": "Exercise B",
+     "body": [
+      "**Exercise B.** Write *simple*, *compound* or *complex*.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The shop opens at nine and closes at five.",
+       "options": [
+        "simple",
+        "compound",
+        "complex"
+       ],
+       "accept": [
+        "simple"
+       ],
+       "why": "There is one subject, *the shop*, with two verbs. There is only one clause."
+      },
+      "2": {
+       "prompt": "I called her, but she did not answer.",
+       "options": [
+        "simple",
+        "compound",
+        "complex"
+       ],
+       "accept": [
+        "compound"
+       ],
+       "why": "Two independent clauses are joined by *but*"
+      },
+      "3": {
+       "prompt": "When the rain stopped, we left.",
+       "options": [
+        "simple",
+        "compound",
+        "complex"
+       ],
+       "accept": [
+        "complex"
+       ],
+       "why": "*When the rain stopped* cannot stand alone"
+      },
+      "4": {
+       "prompt": "The man who lives next door is a doctor.",
+       "options": [
+        "simple",
+        "compound",
+        "complex"
+       ],
+       "accept": [
+        "complex"
+       ],
+       "why": "*Who lives next door* is a relative clause, so the sentence is complex."
+      },
+      "5": {
+       "prompt": "Online courses are cheap.",
+       "options": [
+        "simple",
+        "compound",
+        "complex"
+       ],
+       "accept": [
+        "simple"
+       ],
+       "why": "One subject and one verb"
+      }
+     }
+    },
+    "### 4.3 Active and passive voice",
+    "**Definition.** In an active sentence, the subject does the action. In a passive sentence, the subject receives it.",
+    "**Explanation.** Use the passive when the action or result matters more than the person, or when the person is unknown or obvious. It is common in process descriptions and academic texts. Only verbs with an object can become passive.",
+    "**Pattern.** Object + *be* (in the correct tense) + V3 (+ *by* + doer)",
+    "| Tense | Active | Passive |\n| --- | --- | --- |\n| Present simple | They **grow** tea here. | Tea **is grown** here. |\n| Present continuous | They **are building** a school. | A school **is being built**. |\n| Past simple | They **opened** the park in 2010. | The park **was opened** in 2010. |\n| Present perfect | They **have closed** the road. | The road **has been closed**. |\n| Future and modals | They **will/should repair** it. | It **will/should be repaired**. |",
+    "**Examples in a process.**",
+    "> First, the coffee cherries **are picked** by hand. Next, they **are dried** in the sun. After that, the beans **are roasted** and **packed** into bags.",
+    "**Common mistakes.**",
+    "- ✗ The beans *are dry* in the sun by workers. → ✓ The beans **are dried** in the sun by workers.\n- ✗ The accident *was happened* last night. → ✓ The accident **happened** last night. (*Happen* has no object.)\n- ✗ The house *built* in 1990. → ✓ The house **was built** in 1990.",
+    "**Bahasa Indonesia:** Awalan *di-* biasanya menjadi *be + V3*: *dibangun* = *was built*, *dijual* = *is sold*. Jangan lupa *be*.",
+    {
+     "ex": "U05-ExerciseC",
+     "label": "Exercise C",
+     "body": [
+      "**Exercise C.** Change the sentences into the passive.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Farmers grow rice in this area.",
+       "accept": [
+        "Rice is grown in this area."
+       ],
+       "self": true,
+       "why": "The doer is general or obvious, so you do not need *by farmers* or *by workers*. Adding it is still correct."
+      },
+      "2": {
+       "prompt": "They built the bridge in 1995.",
+       "accept": [
+        "The bridge was built in 1995."
+       ],
+       "self": true,
+       "why": "*Built* is past simple: *was built*"
+      },
+      "3": {
+       "prompt": "The company will open a new factory.",
+       "accept": [
+        "A new factory will be opened."
+       ],
+       "self": true,
+       "why": "*Will open* becomes *will be opened*"
+      },
+      "4": {
+       "prompt": "People have cut down many trees.",
+       "accept": [
+        "Many trees have been cut down."
+       ],
+       "self": true,
+       "why": "*Have cut down* becomes *have been cut down*; *trees* is plural"
+      },
+      "5": {
+       "prompt": "Workers are repairing the road.",
+       "accept": [
+        "The road is being repaired."
+       ],
+       "self": true,
+       "why": "The doer is general or obvious, so you do not need *by farmers* or *by workers*. Adding it is still correct."
+      }
+     }
+    },
+    "### 4.4 Punctuation",
+    "**Definition.** Punctuation marks separate ideas and show the reader where to pause.",
+    "**Explanation.** In IELTS Writing, the most useful marks are the full stop, the comma and the apostrophe. Use them correctly before you try semicolons.",
+    "**Pattern and examples.**",
+    "| Mark | Rule | Example |\n| --- | --- | --- |\n| Capital letter | First word, names, *I*, days, months, languages | On Monday, I met Sari in Solo. |\n| Full stop | End of a statement | The figure rose. |\n| Comma | After an opening clause or linking adverb | When it rains, I drive. However, I prefer walking. |\n| Comma | Between items in a list | rice, eggs and milk |\n| Comma | Before *but* or *so* joining two clauses | It is old, but it works. |\n| Apostrophe | Possession; short forms | the city’s roads; it’s = it is |\n| Colon | Before a list or an explanation | There are two causes: cost and time. |",
+    "**Common mistakes.**",
+    "- *Its* (possession) and *it’s* (*it is*): The company changed **its** name. **It’s** a new name.\n- Short forms such as *don’t* and *can’t* are too informal for an essay. Write *do not* and *cannot*.\n- ✗ Many people think\\*,\\* that… → ✓ Many people think that… (No comma before *that*.)",
+    {
+     "ex": "U05-ExerciseD",
+     "label": "Exercise D",
+     "body": [
+      "**Exercise D.** Correct the punctuation and capital letters.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "however many people disagree.",
+       "accept": [
+        "However, many people disagree."
+       ],
+       "self": true,
+       "why": "A capital letter begins the sentence; a comma follows *However*"
+      },
+      "2": {
+       "prompt": "i visited london in july.",
+       "accept": [
+        "I visited London in July."
+       ],
+       "self": true,
+       "why": "*I*, names of places and months take capital letters"
+      },
+      "3": {
+       "prompt": "Its a serious problem.",
+       "accept": [
+        "It’s a serious problem."
+       ],
+       "self": true,
+       "why": "*It’s* = *it is*; *its* shows possession"
+      },
+      "4": {
+       "prompt": "The city is crowded, it is also expensive.",
+       "accept": [
+        "The city is crowded, and it is also expensive."
+       ],
+       "self": true,
+       "why": "A comma cannot join two sentences alone. A full stop is also possible: *The city is crowded. It is also expensive.*"
+      },
+      "5": {
+       "prompt": "We need rice eggs and milk.",
+       "accept": [
+        "We need rice, eggs and milk."
+       ],
+       "self": true,
+       "why": "A comma separates items in a list"
+      }
+     }
+    },
+    "### 4.5 Spelling",
+    "**Definition.** Spelling is the correct order of letters in a word.",
+    "**Explanation.** Spelling matters in Listening and Reading answers as well as in Writing. Choose British or American spelling and use it consistently: *colour/color, centre/center, organise/organize*.",
+    "**Pattern and examples.**",
+    "| Rule | Examples |\n| --- | --- |\n| Drop final -e before -ing | make → making, use → using |\n| Double the last consonant after a short stressed vowel | stop → stopped, begin → beginning |\n| Consonant + y → -ies / -ied | city → cities, study → studied |\n| Vowel + y → + s | day → days |\n| -f(e) → -ves in some nouns | life → lives, leaf → leaves |",
+    "**Common mistakes.** Words that Indonesian learners often misspell because of similar Indonesian words:",
+    "| Indonesian | ✗ | ✓ |\n| --- | --- | --- |\n| aktivitas | aktivity | activity |\n| alamat | adress | address |\n| teknologi | tecnology | technology |\n| produk | produck | product |\n| ekonomi | economi | economy |",
+    {
+     "ex": "U05-ExerciseE",
+     "label": "Exercise E",
+     "body": [
+      "**Exercise E.** Choose the correct spelling.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "accomodation / accommodation",
+       "options": [
+        "accomodation",
+        "accommodation"
+       ],
+       "accept": [
+        "accommodation"
+       ],
+       "why": "Double *c* and double *m*"
+      },
+      "2": {
+       "prompt": "government / goverment",
+       "options": [
+        "government",
+        "goverment"
+       ],
+       "accept": [
+        "government"
+       ],
+       "why": "Keep the *n*: *govern* + *ment*"
+      },
+      "3": {
+       "prompt": "enviroment / environment",
+       "options": [
+        "enviroment",
+        "environment"
+       ],
+       "accept": [
+        "environment"
+       ],
+       "why": "Keep the *n*: *environ* + *ment*"
+      },
+      "4": {
+       "prompt": "begining / beginning",
+       "options": [
+        "begining",
+        "beginning"
+       ],
+       "accept": [
+        "beginning"
+       ],
+       "why": "The stress is on *-gin*, so the *n* doubles"
+      },
+      "5": {
+       "prompt": "necessary / neccessary",
+       "options": [
+        "necessary",
+        "neccessary"
+       ],
+       "accept": [
+        "necessary"
+       ],
+       "why": "One *c*, double *s*"
+      },
+      "6": {
+       "prompt": "occured / occurred",
+       "options": [
+        "occured",
+        "occurred"
+       ],
+       "accept": [
+        "occurred"
+       ],
+       "why": "*Occur* has its stress on the last syllable, so the *r* doubles."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "This paragraph answers the question *Why do people move to cities?*",
+    "> People move to cities for two main reasons. First, cities offer more jobs, so young workers can earn higher salaries. Second, public services are usually better in urban areas. For example, families who live in a city can reach a hospital quickly. Although city life is expensive, many people believe that the benefits are greater than the costs.",
+    "| Feature | Where it appears |\n| --- | --- |\n| Simple sentence | People move to cities for two main reasons. |\n| Compound sentence | …more jobs, **so** young workers can earn… |\n| Relative clause | families **who live in a city** |\n| Contrast and noun clause | **Although** city life is expensive, … believe **that** the benefits… |\n| Linking words | First, Second, For example |"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | How to use it |\n| --- | --- | --- | --- | --- |\n| although | conjunction | /ɔːlˈðəʊ/ | meskipun | + subject + verb |\n| despite | preposition | /dɪˈspaɪt/ | meskipun, terlepas dari | + noun or V-ing; no *of* |\n| however | adverb | /haʊˈevə/ | namun | New sentence, then a comma |\n| moreover | adverb | /mɔːrˈəʊvə/ | selain itu | Formal; adds a point |\n| therefore | adverb | /ˈðeəfɔː/ | oleh karena itu | Shows a logical result |\n| unless | conjunction | /ənˈles/ | kecuali jika | = *if … not* |\n| whereas | conjunction | /ˌweərˈæz/ | sedangkan | Compares two facts |",
+    "**In speaking**, use *but*, *so* and *also* more often. *Moreover* and *therefore* sound formal in conversation."
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: Upgrading a Sentence",
+   "blocks": [
+    "Start simple, then add one connection at a time.",
+    "1. **Simple:** Public transport is cheap.\n2. **Compound:** Public transport is cheap, but many people still drive.\n3. **Complex:** Although public transport is cheap, many people still drive.\n4. **Complex with a reason:** Although public transport is cheap, many people still drive because buses are often late.",
+    "Stop when the sentence is clear. A fifth clause would make it harder to read."
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice:",
+    "1. Mix sentence types. Do not begin every sentence with a linking word.\n2. Use the passive for processes, not for every sentence.\n3. In Listening, write the word, then check three things: spelling, plural and word limit.\n4. Keep a personal spelling list. Write each word three times, then use it in a sentence.",
+    "**Bahasa Indonesia:** Terlalu banyak kata hubung membuat tulisan terasa kaku. Gunakan hanya jika hubungan antargagasan memang perlu ditunjukkan."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Correction | Why |\n| --- | --- | --- |\n| Despite of the cost… | **Despite** the cost… | No *of* after *despite* |\n| It is cheap, however it is slow. | It is cheap. **However,** it is slow. | *However* does not join clauses |\n| The road was repair. | The road was **repaired**. | V3 in the passive |\n| Alot of people… | **A lot** of people… | Two words |\n| Peoples opinion | **People’s** opinions | Possession needs an apostrophe |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    {
+     "ex": "U05-TaskF",
+     "label": "Task F",
+     "body": [
+      "**Task F.** Join the sentences with the word given.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The job is well paid. It is stressful. (*although*)",
+       "accept": [
+        "Although the job is well paid, it is stressful."
+       ],
+       "self": true,
+       "why": "*Although* begins the clause; do not add *but*"
+      },
+      "2": {
+       "prompt": "She has a car. It uses electricity. (*which*)",
+       "accept": [
+        "She has a car which uses electricity."
+       ],
+       "self": true,
+       "why": "*Which* replaces *it*"
+      },
+      "3": {
+       "prompt": "Prices rose. People bought less. (*so*)",
+       "accept": [
+        "Prices rose, so people bought less."
+       ],
+       "self": true,
+       "why": "A comma comes before *so*"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U05-TaskG",
+     "label": "Task G",
+     "body": [
+      "**Task G.** Find and correct nine mistakes in this paragraph.",
+      "> Nowadays, plastic is use every day. Although it is cheap, but it harms the enviroment. Every year, alot of waste is throw into rivers, this kills fish. Because of plastic does not break down quickly, it stays in the water for many years. In my opinion goverments should ban plastic bags."
+     ],
+     "sample": "Nowadays, plastic is **used** every day. Although it is cheap, **it** harms the **environment**. Every year, **a lot** of waste is **thrown** into rivers, **and** this kills fish. **Because** plastic does not break down quickly, it stays in the water for many years. In my opinion, **governments** should ban plastic bags."
+    },
+    {
+     "ex": "U05-TaskH",
+     "label": "Task H",
+     "body": [
+      "**Task H.** Write a paragraph of 60–80 words: *Why do some people prefer to live in a village?* Include one compound sentence, one *because* or *although* clause, and one relative clause."
+     ],
+     "sample": "Some people prefer village life because it is peaceful. The air is cleaner, and there is less traffic on the roads. In addition, neighbours who have known each other for years often help one another. Although villages have fewer shops and hospitals, daily life usually costs less there. For these reasons, a village can be a comfortable home, especially for older people and for families with young children."
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Exercise A:** 1 so · 2 Despite · 3 or · 4 Unless · 5 because\n- **Exercise B:** 1 simple · 2 compound · 3 complex · 4 complex · 5 simple\n- **Exercise C:** 1 Rice is grown in this area. · 2 The bridge was built in 1995. · 3 A new factory will be opened. · 4 Many trees have been cut down. · 5 The road is being repaired.\n- **Exercise D:** 1 **However,** many people disagree. · 2 **I** visited **London** in **July**. · 3 **It’s** a serious problem. · 4 The city is crowded, **and** it is also expensive. · 5 We need rice, eggs and milk.\n- **Exercise E:** 1 accommodation · 2 government · 3 environment · 4 beginning · 5 necessary · 6 occurred\n- **Task F:** 1 Although the job is well paid, it is stressful. · 2 She has a car which uses electricity. · 3 Prices rose, so people bought less.\n- **Task G:** Nowadays, plastic is **used** every day. Although it is cheap, **it** harms the **environment**. Every year, **a lot** of waste is **thrown** into rivers, **and** this kills fish. **Because** plastic does not break down quickly, it stays in the water for many years. In my opinion, **governments** should ban plastic bags.\n- **Task H, sample:** Some people prefer village life because it is peaceful. The air is cleaner, and there is less traffic on the roads. In addition, neighbours who have known each other for years often help one another. Although villages have fewer shops and hospitals, daily life usually costs less there. For these reasons, a village can be a comfortable home, especially for older people and for families with young children."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "- **A2:** *The rain* is a noun phrase, so you need the preposition *despite*.\n- **A4:** *Unless you practise* means *if you do not practise*.\n- **B1:** There is one subject, *the shop*, with two verbs. There is only one clause.\n- **B4:** *Who lives next door* is a relative clause, so the sentence is complex.\n- **C1–C5:** The doer is general or obvious, so you do not need *by farmers* or *by workers*. Adding it is still correct.\n- **D4:** A comma cannot join two sentences alone. A full stop is also possible: *The city is crowded. It is also expensive.*\n- **E6:** *Occur* has its stress on the last syllable, so the *r* doubles.\n- **Task G:** The nine mistakes are *use*, *but*, *enviroment*, *alot*, *throw*, the comma splice before *this*, *Because of*, the missing comma after *In my opinion*, and *goverments*.",
+    "### Other answers explained",
+    "| Question | Explanation |\n| --- | --- |\n| A1 | Tiredness is the reason; going to bed is the result, so use *so* |\n| A3 | *Or* gives a choice between two things |\n| A5 | *She was ill* is a clause; *because of* needs a noun |\n| B2 | Two independent clauses are joined by *but* |\n| B3 | *When the rain stopped* cannot stand alone |\n| B5 | One subject and one verb |\n| C1 | *Grow* is present simple: *is grown* |\n| C2 | *Built* is past simple: *was built* |\n| C3 | *Will open* becomes *will be opened* |\n| C4 | *Have cut down* becomes *have been cut down*; *trees* is plural |\n| C5 | *Are repairing* becomes *is being repaired*; *road* is singular |\n| D1 | A capital letter begins the sentence; a comma follows *However* |\n| D2 | *I*, names of places and months take capital letters |\n| D3 | *It’s* = *it is*; *its* shows possession |\n| D5 | A comma separates items in a list |\n| E1 | Double *c* and double *m* |\n| E2 | Keep the *n*: *govern* + *ment* |\n| E3 | Keep the *n*: *environ* + *ment* |\n| E4 | The stress is on *-gin*, so the *n* doubles |\n| E5 | One *c*, double *s* |\n| F1 | *Although* begins the clause; do not add *but* |\n| F2 | *Which* replaces *it* |\n| F3 | A comma comes before *so* |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "Use one connecting word for each relationship, never *although … but*. A simple sentence has one clause, a compound sentence joins equal clauses, and a complex sentence joins a main clause and a dependent clause. The passive needs *be* + V3. End each sentence with a full stop, not a comma, and check the words on your personal spelling list."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "- [ ] I can use *although*, *despite* and *however* with the correct grammar.\n- [ ] I can write one simple, one compound and one complex sentence.\n- [ ] I can change a sentence into the passive in five tenses.\n- [ ] I can find and correct a comma splice.\n- [ ] I scored at least 27 out of 38 in Exercises A–E and Tasks F–G.",
+    "**Checkpoint 1.** You are ready for Part 2 when you have reached the target score in every unit from 1 to 5.",
+    "| Unit | Target score | My score | Topic to review |\n| --- | --- | --- | --- |\n| 1 | 13 / 18 |  |  |\n| 2 | 21 / 30 |  |  |\n| 3 | 24 / 34 |  |  |\n| 4 | 24 / 33 |  |  |\n| 5 | 27 / 38 |  |  |"
+   ]
+  }
+ ],
+ "tracks": {}
+}

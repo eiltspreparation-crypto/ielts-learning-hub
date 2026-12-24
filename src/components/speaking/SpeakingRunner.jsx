@@ -252,7 +252,7 @@ function Review({ recorded, onSubmit, topic, ai, onAi }) {
               <p className="mb-1 text-sm font-semibold">Grammar ({analysis.grammar.length})</p>
               <ul className="space-y-1 text-sm">
                 {analysis.grammar.map((h, i) => (
-                  <li key={i}><mark className="rounded bg-rose-100 px-0.5 text-rose-800 dark:bg-rose-500/25 dark:text-rose-100">{h.match}</mark> {h.rule.message} <span className="text-xs text-slate-500">({h.rule.suggestion}{h.rule.moduleRef && <>, <Link className="underline" to={`/grammar/${h.rule.moduleRef}`}>modul {h.rule.moduleRef}</Link></>})</span></li>
+                  <li key={i}><mark className="rounded bg-rose-100 px-0.5 text-rose-800 dark:bg-rose-500/25 dark:text-rose-100">{h.match}</mark> {h.rule.message} <span className="text-xs text-slate-500">({h.rule.suggestion}{h.rule.moduleRef && <>, <Link className="underline" to={`/materi/${h.rule.moduleRef}`}>Unit {Number(h.rule.moduleRef.slice(1))}</Link></>})</span></li>
                 ))}
               </ul>
             </div>

@@ -163,7 +163,14 @@ export const markLesson = (lessonId, completed = true) =>
     studyDays: withStudyDay(s),
   }))
 
-/** Simpan hasil latihan modul (Grammar Gxx atau latihan set kosakata). passed = mencapai batas lulus. */
+/** Simpan satu centang penilaian diri (teks butir → true/false). */
+export const saveLessonChecks = (key, text, on) =>
+  updateState((s) => ({
+    ...s,
+    lessons: { ...s.lessons, [key]: { ...s.lessons[key], checks: { ...s.lessons[key]?.checks, [text]: on }, updatedAt: new Date().toISOString() } },
+  }))
+
+/** Simpan hasil latihan materi (kunci X-<latihan>). passed = mencapai batas lulus. */
 export function saveLessonResult(lessonId, { score, total, passed }, { countAttempt = true } = {}) {
   return updateState((s) => {
     const prev = s.lessons[lessonId] || {}

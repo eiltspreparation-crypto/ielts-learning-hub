@@ -1,0 +1,771 @@
+{
+ "id": "U30",
+ "title": "Level 2: Intermediate Preparation",
+ "lead": [],
+ "objectives": [
+  "complete IELTS-style tasks in all four skills under light time pressure",
+  "find which skill needs most work",
+  "explain why an answer is right and why the distractors are wrong",
+  "decide whether you are ready for a full mock test"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- complete IELTS-style tasks in all four skills under light time pressure;\n- find which skill needs most work;\n- explain why an answer is right and why the distractors are wrong;\n- decide whether you are ready for a full mock test."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "Level 2 is a bridge. The tasks look like IELTS tasks, but they are shorter. Do one set a day, and mark it on the same day. All questions are original and not official.",
+    "**Bahasa Indonesia:** Kerjakan dengan batas waktu, tetapi periksa tanpa batas waktu. Pemeriksaan yang teliti adalah bagian yang paling banyak mengajarkan sesuatu."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| Skill set | A group of tasks for one skill | Paket latihan keterampilan |\n| Time pressure | A limit that makes you decide quickly | Tekanan waktu |\n| Evidence | The words that prove the answer | Bukti |\n| Distractor | A wrong answer that looks right | Pengecoh |\n| Readiness | Being prepared for the next level | Kesiapan |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "| Set | Skill | Time | Points |\n| --- | --- | --- | --- |\n| A | Listening: form completion | 8 minutes | 10 |\n| B | Listening: lecture notes | 6 minutes | 8 |\n| C | Reading: one passage | 20 minutes | 12 |\n| D | Grammar and vocabulary in context | 10 minutes | 10 |\n| E | Writing: three short tasks | 35 minutes | 12 |\n| F | Speaking: upgrade your answers | 15 minutes | 8 |",
+    "The total is 60 points."
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "How to review one wrong answer:",
+    "| Step | Example from Set A, question 5 |\n| --- | --- |\n| My answer | second |\n| Key | third |\n| Evidence | “the second carriage, I think. No, sorry, the third” |\n| Why was I wrong? | I wrote the first number and stopped listening |\n| Next time | Wait for correction words: *no, sorry, actually* |"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | Collocation |\n| --- | --- | --- | --- | --- |\n| carriage | noun | /ˈkærɪdʒ/ | gerbong | the third carriage |\n| yawn | verb, noun | /jɔːn/ | menguap | a loud yawn |\n| oxygen | noun | /ˈɒksɪdʒən/ | oksigen | extra oxygen |\n| alert | adjective | /əˈlɜːt/ | waspada | stay alert |\n| deposit | noun | /dɪˈpɒzɪt/ | uang jaminan | pay a deposit |\n| volunteer | noun, verb | /ˌvɒlənˈtɪə/ | relawan | a group of volunteers |"
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: Form and Meaning in Gaps",
+   "blocks": [
+    "Before you fill a gap, decide the *form*: noun, verb, number, adjective. Then decide the *meaning*. If your word gives a sentence that is not grammatical, it is wrong, even if you heard it."
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice:",
+    "1. In Listening, play each recording once only. Use the script after you have marked your answers.\n2. In Reading, underline the evidence for every answer.\n3. In Writing, plan first, even for a short task.\n4. In Speaking, record two versions and compare them."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Better |\n| --- | --- |\n| Playing the recording again before marking | Mark first, then listen again |\n| *I was almost right* | Write exactly why it was wrong |\n| Doing all six sets in one evening | One set a day |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    {
+     "ex": "U30-SetA",
+     "label": "Set A",
+     "body": [
+      "### Set A: Listening, form completion",
+      {
+       "audio": "30.1"
+      },
+      "Play Track 30.1. Write **ONE WORD AND/OR A NUMBER**.",
+      "| Lost property form |  |\n| --- | --- |\n| Train arrived at | **1** \\_\\_\\_ |\n| Passenger got on at | **2** \\_\\_\\_ |\n| Colour of backpack | dark **3** \\_\\_\\_, yellow zip |\n| Most important item | **4** \\_\\_\\_ |\n| Carriage | **5** \\_\\_\\_ |\n| Bag was left | under the **6** \\_\\_\\_ |\n| Surname | **7** \\_\\_\\_ |\n| Phone | 0745 **8** \\_\\_\\_ 610 |\n| Items are kept for | **9** \\_\\_\\_ days |\n| Fee | £**10** \\_\\_\\_ |",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "accept": [
+        "9.15"
+       ],
+       "why": "The train *arrived* at nine fifteen. 8.50 was the planned time"
+      },
+      "2": {
+       "accept": [
+        "Selby"
+       ],
+       "why": "He spells it: S-E-L-B-Y"
+      },
+      "3": {
+       "accept": [
+        "green"
+       ],
+       "why": "“dark green, with a yellow zip”; the gap follows *dark*"
+      },
+      "4": {
+       "accept": [
+        "glasses"
+       ],
+       "why": "“The glasses are the thing I really need.” The laptop was in another bag"
+      },
+      "5": {
+       "accept": [
+        "3rd",
+        "third"
+       ],
+       "why": "“the second carriage, I think. No, sorry, the third”"
+      },
+      "6": {
+       "accept": [
+        "seat"
+       ],
+       "why": "“I put the bag under the seat.” The shelf is his normal habit"
+      },
+      "7": {
+       "accept": [
+        "Pierce"
+       ],
+       "why": "Spelled P-I-E-R-C-E"
+      },
+      "8": {
+       "accept": [
+        "228"
+       ],
+       "why": "“double two eight”"
+      },
+      "9": {
+       "accept": [
+        "twenty-eight",
+        "28"
+       ],
+       "why": "“we’ll keep it for twenty-eight days”"
+      },
+      "10": {
+       "accept": [
+        "four",
+        "4"
+       ],
+       "why": "“a fee of four pounds”"
+      }
+     }
+    },
+    {
+     "ex": "U30-SetB",
+     "label": "Set B",
+     "body": [
+      "### Set B: Listening, lecture notes",
+      {
+       "audio": "30.2"
+      },
+      "Play Track 30.2. Write **ONE WORD OR A NUMBER**.",
+      "> **Why we yawn**\n>\n> - Old idea: we yawn to get more **1** \\_\\_\\_. Experiments did not support this.\n> - Newer idea: yawning cools the **2** \\_\\_\\_.\n> - People who held a **3** \\_\\_\\_ pack to the forehead yawned less.\n> - Children start to “catch” yawns at about the age of **4** \\_\\_\\_.\n> - Yawning may help a group to stay **5** \\_\\_\\_.\n> - A yawn may be a **6** \\_\\_\\_ to the other animals.\n> - It often happens when we change state, for example from **7** \\_\\_\\_ to waking.\n> - Another cause is **8** \\_\\_\\_.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "accept": [
+        "oxygen"
+       ],
+       "why": "“people believed that we yawn to get more oxygen”"
+      },
+      "2": {
+       "accept": [
+        "brain"
+       ],
+       "why": "“yawning cools the brain”"
+      },
+      "3": {
+       "accept": [
+        "cold"
+       ],
+       "why": "The cold pack group “yawned much less”; the warm pack is the opposite"
+      },
+      "4": {
+       "accept": [
+        "four",
+        "4"
+       ],
+       "why": "“at around four years of age.” Babies yawn earlier but do not catch yawns"
+      },
+      "5": {
+       "accept": [
+        "alert"
+       ],
+       "why": "“helped groups to stay alert together”"
+      },
+      "6": {
+       "accept": [
+        "signal"
+       ],
+       "why": "“a yawn may be a signal to the others”"
+      },
+      "7": {
+       "accept": [
+        "sleep"
+       ],
+       "why": "“from sleep to waking”"
+      },
+      "8": {
+       "accept": [
+        "boredom"
+       ],
+       "why": "“Boredom is a cause, too”; the noun is needed, not *bored*"
+      }
+     }
+    },
+    "### Set C: Reading",
+    "The town and the people in this passage are invented.",
+    "> **The Library of Things**\n>\n> **A** When Dalia Renner moved into a small flat in the town of Harrow Green, she needed a drill. She used it for eleven minutes. After that it sat in a cupboard for three years. “I started to wonder how many drills there were in my street,” she says, “and how many of them were doing nothing.” She asked her neighbours. In a street of forty homes, there were twenty-six.\n>\n> **B** That small survey led to the Harrow Green Library of Things, which opened in a former shoe shop six years ago. It lends objects instead of books. Members can borrow tools, tents, sewing machines and even a machine for making ice cream. The collection began with items that local people gave away, but this caused problems. Many were old, and repairing them took more time than the volunteers had. Now the library accepts only things that are less than five years old, and it buys the most popular items new.\n>\n> **C** Members pay a small yearly fee, and there is an extra charge for each loan. At first there was no charge for loans at all. Renner believed that everything should be free. However, people borrowed things and forgot about them, and others had to wait for weeks. When a low daily price was introduced, objects came back faster. “People respect a thing more when it costs them something,” Renner says, “even if it is only the price of a coffee.”\n>\n> **D** The benefits are easy to see. Members save money and space, and fewer products need to be made. But the volunteers point to something else. A person who comes for a ladder often stays to ask how to use it. On Saturdays, a retired carpenter shows people how to repair a chair or put up a shelf. Several members have become friends, and two of them have started a business together.\n>\n> **E** The idea is not suitable for everything. Clothes were tried for one winter and then given up, because they had to be cleaned after every loan. Expensive cameras were often damaged. And some objects are needed by everyone at the same moment. The library owns four lawnmowers, but on the first warm weekend of spring it could lend fifty.\n>\n> **F** Can such a library survive without help? For the first three years, it depended on money from the town council. Today, its members pay for almost all its costs, and the council gives only the building. Renner is careful, however, about advising others. She thinks that a library of things needs a town where people live close together. “If you have to drive for half an hour to borrow a drill,” she says, “you will buy one.”",
+    {
+     "ex": "U30-SetC-Q1–5",
+     "label": "Questions 1–5",
+     "body": [
+      "**Questions 1–5.** Which paragraph (A–F) contains this information?",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "an example of objects that everybody wants at the same time",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "E"
+       ],
+       "why": "E: “needed by everyone at the same moment”, with lawnmowers"
+      },
+      "2": {
+       "prompt": "a change in the rules about gifts to the library",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "B: *now* the library accepts only things under five years old"
+      },
+      "3": {
+       "prompt": "the reason why the founder first had the idea",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "A: the drill that was used for eleven minutes"
+      },
+      "4": {
+       "prompt": "a condition that is necessary for success",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "F"
+       ],
+       "why": "F: “needs a town where people live close together”"
+      },
+      "5": {
+       "prompt": "a way in which members learn new skills",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "D: the carpenter shows people how to repair things"
+      }
+     }
+    },
+    {
+     "ex": "U30-SetC-Q6–9",
+     "label": "Questions 6–9",
+     "body": [
+      "**Questions 6–9.** Write *True*, *False* or *Not Given*.",
+      {
+       "q": [
+        "6",
+        "7",
+        "8",
+        "9"
+       ]
+      }
+     ],
+     "questions": {
+      "6": {
+       "prompt": "The library is in a building that used to be a shop.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "B: “a former shoe shop”"
+      },
+      "7": {
+       "prompt": "Borrowing objects was free at the beginning.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "C: “At first there was no charge for loans at all.” The question is about borrowing, not about membership"
+      },
+      "8": {
+       "prompt": "The retired carpenter is paid for his work.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "D says that he helps, but nothing about payment"
+      },
+      "9": {
+       "prompt": "The library still lends clothes in winter.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "E: clothes were “given up” after one winter"
+      }
+     }
+    },
+    {
+     "ex": "U30-SetC-Q10–12",
+     "label": "Questions 10–12",
+     "body": [
+      "**Questions 10–12.** Complete the sentences with **ONE WORD ONLY** from the passage.",
+      {
+       "q": [
+        "10",
+        "11",
+        "12"
+       ]
+      }
+     ],
+     "questions": {
+      "10": {
+       "prompt": "A daily price made people return \\_\\_\\_ more quickly.",
+       "accept": [
+        "objects"
+       ],
+       "why": "C: “objects came back faster”"
+      },
+      "11": {
+       "prompt": "Cameras were often \\_\\_\\_ by borrowers.",
+       "accept": [
+        "damaged"
+       ],
+       "why": "E: “Expensive cameras were often damaged”"
+      },
+      "12": {
+       "prompt": "The council now gives the library only its \\_\\_\\_.",
+       "accept": [
+        "building"
+       ],
+       "why": "F: “the council gives only the building”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U30-SetD",
+     "label": "Set D",
+     "body": [
+      "### Set D: Grammar and vocabulary in context",
+      "Choose the best word for each gap.",
+      "> In recent years, the number of people who cycle to work **1** \\_\\_\\_ (has risen / have risen) in many cities. There are several reasons **2** \\_\\_\\_ (for / of) this. Cycling is cheap, and it also has a positive **3** \\_\\_\\_ (affect / effect) on health. **4** \\_\\_\\_ (Although / Despite) the bad weather, many cyclists continue through the winter.\n>\n> However, safety is still a **5** \\_\\_\\_ (major / widely) problem. If roads **6** \\_\\_\\_ (were / would be) safer, more people would cycle. Some cities have therefore **7** \\_\\_\\_ (built / build) separate lanes, **8** \\_\\_\\_ (which / what) keep bikes away from cars. These lanes are expensive, **9** \\_\\_\\_ (whereas / so) not every city can afford **10** \\_\\_\\_ (to build / building) them.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "options": [
+        "has risen",
+        "have risen"
+       ],
+       "accept": [
+        "has risen"
+       ],
+       "why": "*The number of* is singular; *in recent years* needs the present perfect"
+      },
+      "2": {
+       "options": [
+        "for",
+        "of"
+       ],
+       "accept": [
+        "for"
+       ],
+       "why": "*A reason for* something"
+      },
+      "3": {
+       "options": [
+        "affect",
+        "effect"
+       ],
+       "accept": [
+        "effect"
+       ],
+       "why": "After *a positive*, a noun: *effect*"
+      },
+      "4": {
+       "options": [
+        "Although",
+        "Despite"
+       ],
+       "accept": [
+        "Despite"
+       ],
+       "why": "*The bad weather* is a noun phrase, so *despite*"
+      },
+      "5": {
+       "options": [
+        "major",
+        "widely"
+       ],
+       "accept": [
+        "major"
+       ],
+       "why": "An adjective is needed before *problem*"
+      },
+      "6": {
+       "options": [
+        "were",
+        "would be"
+       ],
+       "accept": [
+        "were"
+       ],
+       "why": "*Would cycle* shows an imagined condition: past after *if*"
+      },
+      "7": {
+       "options": [
+        "built",
+        "build"
+       ],
+       "accept": [
+        "built"
+       ],
+       "why": "*Have* + V3"
+      },
+      "8": {
+       "options": [
+        "which",
+        "what"
+       ],
+       "accept": [
+        "which"
+       ],
+       "why": "*Which* refers to lanes; *what* cannot follow a noun"
+      },
+      "9": {
+       "options": [
+        "whereas",
+        "so"
+       ],
+       "accept": [
+        "so"
+       ],
+       "why": "High cost leads to this result, so *so*"
+      },
+      "10": {
+       "options": [
+        "to build",
+        "building"
+       ],
+       "accept": [
+        "to build"
+       ],
+       "why": "*Afford* + *to* + V1"
+      }
+     }
+    },
+    "### Set E: Writing",
+    "**Task 1 (4 points).** Write **one** overview sentence for this table.",
+    "| Hours of television a week | 2005 | 2015 | 2025 |\n| --- | --- | --- | --- |\n| People aged 16–24 | 18 | 12 | 6 |\n| People aged 65+ | 24 | 27 | 29 |",
+    "The figures are invented.",
+    "**Task 2 (4 points).** Write an introduction (two or three sentences) for this question: *Some people believe that children should have jobs at home, such as cleaning and cooking. To what extent do you agree or disagree?*",
+    "**Task 3 (4 points).** Repair this paragraph. It has seven language errors and one sentence that does not belong.",
+    "> Children which help at home learn useful skills. For example, a child who cook simple food will be more independent in later. My favourite food is fried rice. In addition, sharing the work make family closer, because everyone feel responsible of the house.",
+    "### Set F: Speaking",
+    "For each question, record a first answer. Then upgrade it: add a reason, an example and one linking word. (2 points for each upgraded answer)",
+    "1. Do you prefer reading news online or on paper?\n2. What kind of place is good for studying?\n3. Is it better to live near your work or near your family?\n4. How has shopping changed in your country?",
+    {
+     "sample": "1. First: *Online.* Upgrade: *Online, mostly, because it’s free and I can read it on the bus. On Sundays, though, my father buys a newspaper, and I enjoy reading that slowly with a cup of tea.*\n2. First: *A quiet place.* Upgrade: *Somewhere quiet with good light, I’d say. My own room isn’t ideal, since my bed is too close. That’s why I go to the campus library before exams.*\n3. First: *Near family.* Upgrade: *It depends on your age. When you’re single, living near work saves a lot of time. But if you have small children, being near your parents is far more useful, because they can help.*\n4. First: *Now people shop online.* Upgrade: *It’s changed a great deal. My mother used to go to the market every morning, whereas now she orders some things by phone. She still buys fish in person, because she wants to see that it’s fresh.*"
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Set A:** 1 9.15 · 2 Selby · 3 green · 4 glasses · 5 third / 3rd · 6 seat · 7 Pierce · 8 228 · 9 28 / twenty-eight · 10 4 / four\n- **Set B:** 1 oxygen · 2 brain · 3 cold · 4 4 / four · 5 alert · 6 signal · 7 sleep · 8 boredom\n- **Set C:** 1 E · 2 B · 3 A · 4 F · 5 D · 6 True · 7 True · 8 Not Given · 9 False · 10 objects · 11 damaged · 12 building\n- **Set D:** 1 has risen · 2 for · 3 effect · 4 Despite · 5 major · 6 were · 7 built · 8 which · 9 so · 10 to build",
+    "**Set E, samples**",
+    "- **Task 1:** Overall, young people watched far less television over the period, whereas viewing among older people rose slightly, so the gap between the two groups became much wider.\n- **Task 2:** Many parents expect their children to help with housework, while others prefer them to concentrate on school. I agree that children should have regular jobs at home, as long as the tasks suit their age and leave enough time for study and play.\n- **Task 3:** Children **who** help at home learn useful skills. For example, a child who **cooks** simple food will be more independent **later**. In addition, sharing the work **makes** **the** family closer, because everyone **feels** responsible **for** the house.",
+    "**Set F, sample upgrades**",
+    "1. First: *Online.* Upgrade: *Online, mostly, because it’s free and I can read it on the bus. On Sundays, though, my father buys a newspaper, and I enjoy reading that slowly with a cup of tea.*\n2. First: *A quiet place.* Upgrade: *Somewhere quiet with good light, I’d say. My own room isn’t ideal, since my bed is too close. That’s why I go to the campus library before exams.*\n3. First: *Near family.* Upgrade: *It depends on your age. When you’re single, living near work saves a lot of time. But if you have small children, being near your parents is far more useful, because they can help.*\n4. First: *Now people shop online.* Upgrade: *It’s changed a great deal. My mother used to go to the market every morning, whereas now she orders some things by phone. She still buys fish in person, because she wants to see that it’s fresh.*"
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "### Set A",
+    "| Question | Evidence and distractor |\n| --- | --- |\n| 1 | The train *arrived* at nine fifteen. 8.50 was the planned time |\n| 2 | He spells it: S-E-L-B-Y |\n| 3 | “dark green, with a yellow zip”; the gap follows *dark* |\n| 4 | “The glasses are the thing I really need.” The laptop was in another bag |\n| 5 | “the second carriage, I think. No, sorry, the third” |\n| 6 | “I put the bag under the seat.” The shelf is his normal habit |\n| 7 | Spelled P-I-E-R-C-E |\n| 8 | “double two eight” |\n| 9 | “we’ll keep it for twenty-eight days” |\n| 10 | “a fee of four pounds” |",
+    "### Set B",
+    "| Question | Evidence and distractor |\n| --- | --- |\n| 1 | “people believed that we yawn to get more oxygen” |\n| 2 | “yawning cools the brain” |\n| 3 | The cold pack group “yawned much less”; the warm pack is the opposite |\n| 4 | “at around four years of age.” Babies yawn earlier but do not catch yawns |\n| 5 | “helped groups to stay alert together” |\n| 6 | “a yawn may be a signal to the others” |\n| 7 | “from sleep to waking” |\n| 8 | “Boredom is a cause, too”; the noun is needed, not *bored* |",
+    "### Set C",
+    "| Question | Evidence |\n| --- | --- |\n| 1 | E: “needed by everyone at the same moment”, with lawnmowers |\n| 2 | B: *now* the library accepts only things under five years old |\n| 3 | A: the drill that was used for eleven minutes |\n| 4 | F: “needs a town where people live close together” |\n| 5 | D: the carpenter shows people how to repair things |\n| 6 | B: “a former shoe shop” |\n| 7 | C: “At first there was no charge for loans at all.” The question is about borrowing, not about membership |\n| 8 | D says that he helps, but nothing about payment |\n| 9 | E: clothes were “given up” after one winter |\n| 10 | C: “objects came back faster” |\n| 11 | E: “Expensive cameras were often damaged” |\n| 12 | F: “the council gives only the building” |",
+    "### Set D",
+    "| Gap | Explanation |\n| --- | --- |\n| 1 | *The number of* is singular; *in recent years* needs the present perfect |\n| 2 | *A reason for* something |\n| 3 | After *a positive*, a noun: *effect* |\n| 4 | *The bad weather* is a noun phrase, so *despite* |\n| 5 | An adjective is needed before *problem* |\n| 6 | *Would cycle* shows an imagined condition: past after *if* |\n| 7 | *Have* + V3 |\n| 8 | *Which* refers to lanes; *what* cannot follow a noun |\n| 9 | High cost leads to this result, so *so* |\n| 10 | *Afford* + *to* + V1 |",
+    "### Set E: how to give points",
+    "| Task | One point for each |\n| --- | --- |\n| 1 | general trend of the young · general trend of the old · no list of numbers · correct sentence |\n| 2 | topic in new words · clear position · relevant to children and housework · correct grammar |\n| 3 | one point for removing *My favourite food is fried rice*, and half a point for each corrected error, up to 4 points in total |",
+    "**Why, Task 3:** *who* for people; *a child cooks*; *later* without *in*; *sharing* is singular, so *makes*; *the family* needs an article; *everyone feels*; *responsible for*. Any six corrections and the removed sentence give full points.",
+    "### Set F",
+    "Give one point for a reason and one point for an example or a contrast. The samples use *because, since, whereas, though* and *used to*."
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "Level 2 joins the skills to the task types. Evidence matters more than speed at this stage. When you can explain every answer, you are ready to add the pressure of a full test."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "| Set | Score | Main type of error | Unit to repeat |\n| --- | --- | --- | --- |\n| A | / 10 |  | 7, 8, 9 |\n| B | / 8 |  | 8, 9 |\n| C | / 12 |  | 11, 12, 13 |\n| D | / 10 |  | 3, 5, 26, 28 |\n| E | / 12 |  | 15, 16, 19 |\n| F | / 8 |  | 21, 22, 24 |\n| **Total** | / 60 |  |  |",
+    "| Total | Next step (study advice) |\n| --- | --- |\n| 0–29 | Repeat the units for your two weakest sets |\n| 30–41 | Repeat one weak unit, then try the mock test |\n| 42–60 | Go to Level 3 |",
+    "- [ ] I marked every set on the same day.\n- [ ] I wrote the evidence for each wrong answer.\n- [ ] I know my weakest skill."
+   ]
+  }
+ ],
+ "tracks": {
+  "30.1": {
+   "title": "A lost bag",
+   "sec": 95,
+   "lines": [
+    {
+     "speaker": "Officer",
+     "text": "Lost property, Northgate Station. Can I help you?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "I hope so. I left a bag on a train this morning."
+    },
+    {
+     "speaker": "Officer",
+     "text": "Oh dear. Let me fill in a form. Which train was it?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "The one that arrived here at nine fifteen. It was supposed to get in at eight fifty, but it was late."
+    },
+    {
+     "speaker": "Officer",
+     "text": "And where did you get on?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "At Selby. That's S-E-L-B-Y."
+    },
+    {
+     "speaker": "Officer",
+     "text": "Can you describe the bag?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "It's a small backpack. It's dark green, with a yellow zip."
+    },
+    {
+     "speaker": "Officer",
+     "text": "And what was in it?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "Well, luckily my laptop was in my other bag. But there was an umbrella, a library book and my glasses. The glasses are the thing I really need."
+    },
+    {
+     "speaker": "Officer",
+     "text": "I understand. Do you remember where you were sitting?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "In the second carriage, I think. No, sorry, the third. The second one was full, so I walked through."
+    },
+    {
+     "speaker": "Officer",
+     "text": "By the window?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "Yes, and I put the bag under the seat. That's why I forgot it. I normally use the shelf."
+    },
+    {
+     "speaker": "Officer",
+     "text": "OK. Your name, please?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "Adam Pierce. P-I-E-R-C-E."
+    },
+    {
+     "speaker": "Officer",
+     "text": "And a phone number?"
+    },
+    {
+     "speaker": "Passenger",
+     "text": "You can call me on 0745 228 610."
+    },
+    {
+     "speaker": "Officer",
+     "text": "Thank you. Now, if we find it, we'll keep it for twenty-eight days. After that, it goes to a charity."
+    },
+    {
+     "speaker": "Passenger",
+     "text": "And is there anything to pay?"
+    },
+    {
+     "speaker": "Officer",
+     "text": "There's a fee of four pounds when you collect it. Please bring some identification as well."
+    },
+    {
+     "speaker": "Passenger",
+     "text": "No problem. When will I hear from you?"
+    },
+    {
+     "speaker": "Officer",
+     "text": "The trains are cleaned every evening, so we normally know by the next morning. I'll call you tomorrow before noon."
+    }
+   ]
+  },
+  "30.2": {
+   "title": "Why we yawn",
+   "sec": 94,
+   "lines": [
+    {
+     "speaker": "Narrator",
+     "text": "Today I'd like to talk about something that everyone in this room has probably done already this morning: yawning. It's one of the most common human actions, and yet scientists still don't agree on why we do it."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "For a long time, people believed that we yawn to get more oxygen. It sounds sensible. But when researchers gave people air with extra oxygen, they yawned just as often as before. So that idea is no longer popular."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "A more recent suggestion is that yawning cools the brain. When you open your mouth wide, you breathe in cool air, and blood flow to the head increases. Some experiments support this. In one, people who held a cold pack against the forehead yawned much less than those who held a warm one."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Then there's the social side. As you know, yawning is catching. If you see somebody yawn, or even read about it, you may do the same. Babies yawn before they're born, but they don't seem to catch yawns from other people. That ability appears later, usually at around four years of age."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "Why should yawning spread through a group? One idea is that it once helped groups to stay alert together. If one animal is tired, a yawn may be a signal to the others that they need to watch more carefully."
+    },
+    {
+     "speaker": "Narrator",
+     "text": "So, what can we say with confidence? Only that yawning often happens when we move from one state to another, for example from sleep to waking. Boredom is a cause, too, but I hope that isn't the reason I can see three of you yawning at the back."
+    }
+   ]
+  }
+ }
+}

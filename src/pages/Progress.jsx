@@ -4,7 +4,7 @@ import { Headphones, BookOpen, PenLine, Mic, Award, CalendarDays, Target, Lightb
 import { useAppState } from '../hooks/useAppState'
 import { MOCK_EXAM_TYPES } from '../data/modules'
 import { WRITING_CRITERIA, SPEAKING_CRITERIA } from '../data/schema'
-import { grammarModules } from '../data/grammar'
+import { courseUnits } from '../data/course/units'
 import { writingLessons } from '../data/writingTopics'
 import { speakingLessons } from '../data/speakingTopics'
 import { overallBand, partialBand, bandLabel } from '../utils/scoring'
@@ -83,9 +83,9 @@ export default function Progress() {
     if (latest[weak] < target) recs.push({ to: SKILLS[weak].to, text: `${SKILLS[weak].label} (${fmt(latest[weak])}) paling jauh dari target ${target}.` })
   }
   if (types[0] && types[0].pct < 70) recs.push({ to: `/${types[0].skill}`, text: `Tipe soal terlemah: ${types[0].label} di ${SKILLS[types[0].skill].label} (${types[0].pct}% benar).` })
-  const nextLesson = [...grammarModules, ...writingLessons, ...speakingLessons].find((l) => !lessons[l.id]?.completed)
+  const nextLesson = [...courseUnits, ...writingLessons, ...speakingLessons].find((l) => !lessons[l.id]?.completed)
   if (nextLesson) {
-    const to = nextLesson.id.startsWith('W-') ? `/writing/lesson/${nextLesson.id}` : nextLesson.id.startsWith('S-') ? `/speaking/lesson/${nextLesson.id}` : `/grammar/${nextLesson.id}`
+    const to = nextLesson.id.startsWith('W-') ? `/writing/lesson/${nextLesson.id}` : nextLesson.id.startsWith('S-') ? `/speaking/lesson/${nextLesson.id}` : `/materi/${nextLesson.id}`
     recs.push({ to, text: `Materi berikutnya: ${nextLesson.title}.` })
   }
   if (MOCK_EXAM_TYPES.includes(profile.examType) && !mocks.length && scored.length >= 2) recs.push({ to: '/mock-test', text: 'Coba satu mock test lengkap untuk melatih stamina dan manajemen waktu.' })

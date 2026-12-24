@@ -1,0 +1,222 @@
+{
+ "id": "U00",
+ "title": "Panduan dan placement check",
+ "lead": [],
+ "objectives": [],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Cara memakai materi ini",
+   "blocks": [
+    "Every unit follows the same 15 steps, from Learning Objectives to Self-Assessment. Study them in order, and try each exercise before you open the Answer Key.",
+    "| If you study alone | If you teach a class |\n| --- | --- |\n| Take the placement check below first | Use the placement check in the first meeting |\n| Study 45–60 minutes a day, five days a week | Plan two or three 90-minute meetings per unit |\n| Write answers in a notebook, then mark them | Do Guided Practice together; set Independent Practice as homework |\n| Move on when you score 70% or more | Reteach any topic where most of the class scores under 70% |",
+    "Three labels show what kind of information you are reading:",
+    "- **Official:** a rule or fact published by IELTS or its partners, with a link.\n- **Study advice:** a strategy recommended by this course. It is not an IELTS rule.\n- **Bahasa Indonesia:** penjelasan singkat untuk konsep sulit, kesalahan umum, dan strategi penting.",
+    "All exercises are original. They are not official IELTS questions, and scores on them do not predict an official band."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Peta belajar",
+   "blocks": [
+    {
+     "img": "images/course/peta-belajar.webp",
+     "alt": "Four phases lead from basic grammar to full mock tests in 26 weeks (learning roadmap · 4 phases, 4 checkpoints)"
+    },
+    "This is study advice for about five hours a week. Go more slowly if you score under 70% at a checkpoint.",
+    "**Bahasa Indonesia:** Jangan mengejar mock test terlalu awal. Fondasi kalimat yang benar membantu keempat keterampilan sekaligus."
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Placement check",
+   "blocks": [
+    "These 12 questions tell you how fast to go through Part 1. Work without a dictionary for ten minutes.",
+    {
+     "ex": "U00-Placement",
+     "label": "Placement check",
+     "body": [
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "She \\_\\_\\_ to work by bus every day. (go / goes / going)",
+       "options": [
+        "go",
+        "goes",
+        "going"
+       ],
+       "accept": [
+        "goes"
+       ],
+       "why": "*Every day* shows a habit, and *she* takes *-es*. Pelajari di Unit 3."
+      },
+      "2": {
+       "prompt": "I \\_\\_\\_ him yesterday. (saw / have seen / see)",
+       "options": [
+        "saw",
+        "have seen",
+        "see"
+       ],
+       "accept": [
+        "saw"
+       ],
+       "why": "*Yesterday* is a finished time, so use the past simple. Pelajari di Unit 3."
+      },
+      "3": {
+       "prompt": "There isn’t \\_\\_\\_ water left. (many / much / few)",
+       "options": [
+        "many",
+        "much",
+        "few"
+       ],
+       "accept": [
+        "much"
+       ],
+       "why": "*Water* is uncountable. Pelajari di Unit 4."
+      },
+      "4": {
+       "prompt": "He is \\_\\_\\_ engineer. (a / an / –)",
+       "options": [
+        "a",
+        "an",
+        "–"
+       ],
+       "accept": [
+        "an"
+       ],
+       "why": "A job needs an article; *engineer* begins with a vowel sound. Pelajari di Unit 4."
+      },
+      "5": {
+       "prompt": "This exercise is \\_\\_\\_ than the last one. (more easy / easier / easiest)",
+       "options": [
+        "more easy",
+        "easier",
+        "easiest"
+       ],
+       "accept": [
+        "easier"
+       ],
+       "why": "Two-syllable adjectives ending in *-y* take *-ier*. Pelajari di Unit 4."
+      },
+      "6": {
+       "prompt": "They \\_\\_\\_ here since 2019. (live / have lived / are living)",
+       "options": [
+        "live",
+        "have lived",
+        "are living"
+       ],
+       "accept": [
+        "have lived"
+       ],
+       "why": "*Since 2019* connects the past to now. Pelajari di Unit 3."
+      },
+      "7": {
+       "prompt": "The bridge \\_\\_\\_ in 1998. (built / was built / has built)",
+       "options": [
+        "built",
+        "was built",
+        "has built"
+       ],
+       "accept": [
+        "was built"
+       ],
+       "why": "The bridge receives the action, so use the passive. Pelajari di Unit 5."
+      },
+      "8": {
+       "prompt": "\\_\\_\\_ he was tired, he finished the report. (Although / But / Despite)",
+       "options": [
+        "Although",
+        "But",
+        "Despite"
+       ],
+       "accept": [
+        "Although"
+       ],
+       "why": "A clause follows, so *Although* fits; *Despite* needs a noun or V-ing. Pelajari di Unit 5."
+      },
+      "9": {
+       "prompt": "If I \\_\\_\\_ more time, I would study Spanish. (have / had / will have)",
+       "options": [
+        "have",
+        "had",
+        "will have"
+       ],
+       "accept": [
+        "had"
+       ],
+       "why": "An unreal present condition takes the past simple after *if*. Pelajari di Unit 13."
+      },
+      "10": {
+       "prompt": "The number of students \\_\\_\\_ rising. (is / are / be)",
+       "options": [
+        "is",
+        "are",
+        "be"
+       ],
+       "accept": [
+        "is"
+       ],
+       "why": "*The number of* takes a singular verb. Pelajari di Unit 3."
+      },
+      "11": {
+       "prompt": "By the time we arrived, the lecture \\_\\_\\_. (had started / has started / starts)",
+       "options": [
+        "had started",
+        "has started",
+        "starts"
+       ],
+       "accept": [
+        "had started"
+       ],
+       "why": "The lecture began before another past action. Pelajari di Unit 3."
+      },
+      "12": {
+       "prompt": "Not only \\_\\_\\_ cheap, but it is also reliable. (it is / is it / does it)",
+       "options": [
+        "it is",
+        "is it",
+        "does it"
+       ],
+       "accept": [
+        "is it"
+       ],
+       "why": "After *Not only* at the start, the verb comes before the subject. Pelajari di Above the level of Part 1."
+      }
+     }
+    },
+    "| Your score | Where to start |\n| --- | --- |\n| 0–4 | Unit 1, then Units 2–5 slowly, with every exercise |\n| 5–8 | Unit 1, then Units 2–5 at normal speed |\n| 9–12 | Unit 1, then only the Independent Practice in Units 2–5; restudy what you miss |",
+    "**Bahasa Indonesia:** Skor ini hanya menentukan titik awal belajar. Ini bukan prediksi band IELTS."
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Sumber",
+   "blocks": [
+    "Test format and scoring were checked on 23 December 2026. Fees, dates and options can change, so confirm them with your test centre before you book.",
+    "- [IELTS scoring in detail](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail), IELTS.org\n- [IELTS guide for test takers](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-guide-for-test-takers.pdf), IELTS.org (PDF)\n- [Updates to IELTS test delivery](https://ielts.org/news-and-insights/updates-to-ielts-test-delivery), IELTS.org\n- [IELTS on computer with Writing on Paper](https://ielts.org/take-a-test/test-types/ielts-on-computer-writing-on-paper), IELTS.org\n- [IELTS and the CEFR](https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr) and [a guide to IELTS and the CEFR](https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr), IELTS.org\n- [IELTS test format](https://takeielts.britishcouncil.org/take-ielts/test-format), British Council\n- [IELTS on paper and on computer in Indonesia](https://www.britishcouncilfoundation.id/en/exam/ielts/dates-fees-locations/paper-computer), British Council",
+    "* [IELTS Academic Listening format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening) and [General Training Listening format](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-listening), IELTS.org\n* [IELTS on computer: Listening timings](https://ielts.idp.com/kenya/about/ielts-on-computer), IDP",
+    "- [IELTS Academic Reading format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading) and [General Training Reading format](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-reading), IELTS.org",
+    "* [IELTS Academic Writing format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing) and [General Training Writing format](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-writing), IELTS.org\n* [Writing band descriptors](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf) and [Writing key assessment criteria](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf), IELTS.org (PDF)",
+    "- [IELTS Academic Speaking format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking) and [General Training Speaking format](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking), IELTS.org\n- [Speaking band descriptors](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf) and [Speaking key assessment criteria](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-key-assessment-criteria.pdf), IELTS.org (PDF)",
+    "Grammar explanations, examples and exercises were written for this course. For further study, use *English Grammar in Use* (Raymond Murphy), *The Official Cambridge Guide to IELTS*, Oxford Learner’s Dictionaries and Cambridge Dictionary."
+   ]
+  }
+ ],
+ "tracks": {}
+}
