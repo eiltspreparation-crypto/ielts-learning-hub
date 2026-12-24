@@ -106,7 +106,7 @@ export default function QuestionCard({ group, question, value, onChange, result,
 
   const correct = result?.correct
   return (
-    <div id={`q-${question.id}`} className={`scroll-mt-36 rounded-2xl border p-4 transition ${flagged && !reveal ? 'ring-2 ring-amber-300 dark:ring-amber-500/50 ' : ''}${reveal ? (correct ? 'border-emerald-200 dark:border-emerald-500/30' : 'border-rose-200 dark:border-rose-500/30') : 'border-slate-200 dark:border-slate-800'}`}>
+    <div id={`q-${question.id}`} className={`scroll-mt-52 lg:scroll-mt-36 rounded-2xl border p-4 transition ${flagged && !reveal ? 'ring-2 ring-amber-300 dark:ring-amber-500/50 ' : ''}${reveal ? (correct ? 'border-emerald-200 dark:border-emerald-500/30' : 'border-rose-200 dark:border-rose-500/30') : 'border-slate-200 dark:border-slate-800'}`}>
       <div className="mb-3 flex gap-3">
         <span className="grid h-7 min-w-7 shrink-0 place-items-center rounded-lg bg-slate-100 px-1 text-xs font-bold dark:bg-slate-800">{question.numbers ? `${question.numbers[0]}–${question.numbers.at(-1)}` : question.number}</span>
         <div className="text-sm leading-relaxed">

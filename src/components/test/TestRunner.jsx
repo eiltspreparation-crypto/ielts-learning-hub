@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Send, RotateCcw, Target, Clock, FileText, Headphones, BookOpen, Award, ChevronDown, ChevronUp, History, GraduationCap } from 'lucide-react'
 import { QUESTION_TYPES } from '../../data/schema'
 import { listeningTests } from '../../data/listeningQuestions'
 import { checkAnswer, flattenTest, scoreTest, bandLabel, countQuestions } from '../../utils/scoring'
 import { addAttempt } from '../../utils/storage'
+import ConfirmDialog from '../ConfirmDialog'
 import QuestionCard from '../QuestionCard'
 import LevelBadge from '../LevelBadge'
 import Timer from '../Timer'
@@ -286,7 +287,7 @@ function ResumeOffer({ saved, isFull, total, onResume, onRestart }) {
   else if (saved.endAt != null) status = `Sisa waktu ${formatTime(secondsLeft(saved.endAt))}. Timer tes penuh tetap berjalan selama halaman ditutup.`
   else status = `Sisa waktu ${formatTime(saved.left ?? 0)}.`
   return (
-    <div className="space-y-3 rounded-xl border border-brand-300 bg-brand-50/60 p-4 dark:border-brand-500/40 dark:bg-brand-500/10">
+    <div className="space-y-3 rounded-xl border border-brand-500 bg-brand-50/60 p-4 dark:border-brand-500/40 dark:bg-brand-500/10">
       <p className="flex items-center gap-2 font-semibold"><History size={18} className="text-brand-600" /> Ada tes yang belum selesai</p>
       <p className="text-sm text-slate-700 dark:text-slate-200">{filled} dari {total} soal sudah diisi · disimpan {when}. {status}</p>
       <div className="flex flex-wrap gap-2">
@@ -346,8 +347,30 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
     else next.add(id)
     return next
   })
+  // Reading di layar kecil: teks dan soal ditampilkan bergantian, masing-masing mengingat posisi gulirnya
+  const [pane, setPane] = useState(review ? 'questions' : 'text') // text | questions
+  const paneScroll = useRef({})
+  const paneRef = useRef(null)
+  const switchPane = (next) => {
+    if (next === pane) return
+    paneScroll.current[pane] = window.scrollY
+    setPane(next)
+  }
+  const openBlock = (i, nextPane = pane) => {
+    if (i !== active) paneScroll.current = {}
+    setActive(i)
+    setPane(nextPane)
+  }
+  useLayoutEffect(() => {
+    if (!paneRef.current || window.matchMedia('(min-width: 1024px)').matches) return
+    const y = paneScroll.current[pane]
+    if (y != null) window.scrollTo(0, y)
+    // Pertama kali dibuka: mulai dari awal panel bila layar sudah digulir melewatinya
+    else if (paneRef.current.getBoundingClientRect().top < 0) paneRef.current.scrollIntoView()
+  }, [pane])
+  const [confirming, setConfirming] = useState(false)
   const goTo = (blockIndex, qid) => {
-    setActive(blockIndex)
+    openBlock(blockIndex, 'questions')
     // tunggu render bagian baru, lalu gulir ke soal
     setTimeout(() => {
       const el = document.getElementById(`q-${qid}`)
@@ -368,6 +391,9 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
     submittingRef.current = false
     setScore(null)
     setResults(null)
+    setConfirming(false)
+    setPane('text')
+    paneScroll.current = {}
     if (resume) {
       setAnswers(resume.answers)
       setActive(Math.min(resume.active, blocks.length - 1))
@@ -412,8 +438,14 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
     setStage('done')
     setExam(null)
     setActive(0)
+    setPane('questions')
+    paneScroll.current = {}
     window.scrollTo(0, 0)
   }
+
+  // Tombol kirim: tes penuh/mock atau soal yang masih kosong dikonfirmasi dulu. Waktu habis langsung mengirim.
+  const unanswered = totalQuestions - answered
+  const askSubmit = () => (isFull || isMock || unanswered > 0 ? setConfirming(true) : submit())
 
   /* ---------- Penyimpanan sesi ---------- */
   const running = stage === 'running'
@@ -500,7 +532,7 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
               </>
             ) : (
               <>
-                <li>• Teks bacaan tampil di kiri (di ponsel: di atas) dan soal di kanan.</li>
+                <li>• Teks bacaan tampil di kiri dan soal di kanan. Di ponsel, pindah lewat tombol <strong>Teks</strong> dan <strong>Soal</strong> di atas layar.</li>
                 <li>• Seperti IELTS di komputer: blok teks lalu tekan <strong>Highlight</strong>, tandai soal yang ragu dengan ikon bendera, dan lompat antar nomor lewat bar navigasi soal.</li>
                 <li>• Untuk soal isian, gunakan kata persis dari teks dan patuhi batas kata.</li>
               </>
@@ -533,7 +565,7 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
           return m + (Array.isArray(v) ? Math.min(v.length, weight(q)) : String(v ?? '').trim() ? weight(q) : 0)
         }, 0), 0)
         return (
-          <button key={b.id} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}
+          <button key={b.id} type="button" role="tab" aria-selected={i === active} onClick={() => openBlock(i)}
             className={`rounded-xl border px-3 py-1.5 text-sm font-medium ${i === active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'}`}>
             {skill === 'listening' ? `Part ${b.part}` : `${test.module === 'general' ? 'Section' : 'Passage'} ${b.number}`}
             <span className={`ml-2 text-xs ${i === active ? 'text-brand-100' : 'text-slate-500'}`}>{filled}/{total}</span>
@@ -568,23 +600,41 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
         ))}
         <span className="text-sm text-slate-600 dark:text-slate-300">{done ? `Skor ${score.raw}/${score.max}` : `${answered}/${totalQuestions} terjawab`}</span>
         {!done && (
-          <button type="button" className="btn-primary ml-auto" onClick={submit}><Send size={16} /> Kirim jawaban</button>
+          <button type="button" className="btn-primary ml-auto" onClick={askSubmit}><Send size={16} /> Kirim jawaban</button>
         )}
         {done && score.band != null && (
           <span className="ml-auto flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-200"><Award size={16} /> Estimasi band {score.band.toFixed(1)}</span>
         )}
+        {skill === 'reading' && (
+          <div className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800 lg:hidden" role="group" aria-label="Tampilan">
+            {[['text', 'Teks'], ['questions', 'Soal']].map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={pane === id} onClick={() => switchPane(id)}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium ${pane === id ? 'bg-white text-brand-700 shadow-sm dark:bg-slate-700 dark:text-brand-100' : 'text-slate-600 dark:text-slate-300'}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+
+      {!done && confirming && (
+        <ConfirmDialog title="Kirim jawaban sekarang?" confirmLabel="Ya, kirim" cancelLabel="Kembali ke soal" onConfirm={submit} onCancel={() => setConfirming(false)}>
+          <p>{unanswered > 0 ? <><strong>{unanswered} dari {totalQuestions} soal</strong> belum dijawab dan akan dihitung salah.</> : 'Semua soal sudah dijawab.'}</p>
+          {exam?.phase === 'audio' && <p>Audio belum selesai diputar.</p>}
+          <p>Jawaban tidak bisa diubah lagi setelah dikirim.</p>
+        </ConfirmDialog>
+      )}
 
       {done && <ResultSummary test={test} score={score} onRetry={review ? null : () => start()} />}
       {tabs}
 
       {skill === 'reading' ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="card lg:sticky lg:top-32 lg:max-h-[calc(100vh-17rem)] lg:overflow-auto">
+        <div ref={paneRef} className="grid scroll-mt-52 gap-4 lg:grid-cols-2">
+          <div className={`card ${pane === 'text' ? '' : 'max-lg:hidden'} lg:sticky lg:top-32 lg:max-h-[calc(100vh-17rem)] lg:overflow-auto`}>
             <PassageHighlighter passage={block} highlights={highlights[block.id]} onChange={(h) => setHighlights((x) => ({ ...x, [block.id]: h }))}
               fontSize={reader.fontSize} onFontSize={(fontSize) => setReader({ fontSize })} auto={reader.autoHighlight} onAuto={(autoHighlight) => setReader({ autoHighlight })} />
           </div>
-          <div className="card">{groups}</div>
+          <div className={`card ${pane === 'questions' ? '' : 'max-lg:hidden'}`}>{groups}</div>
         </div>
       ) : (
         <div className="card space-y-6">
@@ -610,7 +660,7 @@ export default function TestRunner({ test, skill, backTo, onComplete, review = n
 
       {blocks.length > 1 && active < blocks.length - 1 && (
         <div className="flex justify-end">
-          <button type="button" className="btn-ghost" onClick={() => { setActive(active + 1); window.scrollTo(0, 0) }}>
+          <button type="button" className="btn-ghost" onClick={() => { openBlock(active + 1, 'text'); window.scrollTo(0, 0) }}>
             Lanjut ke {skill === 'listening' ? `Part ${blocks[active + 1].part}` : `${test.module === 'general' ? 'Section' : 'Passage'} ${blocks[active + 1].number}`} →
           </button>
         </div>

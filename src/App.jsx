@@ -3,9 +3,11 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ErrorBoundary from './components/ErrorBoundary'
 import Dashboard from './pages/Dashboard'
 import { useAppState } from './hooks/useAppState'
 import { saveSettings, getStreak, requestPersistentStorage } from './utils/storage'
+import { purgeSpeakingSessions } from './utils/speakingSession'
 import { usePwa } from './hooks/usePwa'
 import { WifiOff } from 'lucide-react'
 
@@ -35,7 +37,7 @@ export default function App() {
   }, [theme])
 
   // Minta penyimpanan permanen agar progres tidak dihapus otomatis oleh browser
-  useEffect(() => { requestPersistentStorage() }, [])
+  useEffect(() => { requestPersistentStorage(); purgeSpeakingSessions() }, [])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -58,6 +60,7 @@ export default function App() {
           </div>
         )}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+          <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<p className="text-sm text-slate-500">Memuat…</p>}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -86,6 +89,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Suspense>
+          </ErrorBoundary>
         </main>
         <Footer />
       </div>

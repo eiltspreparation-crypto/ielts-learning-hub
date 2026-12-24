@@ -1,7 +1,7 @@
 /* eslint-disable react/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { isCloudConfigured, watchAuth, syncState, signOut as cloudSignOut, deleteAccount as cloudDeleteAccount, friendlyError } from '../utils/cloud'
-import { mergeStates } from '../utils/sync'
+import { mergeStates, keepSince } from '../utils/sync'
 import { getState, replaceState, clearDevice, defaultState } from '../utils/storage'
 
 /**
@@ -12,7 +12,7 @@ import { getState, replaceState, clearDevice, defaultState } from '../utils/stor
  *   dan dikirim otomatis begitu online lagi.
  */
 
-const ACCOUNT_KEY = 'ielts-hub:account' // { uid, email, pending, lastSyncAt }
+const ACCOUNT_KEY = 'ielts-hub:account' // { uid, email, pending, lastSyncAt, signedOutAt }
 const PUSH_DELAY_MS = 4000
 const PULL_INTERVAL_MS = 60000
 
@@ -94,8 +94,13 @@ export function AuthProvider({ children }) {
         setStatus(u ? 'signedIn' : 'signedOut')
         if (!u) { setSync((s) => ({ ...s, state: 'idle', error: '' })); return }
         const acc = readAccount()
-        // Data di perangkat ini milik akun lain (yang sudah tersinkron ke akunnya): jangan dicampur.
-        if (acc && acc.uid !== u.uid) clearDevice()
+        // Perangkat ini terakhir dipakai akun lain: progres milik akun itu jangan dicampur,
+        // tetapi latihan yang dibuat setelah akun itu keluar tetap digabung ke akun yang masuk.
+        if (acc && acc.uid !== u.uid) {
+          const kept = keepSince(getState(), acc.signedOutAt ?? acc.lastSyncAt, defaultState())
+          const { theme } = clearDevice().settings
+          replaceState({ ...kept, settings: { ...kept.settings, theme } })
+        }
         writeAccount({ uid: u.uid, email: u.email, pending: acc?.uid === u.uid ? acc.pending : true, lastSyncAt: acc?.uid === u.uid ? acc.lastSyncAt : null })
         runSync()
       },
@@ -140,7 +145,7 @@ export function AuthProvider({ children }) {
     }
     await cloudSignOut()
     userRef.current = null
-    if (clearLocal) { clearDevice(); writeAccount(null) }
+    if (clearLocal) { clearDevice(); writeAccount(null) } else patchAccount({ signedOutAt: new Date().toISOString() })
   }, [runSync])
 
   /**
