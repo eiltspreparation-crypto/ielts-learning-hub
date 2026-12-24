@@ -218,12 +218,12 @@ export async function deleteAccount({ password } = {}) {
     provider.setCustomParameters({ prompt: 'select_account', login_hint: u.email ?? '' })
     await auth.reauthenticateWithPopup(u, provider)
   }
-  // Sekaligus: hitungan AI hanya boleh dihapus bersama data akunnya (firestore.rules)
-  const batch = ctx.fs.writeBatch(ctx.db)
-  batch.delete(userDoc(ctx, u.uid))
-  batch.delete(usageDoc(ctx, u.uid))
-  batch.delete(usageDoc(ctx, u.uid, 'aiChatUsage'))
-  await batch.commit()
+  await ctx.fs.deleteDoc(userDoc(ctx, u.uid))
+  // Hitungan AI hari ini sengaja tidak bisa dihapus (firestore.rules). Yang tertinggal hanya angka dan
+  // jam pemakaian di bawah kode acak akun, jadi penolakan itu tidak menggagalkan penghapusan akun.
+  await Promise.all(['aiUsage', 'aiChatUsage'].map((kind) => ctx.fs.deleteDoc(usageDoc(ctx, u.uid, kind)).catch((err) => {
+    if (err?.code !== 'permission-denied') throw err
+  })))
   await auth.deleteUser(u)
 }
 

@@ -841,6 +841,7 @@ console.log('✓ Uji AI lanjutan lulus (prompt Speaking, kuota bersama, batas us
   const { splitSentences } = await import('../src/utils/liveVoice.js');
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
   assert.match(rules, new RegExp(`match /aiUsage/[^]*?validUsage\\(${SHARED_DAILY_LIMIT}\\)[^]*?match /aiChatUsage/[^]*?validUsage\\(${CHAT_DAILY_LIMIT}\\)`), 'batas harus sama dengan firestore.rules');
+  assert.equal(rules.match(/allow delete: if isOwner\(uid\) && usageExpired\(\)/g)?.length, 2, 'hitungan AI hari ini tidak boleh bisa dihapus');
   assert.equal(remainingToday({ used: 1 }, CHAT_DAILY_LIMIT), 0); assert.equal(remainingToday({ used: 1 }), SHARED_DAILY_LIMIT - 1); assert.equal(remainingToday({ used: 9, unlimited: true }, 1), Infinity);
   const history = [{ who: 'examiner', text: 'Why do people travel?' }];
   assert.match(buildChatPrompt({ theme: 'Travel', history, final: false }).user, /Examiner: Why do people travel\?\nCandidate: \(attached audio\)/);
