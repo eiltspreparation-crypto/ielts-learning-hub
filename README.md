@@ -135,7 +135,7 @@ npm test
 ```
 
 Rekaman: simpan MP3 di `public/audio/course/` dengan nama `track-<unit>-<nomor>.mp3`, misalnya Track 7.1 menjadi `track-7-1.mp3`.
-Aplikasi langsung memakainya. Selama file belum ada, naskahnya dibacakan suara browser. Daftar 36 track ada di `content/basic-ielts-tracks.json`.
+Aplikasi langsung memakainya, dan `npm test` gagal bila ada track tanpa rekaman. Saat offline, naskahnya dibacakan suara browser.
 
 ## Suara AI penguji dan kosakata
 

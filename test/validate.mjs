@@ -118,6 +118,7 @@ for (const [i, u] of courseUnits.entries()) {
     for (const b of s.blocks.flatMap((x) => (x.ex ? [x, ...x.body] : [x]))) {
       if (b.img && (!existsSync(new URL(`../public/${b.img}`, import.meta.url)) || !b.alt)) fail(`${u.id}: gambar ${b.img} atau teks alt tidak ada`);
       if (b.audio && !unit.tracks[b.audio]?.lines.every((l) => l.speaker && l.text)) fail(`${u.id}: naskah track ${b.audio} tidak lengkap`);
+      if (b.audio && !existsSync(new URL(`../public/${trackPath(b.audio)}`, import.meta.url))) fail(`${u.id}: rekaman track ${b.audio} belum ada`);
       if (!b.ex) continue;
       uniq(b.ex, 'latihan materi');
       if (!b.ex.startsWith(`${u.id}-`)) fail(`${b.ex}: ID latihan harus diawali ${u.id}-`);
