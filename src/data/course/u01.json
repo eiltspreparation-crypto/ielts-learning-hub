@@ -1,0 +1,415 @@
+{
+ "id": "U01",
+ "title": "Understanding IELTS",
+ "lead": [],
+ "objectives": [
+  "explain what IELTS measures and choose between Academic and General Training",
+  "describe the four test sections, their timing and their tasks",
+  "calculate an overall band score",
+  "name the four Writing criteria and the four Speaking criteria",
+  "connect your target band to a CEFR level"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- explain what IELTS measures and choose between Academic and General Training;\n- describe the four test sections, their timing and their tasks;\n- calculate an overall band score;\n- name the four Writing criteria and the four Speaking criteria;\n- connect your target band to a CEFR level."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "Rani wants to study for a master’s degree in the Netherlands. Her cousin Dimas wants to move to Canada for work. Both need IELTS, but they may need different versions of it. Knowing the test well saves money, time and stress, because you prepare for the tasks you will really meet.",
+    "**Bahasa Indonesia:** Sebelum belajar strategi, pahami dulu bentuk tesnya. Banyak peserta kehilangan nilai bukan karena bahasa Inggrisnya lemah, tetapi karena salah memahami instruksi dan waktu."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Simple meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| IELTS | International English Language Testing System | Tes kemampuan bahasa Inggris internasional |\n| Section | One of the four skills tested | Bagian tes |\n| Raw score | The number of correct answers out of 40 | Skor mentah |\n| Band score | Your result on the 0–9 scale | Skor band |\n| Overall band | The rounded average of four section scores | Skor rata-rata akhir |\n| Criterion (plural: criteria) | A point the examiner judges | Kriteria penilaian |\n| CEFR | A European scale of language levels, A1–C2 | Kerangka tingkat kemampuan bahasa |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 What is IELTS?",
+    "IELTS measures how well you use English in four skills: Listening, Reading, Writing and Speaking. It is owned by the British Council, IDP and Cambridge English. There is no pass or fail. You receive a band score, and each university, employer or government sets the score it needs.",
+    "### 4.2 Academic or General Training?",
+    "|  | Academic | General Training |\n| --- | --- | --- |\n| Usual purpose | University study, some professional registration | Work, migration, training, secondary school |\n| Listening | Same test | Same test |\n| Speaking | Same test | Same test |\n| Reading | Three long passages | Five or six shorter texts in three sections |\n| Writing Task 1 | Describe a graph, table, chart or diagram | Write a letter |\n| Writing Task 2 | Essay | Essay |",
+    "**Study advice:** Read the requirement of your university or visa office before you register. Look for three things: the test type, the overall band, and the minimum band in each skill.",
+    "### 4.3 Test structure",
+    "**Official** ([IELTS guide for test takers](https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-guide-for-test-takers.pdf)):",
+    "| Section | Time | Content |\n| --- | --- | --- |\n| Listening | About 30 minutes | 4 recordings, 40 questions; each recording plays once |\n| Reading | 60 minutes | 40 questions |\n| Writing | 60 minutes | Task 1: at least 150 words, about 20 minutes. Task 2: at least 250 words, about 40 minutes |\n| Speaking | 11–14 minutes | Part 1: 4–5 minutes. Part 2: 3–4 minutes. Part 3: 4–5 minutes |",
+    "Listening, Reading and Writing happen on one day without a break. Speaking may be on the same day or up to a week before or after.",
+    "### 4.4 The test is now taken on computer",
+    "**Official:**",
+    "- From mid-2026, IELTS is [no longer offered as a paper-based test](https://ielts.org/news-and-insights/updates-to-ielts-test-delivery).\n- In Indonesia, the British Council set [21 June 2026](https://www.britishcouncilfoundation.id/en/exam/ielts/dates-fees-locations/paper-computer) as the end of its paper test.\n- Some countries offer [Writing on Paper](https://ielts.org/take-a-test/test-types/ielts-on-computer-writing-on-paper): you read the Writing tasks on screen and answer by hand. It is not available for IELTS for UKVI.\n- At the end of computer Listening you have [2 minutes to check](https://ielts.idp.com/kenya/about/ielts-on-computer) your answers. The old 10-minute transfer time belonged to the paper test.\n- One Skill Retake lets you retake one section instead of the whole test. Ask your test centre and the organisation receiving your score about the conditions.",
+    "**Study advice:** Practise typing 250 words in English in 40 minutes. Ask your test centre whether Writing on Paper is offered in your city.",
+    "**Bahasa Indonesia:** Buku latihan lama masih menyebut “10 minutes to transfer your answers”. Itu aturan tes kertas. Pada tes komputer, jawaban diketik langsung saat mendengarkan.",
+    "### 4.5 Band scores from 0 to 9",
+    "The level names are official. The meanings are short explanations written for this course.",
+    "| Band | Level | What it means in simple words |\n| --- | --- | --- |\n| 9 | Expert | Uses English accurately and easily in every situation |\n| 8 | Very good | Makes only occasional mistakes; handles difficult argument |\n| 7 | Good | Manages complex language well, with some errors |\n| 6 | Competent | Communicates effectively, although errors appear |\n| 5 | Modest | Understands the general meaning; makes many errors |\n| 4 | Limited | Manages only familiar situations |\n| 3 | Extremely limited | Gives and understands only very general meaning |\n| 2 | Intermittent | Has great difficulty understanding and being understood |\n| 1 | Non-user | Uses only a few separate words |\n| 0 | Did not attempt the test | Answered nothing |",
+    "### 4.6 How IELTS is assessed",
+    "In Listening and Reading, each correct answer earns one mark. The mark out of 40 is changed to a band. These are [official averages](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail); the exact number changes slightly between test versions.",
+    "| Band | Listening | Academic Reading | General Training Reading |\n| --- | --- | --- | --- |\n| 4 | not listed | not listed | 15 |\n| 5 | 16 | 15 | 23 |\n| 6 | 23 | 23 | 30 |\n| 7 | 30 | 30 | 35 |\n| 8 | 35 | 35 | not listed |",
+    "Trained examiners mark Writing and Speaking. Within each skill, the four criteria have equal weight, and Writing Task 2 counts more than Task 1.",
+    "| Writing | Speaking |\n| --- | --- |\n| Task Achievement (Task 1) or Task Response (Task 2) | Fluency and Coherence |\n| Coherence and Cohesion | Lexical Resource |\n| Lexical Resource | Grammatical Range and Accuracy |\n| Grammatical Range and Accuracy | Pronunciation |",
+    "**Overall band formula**",
+    "> **Overall** = (Listening + Reading + Writing + Speaking) ÷ 4",
+    "Round the average to the nearest half band. An average ending in .25 goes up to the next half band. An average ending in .75 goes up to the next whole band.",
+    "### 4.7 IELTS and the CEFR",
+    "The CEFR has six levels. IELTS says there is [no exact one-to-one match](https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr), so use this table only as a guide. The B1 and C2 ranges follow [IDP’s comparison](https://ielts.idp.com/canada/prepare/article-ielts-and-cefr-levels).",
+    "| CEFR | You can usually… | Approximate IELTS band |\n| --- | --- | --- |\n| A1–A2 Basic | Use everyday phrases and talk about simple needs | Below 4 |\n| B1 Independent | Manage travel, work and study situations in simple language | 4–5 |\n| B2 Independent | Discuss many topics clearly and understand complex texts | [5.5–6.5](https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr) |\n| C1 Proficient | Use flexible English for study and professional life | 7–8 |\n| C2 Proficient | Understand almost everything with ease | 8.5–9 |"
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "**Example 1: choosing a test.** Rani is applying for a master’s degree, so she checks the university page and registers for Academic. Dimas checks his visa programme and finds that it asks for General Training.",
+    "**Example 2: rounding up.** Listening 6.5, Reading 6.5, Writing 5.0, Speaking 7.0. The total is 25, and 25 ÷ 4 = 6.25. The overall band is **6.5**.",
+    "**Example 3: rounding down.** Listening 6.5, Reading 6.5, Writing 5.5, Speaking 6.0. The total is 24.5, and 24.5 ÷ 4 = 6.125. The overall band is **6.0**."
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | Example |\n| --- | --- | --- | --- | --- |\n| assess | verb | /əˈses/ | menilai | Examiners assess your speaking on four criteria. |\n| candidate | noun | /ˈkændɪdət/ | peserta tes | Every candidate must show identification. |\n| criterion | noun | /kraɪˈtɪəriən/ | kriteria | Pronunciation is one criterion in Speaking. |\n| descriptor | noun | /dɪˈskrɪptə/ | penjelasan tingkat skor | Read the Band 6 descriptor carefully. |\n| monologue | noun | /ˈmɒnəlɒɡ/ | pembicaraan satu orang | Part 4 is a monologue on an academic subject. |\n| proficiency | noun | /prəˈfɪʃənsi/ | kemahiran | The job requires proficiency in English. |\n| require | verb | /rɪˈkwaɪə/ | mensyaratkan | Many universities require Band 6.5. |",
+    "**Collocations:** *take* a test, *achieve* a band score, *meet* a requirement, *assess* a candidate."
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: Instructions",
+   "blocks": [
+    "Test instructions use the imperative, which is the base verb without a subject.",
+    "| Instruction | What you must do |\n| --- | --- |\n| **Choose** the correct letter, A, B or C. | Select one letter only |\n| **Choose TWO** letters, A–E. | Select two letters |\n| **Write NO MORE THAN TWO WORDS** for each answer. | One or two words; three words is wrong |\n| **Write ONE WORD AND/OR A NUMBER.** | One word, or one number, or both |"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "All of these are study advice:",
+    "1. Set a target for each skill, not only an overall band.\n2. Answer every Listening and Reading question. A blank can never earn a mark.\n3. Give Task 2 about 40 of the 60 Writing minutes, because it counts more.\n4. Practise with computer-based tests, headphones and an on-screen timer.",
+    "**Bahasa Indonesia:** Jangan mengosongkan jawaban. Bila ragu, pilih tebakan terbaik, lalu lanjutkan."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Wrong idea | Correct idea |\n| --- | --- |\n| “I passed IELTS.” | IELTS has no pass mark. Say “I got Band 6.5.” |\n| “Academic Speaking is harder.” | Speaking is the same in both versions. |\n| “A British accent gets a higher score.” | Clear pronunciation matters, not one accent. |\n| “My average is 6.25, so I get 6.0.” | An average of 6.25 is rounded up to 6.5. |\n| “I follow test” | “I **take** a test” (*mengikuti tes* = take a test) |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    {
+     "ex": "U01-TaskA",
+     "label": "Task A",
+     "body": [
+      "**Task A.** Complete each sentence. The first letter is given.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The Listening test has f\\_\\_\\_ recordings.",
+       "accept": [
+        "four"
+       ],
+       "why": "There is one recording for each of the four parts"
+      },
+      "2": {
+       "prompt": "Each recording plays only o\\_\\_\\_.",
+       "accept": [
+        "once"
+       ],
+       "why": "The recording is not repeated, so read the questions first"
+      },
+      "3": {
+       "prompt": "In Academic Task 1, you describe a g\\_\\_\\_, table, chart or diagram.",
+       "accept": [
+        "graph"
+       ],
+       "why": "Academic Task 1 always gives you visual information to describe"
+      },
+      "4": {
+       "prompt": "In General Training Task 1, you write a l\\_\\_\\_.",
+       "accept": [
+        "letter"
+       ],
+       "why": "General Training Task 1 gives a situation and asks for a letter"
+      }
+     }
+    },
+    {
+     "ex": "U01-TaskB",
+     "label": "Task B",
+     "body": [
+      "**Task B.** Follow the steps to find an overall band. Scores: Listening 6.0, Reading 6.5, Writing 5.0, Speaking 5.5.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Add the four scores: \\_\\_\\_",
+       "accept": [
+        "23"
+       ],
+       "why": "5.75 ends in .75, so it goes up to the next whole band."
+      },
+      "2": {
+       "prompt": "Divide by 4: \\_\\_\\_",
+       "accept": [
+        "5.75"
+       ],
+       "why": "5.75 ends in .75, so it goes up to the next whole band."
+      },
+      "3": {
+       "prompt": "Round to the nearest half band: \\_\\_\\_",
+       "accept": [
+        "6.0"
+       ],
+       "why": "5.75 ends in .75, so it goes up to the next whole band."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U01-TaskC",
+     "label": "Task C",
+     "body": [
+      "**Task C.** Write True or False.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The Reading test is the same in Academic and General Training.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "Reading and Writing are different; Listening and Speaking are the same."
+      },
+      "2": {
+       "prompt": "Writing Task 2 counts more than Task 1.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "Task 2 has more weight, which is why it also gets about 40 minutes"
+      },
+      "3": {
+       "prompt": "Speaking Part 2 gives you one minute to prepare.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "Part 2 takes 3–4 minutes in total, including one minute of preparation"
+      },
+      "4": {
+       "prompt": "The computer Listening test gives you 10 minutes to transfer answers.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "The transfer time belonged to the paper test. The computer test gives two minutes to check."
+      },
+      "5": {
+       "prompt": "A band score of 5 means “modest” user.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "*Modest* is the official level name for Band 5"
+      }
+     }
+    },
+    {
+     "ex": "U01-TaskD",
+     "label": "Task D",
+     "body": [
+      "**Task D.** Calculate the overall band.",
+      "|  | Listening | Reading | Writing | Speaking |\n| --- | --- | --- | --- | --- |\n| 1 | 6.5 | 6.0 | 5.5 | 6.0 |\n| 2 | 5.0 | 5.0 | 5.5 | 5.5 |\n| 3 | 5.5 | 6.0 | 5.0 | 6.0 |\n| 4 | 7.0 | 7.0 | 6.0 | 6.5 |",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "accept": [
+        "6.0"
+       ],
+       "why": "24 ÷ 4 = 6.0 exactly."
+      },
+      "2": {
+       "accept": [
+        "5.5"
+       ],
+       "why": "21 ÷ 4 = 5.25, which goes up to 5.5."
+      },
+      "3": {
+       "accept": [
+        "5.5"
+       ],
+       "why": "22.5 ÷ 4 = 5.625. The nearest half band is 5.5."
+      },
+      "4": {
+       "accept": [
+        "6.5"
+       ],
+       "why": "26.5 ÷ 4 = 6.625. The nearest half band is 6.5."
+      }
+     }
+    },
+    {
+     "ex": "U01-TaskE",
+     "label": "Task E",
+     "body": [
+      "**Task E.** The instruction says: *Write NO MORE THAN TWO WORDS AND/OR A NUMBER.* Which answers follow it?",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "15 June",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "One word and one number"
+      },
+      "2": {
+       "prompt": "the old library",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "accept": [
+        "No"
+       ],
+       "why": "“The old library” has three words. “Old library” would follow the limit."
+      },
+      "3": {
+       "prompt": "main entrance",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "Two words"
+      },
+      "4": {
+       "prompt": "20 metres",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "One word and one number"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Task A:** 1 four · 2 once · 3 graph · 4 letter\n- **Task B:** 23 · 5.75 · Band 6.0\n- **Task C:** 1 False · 2 True · 3 True · 4 False · 5 True\n- **Task D:** 1 = 6.0 · 2 = 5.5 · 3 = 5.5 · 4 = 6.5\n- **Task E:** 1, 3 and 4"
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "- **Task B:** 5.75 ends in .75, so it goes up to the next whole band.\n- **Task C1:** Reading and Writing are different; Listening and Speaking are the same.\n- **Task C4:** The transfer time belonged to the paper test. The computer test gives two minutes to check.\n- **Task D1:** 24 ÷ 4 = 6.0 exactly.\n- **Task D2:** 21 ÷ 4 = 5.25, which goes up to 5.5.\n- **Task D3:** 22.5 ÷ 4 = 5.625. The nearest half band is 5.5.\n- **Task D4:** 26.5 ÷ 4 = 6.625. The nearest half band is 6.5.\n- **Task E2:** “The old library” has three words. “Old library” would follow the limit.",
+    "### Other answers explained",
+    "| Question | Explanation |\n| --- | --- |\n| A1 | There is one recording for each of the four parts |\n| A2 | The recording is not repeated, so read the questions first |\n| A3 | Academic Task 1 always gives you visual information to describe |\n| A4 | General Training Task 1 gives a situation and asks for a letter |\n| C2 | Task 2 has more weight, which is why it also gets about 40 minutes |\n| C3 | Part 2 takes 3–4 minutes in total, including one minute of preparation |\n| C5 | *Modest* is the official level name for Band 5 |\n| E1 | One word and one number |\n| E3 | Two words |\n| E4 | One word and one number |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "IELTS tests four skills in 2 hours 45 minutes. Academic and General Training share Listening and Speaking, but Reading and Writing differ. Your overall band is the average of four scores, rounded to the nearest half band. The test is taken on computer, so typing practice is part of your preparation."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "- [ ] I know which test type I need and have checked the official requirement.\n- [ ] I can describe the four sections and their timing.\n- [ ] I can calculate an overall band.\n- [ ] I can name the Writing and Speaking criteria.\n- [ ] I scored at least 13 out of 18 (A 4, B 1, C 5, D 4, E 4).",
+    "**My plan**",
+    "| Skill | My level now | My target | My next action |\n| --- | --- | --- | --- |\n| Listening |  |  |  |\n| Reading |  |  |  |\n| Writing |  |  |  |\n| Speaking |  |  |  |"
+   ]
+  }
+ ],
+ "tracks": {}
+}

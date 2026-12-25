@@ -165,20 +165,3 @@ export function bandLabel(band) {
   if (band >= 4.5) return 'Limited';
   return 'Extremely Limited';
 }
-
-/** Nilai sekumpulan QuestionGroup (latihan Grammar/Vocabulary). selfMarked: {questionId: true} untuk jawaban yang ditandai setara oleh pengguna. */
-export function scoreGroups(groups, answers, selfMarked = {}) {
-  let raw = 0;
-  let max = 0;
-  const results = {};
-  for (const group of groups) {
-    for (const question of group.questions) {
-      const r = checkAnswer(group, question, answers[question.id]);
-      if (!r.correct && selfMarked[question.id]) Object.assign(r, { correct: true, marks: r.maxMarks, self: true });
-      results[question.id] = r;
-      raw += r.marks;
-      max += r.maxMarks;
-    }
-  }
-  return { raw, max, results };
-}

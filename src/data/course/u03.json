@@ -1,0 +1,598 @@
+{
+ "id": "U03",
+ "title": "Tenses and Agreement",
+ "lead": [],
+ "objectives": [
+  "recognise the twelve English tenses",
+  "use the six most useful tenses accurately in Speaking and Writing",
+  "choose between past simple and present perfect",
+  "make verbs agree with difficult subjects"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- recognise the twelve English tenses;\n- use the six most useful tenses accurately in Speaking and Writing;\n- choose between past simple and present perfect;\n- make verbs agree with difficult subjects."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "Look at one verb in three sentences:",
+    "- I **live** in Surabaya. (true now)\n- I **lived** in Surabaya. (finished; I live somewhere else now)\n- I **have lived** in Surabaya for ten years. (started in the past, still true)",
+    "The place is the same, but the tense changes the story. An examiner listening to you depends on these small changes.",
+    "**Bahasa Indonesia:** Bahasa Indonesia menunjukkan waktu dengan kata seperti *sudah*, *sedang* dan *akan*, sedangkan kata kerjanya tetap. Dalam bahasa Inggris, bentuk kata kerja juga harus berubah."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Example |\n| --- | --- | --- |\n| Tense | The verb form that shows time | worked, will work |\n| Simple | A fact, habit or complete action | She works. |\n| Continuous | An action in progress | She is working. |\n| Perfect | A link between an earlier time and a later time | She has worked. |\n| Auxiliary verb | A helping verb: *be, have, do, will* | **has** worked |\n| Past participle (V3) | The third verb form | gone, written, worked |\n| Agreement | Matching the verb to its subject | he **goes**, they **go** |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 Overview of the twelve tenses",
+    "**Definition.** A tense shows when something happens and how the speaker sees the action.",
+    "**Pattern.** The table uses the verb *work*.",
+    "|  | Past | Present | Future |\n| --- | --- | --- | --- |\n| Simple | worked | work / works | will work |\n| Continuous | was / were working | am / is / are working | will be working |\n| Perfect | had worked | have / has worked | will have worked |\n| Perfect continuous | had been working | have / has been working | will have been working |",
+    "**Explanation.** You do not need all twelve equally. **Study advice:** learn these six first: present simple, present continuous, present perfect, past simple, past continuous and the future with *will* or *going to*. Add past perfect and future perfect when you aim for Band 6 or higher.",
+    "### 4.2 Present tenses",
+    "| Tense | Use | Formula | Example |\n| --- | --- | --- | --- |\n| Present simple | Facts, habits, permanent situations | S + V1(s/es) | Water boils at 100°C. |\n| Present continuous | Actions now; temporary or changing situations | S + am/is/are + V-ing | More people are working from home. |\n| Present perfect | Past action with a present result; an unfinished period | S + have/has + V3 | I have visited Japan twice. |\n| Present perfect continuous | An action that started in the past and continues | S + have/has been + V-ing | She has been studying since 8 a.m. |",
+    "**Examples in IELTS.**",
+    "- Speaking Part 1: *I usually **get up** at five, but this month I **am working** a later shift.*\n- Writing Task 2: *Technology **has changed** the way people communicate.*",
+    "**Common mistakes.**",
+    "- ✗ He *work* in a bank. → ✓ He **works** in a bank.\n- ✗ I *am understand* the question. → ✓ I **understand** the question. (State verbs such as *know, want, like, understand* are not normally continuous.)\n- ✗ I *live* here since 2015. → ✓ I **have lived** here since 2015.",
+    {
+     "ex": "U03-ExerciseA",
+     "label": "Exercise A",
+     "body": [
+      "**Exercise A.** Choose the correct form.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The Earth (goes / is going) around the Sun.",
+       "options": [
+        "goes",
+        "is going"
+       ],
+       "accept": [
+        "goes"
+       ],
+       "why": "A permanent fact takes the present simple"
+      },
+      "2": {
+       "prompt": "Please be quiet. The baby (sleeps / is sleeping).",
+       "options": [
+        "sleeps",
+        "is sleeping"
+       ],
+       "accept": [
+        "is sleeping"
+       ],
+       "why": "*Please be quiet* shows that the action is happening now"
+      },
+      "3": {
+       "prompt": "She (works / has worked) here since 2020.",
+       "options": [
+        "works",
+        "has worked"
+       ],
+       "accept": [
+        "has worked"
+       ],
+       "why": "*Since 2020* gives the starting point of an unfinished situation"
+      },
+      "4": {
+       "prompt": "I (know / am knowing) the answer.",
+       "options": [
+        "know",
+        "am knowing"
+       ],
+       "accept": [
+        "know"
+       ],
+       "why": "*Know* is a state verb, so it is not normally continuous."
+      },
+      "5": {
+       "prompt": "They (have been waiting / wait) for two hours.",
+       "options": [
+        "have been waiting",
+        "wait"
+       ],
+       "accept": [
+        "have been waiting"
+       ],
+       "why": "*For two hours* connects the past to now, so a perfect form is needed."
+      }
+     }
+    },
+    "### 4.3 Past tenses",
+    "| Tense | Use | Formula | Example |\n| --- | --- | --- | --- |\n| Past simple | A finished action at a finished time | S + V2 | I graduated in 2022. |\n| Past continuous | An action in progress at a past moment | S + was/were + V-ing | I was cooking when he called. |\n| Past perfect | An action before another past action | S + had + V3 | The train had left before we arrived. |\n| Past perfect continuous | A longer action before a past moment | S + had been + V-ing | He was tired because he had been driving all day. |",
+    "**Past simple or present perfect?**",
+    "| Past simple | Present perfect |\n| --- | --- |\n| The time is finished | The time is not stated, or not finished |\n| yesterday, last year, in 2020, two days ago | since, for, already, yet, ever, never, so far |\n| I **went** to Bali last year. | I **have been** to Bali three times. |",
+    "**Examples in IELTS.**",
+    "- Speaking Part 2: *When I **was** ten, my family **moved** to Makassar. I **had** never **seen** the sea before.*\n- Writing Task 1, with past dates: *The figure **rose** to 40% in 2015.*",
+    "**Common mistakes.**",
+    "- ✗ I *have seen* him yesterday. → ✓ I **saw** him yesterday.\n- ✗ I *didn’t went*. → ✓ I **didn’t go**.\n- ✗ I *was go* there. → ✓ I **went** there.",
+    "**Bahasa Indonesia:** Jika ada waktu lampau yang jelas (*yesterday, last week, in 2010*), jangan pakai *have/has + V3*. Pakai past simple.",
+    {
+     "ex": "U03-ExerciseB",
+     "label": "Exercise B",
+     "body": [
+      "**Exercise B.** Put the verb in the correct past or perfect form.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "We \\_\\_\\_ (move) to this house in 2018.",
+       "accept": [
+        "moved"
+       ],
+       "why": "*In 2018* is a finished time"
+      },
+      "2": {
+       "prompt": "I \\_\\_\\_ (watch) TV when the lights went out.",
+       "accept": [
+        "was watching"
+       ],
+       "self": true,
+       "why": "The longer action was in progress when the lights went out"
+      },
+      "3": {
+       "prompt": "\\_\\_\\_ you ever \\_\\_\\_ (eat) durian?",
+       "accept": [
+        "Have … eaten"
+       ],
+       "self": true,
+       "why": "*Ever* means “at any time in your life”. No finished time is given."
+      },
+      "4": {
+       "prompt": "When I got to the airport, the plane \\_\\_\\_ (already / leave).",
+       "accept": [
+        "had already left"
+       ],
+       "self": true,
+       "why": "The plane left first. The earlier of two past actions takes the past perfect."
+      },
+      "5": {
+       "prompt": "She \\_\\_\\_ (not / finish) her homework last night.",
+       "accept": [
+        "didn’t finish"
+       ],
+       "self": true,
+       "why": "*Last night* is finished; after *didn’t*, use the base verb"
+      }
+     }
+    },
+    "### 4.4 Future forms",
+    "| Form | Use | Formula | Example |\n| --- | --- | --- | --- |\n| will | Predictions, decisions made now | S + will + V1 | Cities will grow. |\n| be going to | Plans, evidence now | S + am/is/are going to + V1 | I am going to take IELTS in May. |\n| Present continuous | Fixed arrangements | S + am/is/are + V-ing | I am meeting my tutor tomorrow. |\n| Future continuous | In progress at a future time | S + will be + V-ing | This time next year, I will be studying abroad. |\n| Future perfect | Complete before a future time | S + will have + V3 | By 2030, they will have built the bridge. |\n| Future perfect continuous | How long, up to a future time | S + will have been + V-ing | By June, I will have been working here for ten years. |",
+    "**Common mistakes.**",
+    "- ✗ I *will to study*. → ✓ I **will study**.\n- ✗ When I *will finish*, I will call you. → ✓ When I **finish**, I will call you. (Use a present tense after *when, if, before, after, until*.)\n- ✗ I *going to* travel. → ✓ I **am going to** travel.",
+    {
+     "ex": "U03-ExerciseC",
+     "label": "Exercise C",
+     "body": [
+      "**Exercise C.** Complete the sentences.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "If it \\_\\_\\_ (rain) tomorrow, we will stay at home.",
+       "accept": [
+        "rains"
+       ],
+       "why": "After *if*, use the present simple for a future condition."
+      },
+      "2": {
+       "prompt": "Look at those clouds! It \\_\\_\\_ (rain).",
+       "accept": [
+        "is going to rain"
+       ],
+       "self": true,
+       "why": "You can see evidence now, so *going to* is the natural choice."
+      },
+      "3": {
+       "prompt": "By next December, I \\_\\_\\_ (finish) this course.",
+       "accept": [
+        "will have finished"
+       ],
+       "self": true,
+       "why": "*By next December* means before a future time: future perfect"
+      },
+      "4": {
+       "prompt": "This time tomorrow, we \\_\\_\\_ (fly) to Singapore.",
+       "accept": [
+        "will be flying"
+       ],
+       "self": true,
+       "why": "*This time tomorrow* asks what will be in progress"
+      }
+     }
+    },
+    "### 4.5 Subject-verb agreement",
+    "**Definition.** The verb must match its subject in number: singular with singular, plural with plural.",
+    "**Explanation.** In the present simple, only the third person singular (*he, she, it*) takes *-s*. Agreement also matters with *is/are*, *was/were* and *has/have*. Find the head noun first and ignore the words between it and the verb.",
+    "**Pattern and examples.**",
+    "| Subject | Verb | Example |\n| --- | --- | --- |\n| Singular noun, uncountable noun | singular | The information **is** useful. |\n| A and B | plural | My mother and father **are** teachers. |\n| each, every, everyone, nobody | singular | Everyone **needs** clean water. |\n| the number of + plural noun | singular | The number of cars **has** risen. |\n| a number of + plural noun | plural | A number of students **are** absent. |\n| V-ing phrase | singular | Learning languages **takes** time. |\n| either A or B, neither A nor B | matches the nearer subject | Neither the teacher nor the students **were** late. |\n| people, police, children | plural | People **want** better transport. |\n| one of + plural noun | singular | One of my friends **lives** in Osaka. |\n| news, economics, mathematics | singular | The news **is** good. |",
+    "**Common mistakes.**",
+    "- ✗ The quality of the roads *are* poor. → ✓ The quality of the roads **is** poor.\n- ✗ People *is* busy. → ✓ People **are** busy.\n- ✗ She *can speaks* French. → ✓ She **can speak** French. (No *-s* after a modal verb.)",
+    {
+     "ex": "U03-ExerciseD",
+     "label": "Exercise D",
+     "body": [
+      "**Exercise D.** Choose the correct verb.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The number of visitors (has / have) doubled.",
+       "options": [
+        "has",
+        "have"
+       ],
+       "accept": [
+        "has"
+       ],
+       "why": "*The number of* means one figure, so it is singular. *A number of* means “several”, so it is plural."
+      },
+      "2": {
+       "prompt": "Each of the rooms (has / have) a window.",
+       "options": [
+        "has",
+        "have"
+       ],
+       "accept": [
+        "has"
+       ],
+       "why": "*Each* is always singular"
+      },
+      "3": {
+       "prompt": "The boxes on the table (is / are) heavy.",
+       "options": [
+        "is",
+        "are"
+       ],
+       "accept": [
+        "are"
+       ],
+       "why": "The head noun is *boxes*, not *table*"
+      },
+      "4": {
+       "prompt": "Swimming in rivers (is / are) dangerous.",
+       "options": [
+        "is",
+        "are"
+       ],
+       "accept": [
+        "is"
+       ],
+       "why": "A V-ing phrase is one activity, so it is singular"
+      },
+      "5": {
+       "prompt": "A number of shops (was / were) closed.",
+       "options": [
+        "was",
+        "were"
+       ],
+       "accept": [
+        "were"
+       ],
+       "why": "*The number of* means one figure, so it is singular. *A number of* means “several”, so it is plural."
+      },
+      "6": {
+       "prompt": "One of the main problems (is / are) traffic.",
+       "options": [
+        "is",
+        "are"
+       ],
+       "accept": [
+        "is"
+       ],
+       "why": "The subject is *one*, not *problems*"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "Read this Speaking Part 2 extract. Notice how the tense follows the time.",
+    "> I **want** to talk about my grandfather. He **was born** in a small village, and he **worked** as a carpenter for forty years. While he **was building** houses, he also **taught** young people his skills. He **has** always **been** my hero. Next year he **will be** eighty, and our family **is going to hold** a big party.",
+    "| Verb | Tense | Reason |\n| --- | --- | --- |\n| want | Present simple | Speaking now, with a state verb |\n| was born, worked, taught | Past simple | Finished facts |\n| was building | Past continuous | Background action |\n| has been | Present perfect | True from the past until now |\n| will be | Future with *will* | A future fact |\n| is going to hold | *Be going to* | A plan |"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "**Time expressions that signal a tense**",
+    "| Expression | IPA | Indonesian | Usual tense |\n| --- | --- | --- | --- |\n| usually | /ˈjuːʒuəli/ | biasanya | Present simple |\n| currently | /ˈkʌrəntli/ | saat ini | Present continuous |\n| recently | /ˈriːsntli/ | baru-baru ini | Present perfect or past simple |\n| since | /sɪns/ | sejak | Present perfect |\n| ago | /əˈɡəʊ/ | yang lalu | Past simple |\n| by the time | /baɪ ðə taɪm/ | pada saat … sudah | Perfect tenses |\n| so far | /ˌsəʊ ˈfɑː/ | sejauh ini | Present perfect |",
+    "**Irregular verbs you need often**",
+    "| V1 | V2 | V3 | Indonesian |\n| --- | --- | --- | --- |\n| become | became | become | menjadi |\n| choose | chose | chosen | memilih |\n| fall | fell | fallen | turun, jatuh |\n| grow | grew | grown | tumbuh |\n| rise | rose | risen | naik |\n| spend | spent | spent | menghabiskan |\n| take | took | taken | mengambil |\n| write | wrote | written | menulis |"
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: Tense Control in Task 1",
+   "blocks": [
+    "In Writing Task 1, check the dates before you write the first sentence.",
+    "| Dates in the chart | Tense | Example |\n| --- | --- | --- |\n| Only past years | Past simple | Sales **fell** in 2010. |\n| No date | Present simple | The chart shows that women **spend** more time reading. |\n| Future years | *Will*, or *is expected to* | The population **is expected to reach** 10 million by 2040. |\n| From the past until now | Present perfect | The number **has increased** since 2000. |"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice:",
+    "1. **Listen to the question tense.** *What did you do…?* needs a past answer. *What do you do…?* needs a present answer.\n2. **Match the cue card.** Describing a past event? Stay mainly in past tenses.\n3. **Do not force variety.** Use perfect tenses when the meaning needs them.\n4. **Leave three minutes** at the end of Writing to check verb endings.",
+    "**Bahasa Indonesia:** Kesalahan *-s* pada orang ketiga tunggal sangat sering terjadi. Buat satu putaran pemeriksaan khusus: cari *he, she, it* dan kata benda tunggal, lalu lihat kata kerjanya."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Correction | Why |\n| --- | --- | --- |\n| Yesterday I go to campus. | Yesterday I **went** to campus. | A past time needs a past verb |\n| She has 25 years old. | She **is** 25 years old. | Use *be* for age |\n| I have study English for a year. | I have **studied** English for a year. | V3 after *have* |\n| The students was happy. | The students **were** happy. | Plural subject |\n| I already finish. | I **have already finished**. | *Sudah* often needs the present perfect |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    {
+     "ex": "U03-TaskE",
+     "label": "Task E",
+     "body": [
+      "**Task E.** Underline the time expression first. Then complete the sentence.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "I \\_\\_\\_ (start) learning English ten years ago.",
+       "accept": [
+        "started"
+       ],
+       "why": "*Ago* always takes the past simple"
+      },
+      "2": {
+       "prompt": "She \\_\\_\\_ (live) in Bandung since 2016.",
+       "accept": [
+        "has lived",
+        "has been living"
+       ],
+       "self": true,
+       "why": "*Since 2016* and still true: a perfect form"
+      },
+      "3": {
+       "prompt": "They \\_\\_\\_ (currently / build) a new airport.",
+       "accept": [
+        "are currently building"
+       ],
+       "self": true,
+       "why": "*Currently* signals an action in progress"
+      },
+      "4": {
+       "prompt": "He \\_\\_\\_ (usually / take) the train.",
+       "accept": [
+        "usually takes"
+       ],
+       "self": true,
+       "why": "*Usually* signals a habit; *he* takes *-s*"
+      }
+     }
+    },
+    {
+     "ex": "U03-TaskF",
+     "label": "Task F",
+     "body": [
+      "**Task F.** Find the head noun. Then choose *is* or *are*.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The price of the tickets \\_\\_\\_ high.",
+       "options": [
+        "is",
+        "are"
+       ],
+       "accept": [
+        "is"
+       ],
+       "why": "Head noun: *price*"
+      },
+      "2": {
+       "prompt": "The people in this village \\_\\_\\_ friendly.",
+       "options": [
+        "is",
+        "are"
+       ],
+       "accept": [
+        "are"
+       ],
+       "why": "*People* is plural"
+      },
+      "3": {
+       "prompt": "The advice from my teachers \\_\\_\\_ helpful.",
+       "options": [
+        "is",
+        "are"
+       ],
+       "accept": [
+        "is"
+       ],
+       "why": "*Advice* is uncountable and takes a singular verb. *Teachers* is not the head noun."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U03-TaskG",
+     "label": "Task G",
+     "body": [
+      "**Task G.** Complete the paragraph with the correct form of each verb.",
+      "> My city (1) \\_\\_\\_ (change) a lot since I was a child. In 2005, it (2) \\_\\_\\_ (have) only one shopping centre. Today, there (3) \\_\\_\\_ (be) more than ten. At the moment, the government (4) \\_\\_\\_ (build) a new railway line. The number of private cars (5) \\_\\_\\_ (grow) every year, so the roads (6) \\_\\_\\_ (be) often crowded. I hope that the railway (7) \\_\\_\\_ (reduce) the traffic in the future.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "accept": [
+        "has changed"
+       ],
+       "self": true,
+       "why": "*Since I was a child* begins in the past and continues now."
+      },
+      "2": {
+       "accept": [
+        "had"
+       ],
+       "why": "*In 2005* is a finished time"
+      },
+      "3": {
+       "accept": [
+        "are"
+       ],
+       "why": "*More than ten* is plural, and *Today* is the present"
+      },
+      "4": {
+       "accept": [
+        "is building"
+       ],
+       "self": true,
+       "why": "*At the moment* signals the present continuous"
+      },
+      "5": {
+       "accept": [
+        "grows",
+        "is growing"
+       ],
+       "why": "*Every year* suggests a repeated fact. The continuous is also possible because the situation is changing."
+      },
+      "6": {
+       "accept": [
+        "are"
+       ],
+       "why": "The subject is *roads*"
+      },
+      "7": {
+       "accept": [
+        "will reduce"
+       ],
+       "self": true,
+       "why": "*In the future* asks for *will*"
+      }
+     }
+    },
+    {
+     "ex": "U03-TaskH",
+     "label": "Task H",
+     "body": [
+      "**Task H.** Speak for one minute about a trip you took. Use at least three past simple verbs, one past continuous verb and one present perfect verb. Record yourself and check each verb."
+     ],
+     "sample": "I **visited** Yogyakarta in 2023. While we **were climbing** Borobudur, it **started** to rain, but we **enjoyed** the view. I **have been** back once since then."
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Exercise A:** 1 goes · 2 is sleeping · 3 has worked · 4 know · 5 have been waiting\n- **Exercise B:** 1 moved · 2 was watching · 3 Have … eaten · 4 had already left · 5 didn’t finish\n- **Exercise C:** 1 rains · 2 is going to rain · 3 will have finished · 4 will be flying\n- **Exercise D:** 1 has · 2 has · 3 are · 4 is · 5 were · 6 is\n- **Task E:** 1 started · 2 has lived (*or* has been living) · 3 are currently building · 4 usually takes\n- **Task F:** 1 is · 2 are · 3 is\n- **Task G:** 1 has changed · 2 had · 3 are · 4 is building · 5 grows (*or* is growing) · 6 are · 7 will reduce\n- **Task H, sample:** I **visited** Yogyakarta in 2023. While we **were climbing** Borobudur, it **started** to rain, but we **enjoyed** the view. I **have been** back once since then."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "- **A4:** *Know* is a state verb, so it is not normally continuous.\n- **A5:** *For two hours* connects the past to now, so a perfect form is needed.\n- **B3:** *Ever* means “at any time in your life”. No finished time is given.\n- **B4:** The plane left first. The earlier of two past actions takes the past perfect.\n- **C1:** After *if*, use the present simple for a future condition.\n- **C2:** You can see evidence now, so *going to* is the natural choice.\n- **D1 and D5:** *The number of* means one figure, so it is singular. *A number of* means “several”, so it is plural.\n- **F3:** *Advice* is uncountable and takes a singular verb. *Teachers* is not the head noun.\n- **G1:** *Since I was a child* begins in the past and continues now.\n- **G5:** *Every year* suggests a repeated fact. The continuous is also possible because the situation is changing.",
+    "### Other answers explained",
+    "| Question | Explanation |\n| --- | --- |\n| A1 | A permanent fact takes the present simple |\n| A2 | *Please be quiet* shows that the action is happening now |\n| A3 | *Since 2020* gives the starting point of an unfinished situation |\n| B1 | *In 2018* is a finished time |\n| B2 | The longer action was in progress when the lights went out |\n| B5 | *Last night* is finished; after *didn’t*, use the base verb |\n| C3 | *By next December* means before a future time: future perfect |\n| C4 | *This time tomorrow* asks what will be in progress |\n| D2 | *Each* is always singular |\n| D3 | The head noun is *boxes*, not *table* |\n| D4 | A V-ing phrase is one activity, so it is singular |\n| D6 | The subject is *one*, not *problems* |\n| E1 | *Ago* always takes the past simple |\n| E2 | *Since 2016* and still true: a perfect form |\n| E3 | *Currently* signals an action in progress |\n| E4 | *Usually* signals a habit; *he* takes *-s* |\n| F1 | Head noun: *price* |\n| F2 | *People* is plural |\n| G2 | *In 2005* is a finished time |\n| G3 | *More than ten* is plural, and *Today* is the present |\n| G4 | *At the moment* signals the present continuous |\n| G6 | The subject is *roads* |\n| G7 | *In the future* asks for *will* |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "Simple tenses give facts, continuous tenses show progress, and perfect tenses connect two times. Use the past simple with a finished time and the present perfect with *since*, *for* or *so far*. Before you choose a verb ending, find the head noun. *The number of* is singular; *a number of* is plural."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "- [ ] I can choose between past simple and present perfect.\n- [ ] I can talk about plans, arrangements and predictions.\n- [ ] I can find the head noun and choose the right verb.\n- [ ] I check the *-s* ending when I finish writing.\n- [ ] I scored at least 24 out of 34 in Exercises A–D and Tasks E–G.",
+    "If you scored under 24, repeat the exercise with the lowest score tomorrow, not today. Spaced review helps you remember."
+   ]
+  }
+ ],
+ "tracks": {}
+}

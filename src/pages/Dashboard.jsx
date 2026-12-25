@@ -7,7 +7,8 @@ import { getStreak, needsBackupReminder, downloadBackup, snoozeBackupReminder, d
 import { partialBand, overallBand, bandLabel } from '../utils/scoring'
 import { currentBands, sourceOf } from '../utils/assessment'
 import { daysUntil } from '../utils/timer'
-import { grammarModules } from '../data/grammar'
+import { nextUnit, unitName } from '../utils/course'
+import { courseUnits } from '../data/course/units'
 import { vocabulary } from '../data/vocabulary'
 import SourceBadge from '../components/SourceBadge'
 
@@ -36,9 +37,9 @@ function StatTile({ icon: Icon, label, value, hint }) {
 
 function buildRecommendations(bands, target, lessons, vocab) {
   const recs = []
-  const nextGrammar = grammarModules.find((m) => !lessons[m.id]?.completed)
-  if (nextGrammar) {
-    recs.push({ to: `/grammar/${nextGrammar.id}`, text: `Grammar ${nextGrammar.id}: ${nextGrammar.title}. Selesaikan modul ini (minimal 13/15 benar).` })
+  const unit = nextUnit(lessons)
+  if (unit) {
+    recs.push({ to: `/materi/${unit.id}`, text: `Basic IELTS ${unitName(unit)}: ${unit.title}. Selesaikan unit ini${unit.questions ? ' (minimal 70% benar)' : ''}.` })
   }
   const scored = SKILL_KEYS.filter((k) => bands[k] != null)
   if (scored.length > 0) {
@@ -66,7 +67,7 @@ export default function Dashboard() {
   const overall = overallBand(bands)
   const estimate = overall ?? partialBand(bands)
   const streak = getStreak()
-  const grammarDone = grammarModules.filter((m) => lessons[m.id]?.completed).length
+  const unitsDone = courseUnits.filter((u) => lessons[u.id]?.completed).length
   const wordsKnown = vocabulary.filter((w) => vocab[w.id]?.known).length
   const days = daysUntil(profile.examDate)
   const recs = buildRecommendations(bands, profile.targetBand, lessons, vocab)
@@ -135,7 +136,7 @@ export default function Dashboard() {
       {/* Ringkasan */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan">
         <StatTile icon={Target} label="Target Band" value={profile.targetBand} hint={`Level: ${profile.currentLevel}`} />
-        <StatTile icon={CheckCircle2} label="Grammar selesai" value={`${grammarDone}/${grammarModules.length}`} hint={`${wordsKnown} dari ${vocabulary.length} kata sudah hafal`} />
+        <StatTile icon={CheckCircle2} label="Unit selesai" value={`${unitsDone}/${courseUnits.length}`} hint={`${wordsKnown} dari ${vocabulary.length} kata sudah hafal`} />
         <StatTile icon={Flame} label="Streak belajar" value={`${streak} hari`} hint={`Target harian ${profile.dailyGoalMinutes} menit`} />
         <StatTile icon={CalendarDays} label="Hari menuju ujian" value={days != null && days >= 0 ? days : '–'} hint={profile.examDate || 'Belum diatur'} />
       </section>
@@ -207,7 +208,7 @@ export default function Dashboard() {
       {/* Modul lain + riwayat */}
       <section className="grid gap-4 xl:grid-cols-3">
         <div className="card xl:col-span-2">
-          <h3 className="mb-4 font-semibold">Fondasi & Simulasi</h3>
+          <h3 className="mb-4 font-semibold">Materi Dasar & Simulasi</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             {otherModules.map(({ key, path, label, icon: Icon, color, description }) => (
               <Link key={key} to={path} className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 transition hover:border-brand-500 dark:border-slate-800">

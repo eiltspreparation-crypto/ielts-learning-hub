@@ -1,0 +1,681 @@
+{
+ "id": "U12",
+ "title": "Question Types 1",
+ "lead": [],
+ "objectives": [
+  "describe the Academic and General Training Reading papers",
+  "answer multiple-choice questions by removing wrong options",
+  "explain the difference between False and Not Given",
+  "complete four kinds of matching task: headings, information, features and sentence endings"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- describe the Academic and General Training Reading papers;\n- answer multiple-choice questions by removing wrong options;\n- explain the difference between False and Not Given;\n- complete four kinds of matching task: headings, information, features and sentence endings."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "This unit covers the questions where you **choose** an answer: a letter, a number, or True, False and Not Given. You never write words from the passage, so spelling is not a problem. The difficulty is different. Wrong options are written to look right.",
+    "**Bahasa Indonesia:** Pada soal pilihan, tugas Anda bukan hanya menemukan jawaban yang benar, tetapi juga membuktikan mengapa pilihan lain salah."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| Statement | A sentence you compare with the passage | Pernyataan |\n| True / Yes | The passage agrees with it | Sesuai |\n| False / No | The passage says the opposite | Bertentangan |\n| Not Given | The passage neither confirms nor denies it | Tidak disebutkan |\n| Heading | A short title for the main idea | Judul bagian |\n| Feature | A person, place or time in a list of options | Ciri, kategori |\n| Claim | Something the writer says is true | Klaim, pendapat |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 The Reading paper",
+    "**Official** ([Academic](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading), [General Training](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-reading)):",
+    "|  | Academic | General Training |\n| --- | --- | --- |\n| Time | 60 minutes | 60 minutes |\n| Questions | 40, one mark each | 40, one mark each |\n| Total length | 2,150–2,750 words | 2,150–2,375 words |\n| Texts | Three long texts for non-specialist readers | Section 1: everyday notices and advertisements. Section 2: two work texts. Section 3: one long text |",
+    "### 4.2 Order of the answers",
+    "Knowing the order saves time. If the answers come in order, search only below the last answer.",
+    "| Question type | In the order of the passage? | Basis |\n| --- | --- | --- |\n| Multiple choice | Yes | Stated by [IELTS](https://ielts.ch/about-ielts/ielts-test-types/ielts-academic/ielts-reading/) |\n| Matching sentence endings | Yes | Stated by IELTS |\n| Sentence completion, short answers | Yes | Stated by IELTS |\n| True / False / Not Given, Yes / No / Not Given | Usually | Common in practice, not an official rule |\n| Summary, note, table, flow-chart and diagram completion | Not always; the answers usually come from one section | Stated by IELTS |\n| Matching headings, information and features | No | Common in practice: expect to search the whole passage |",
+    "### 4.3 Multiple choice",
+    "1. Read the question without the options. Find the place in the passage.\n2. Answer in your own words.\n3. Compare each option with the text.",
+    "| Wrong option | Why it attracts you |\n| --- | --- |\n| True, but answers a different question | It is in the passage |\n| Too strong: *all, only, never* | Most of it is correct |\n| Uses the same word with another meaning | It looks familiar |\n| Sensible, but not mentioned | You know it from real life |",
+    "### 4.4 True, False, Not Given and Yes, No, Not Given",
+    "- **True / False / Not Given** tests **facts** in the passage.\n- **Yes / No / Not Given** tests the **writer’s opinions or claims**.",
+    "Use two questions in this order:",
+    "1. Does the passage talk about this exact point? If not, choose **Not Given**.\n2. Does it agree or disagree? Agree is **True**. Disagree is **False**.",
+    "| Passage: *The museum opened in 1950 and is popular with tourists.* | Answer | Reason |\n| --- | --- | --- |\n| The museum opened in the twentieth century. | True | 1950 is in the twentieth century |\n| The museum opened in 1960. | False | The date is different |\n| Tourists like the museum more than local people do. | Not Given | Local people are not mentioned |",
+    "**Bahasa Indonesia:** *False* berarti teks mengatakan **sebaliknya**. *Not Given* berarti teks **tidak membahasnya**. Jika Anda harus menebak dari pengetahuan sendiri, jawabannya Not Given.",
+    "### 4.5 Matching headings",
+    "1. Read the headings and mark their key idea.\n2. Read one paragraph. Say its main idea in a few words.\n3. Choose the heading that fits the **whole** paragraph.\n4. If two headings fit, compare them with the paragraph’s first and last sentences.",
+    "There are more headings than paragraphs. A heading that repeats one word from the paragraph is often a distractor.",
+    "### 4.6 Matching information",
+    "You look for a detail, not a main idea: *a reason, an example, a comparison, a date*. Underline that first word. *An example of…* and *a reason for…* need different sentences. Do this task late, when you already know the passage. Some letters may be used more than once if the instructions say so.",
+    "### 4.7 Matching features",
+    "You match statements with names, periods or places. Scan for each name and mark every place where it appears. Then read around each one.",
+    "### 4.8 Matching sentence endings",
+    "The first half of the sentence is given. There are more endings than you need.",
+    "1. Find the first half in the passage.\n2. Remove endings that do not fit the grammar.\n3. Check the meaning of the rest. Grammar alone does not prove the answer."
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "> Tea was first drunk as a medicine. Later, monks used it to stay awake during long hours of prayer. By the eighth century, it had become a daily drink for ordinary people in China.",
+    "| Type | Question | Answer |\n| --- | --- | --- |\n| T/F/NG | Monks were the first people to drink tea. | False: it was first a medicine; monks came *later* |\n| T/F/NG | Monks grew their own tea. | Not Given |\n| Heading | *From medicine to everyday drink* or *The life of a monk*? | The first: it covers all three sentences |\n| Information | *A reason for drinking tea* | *to stay awake* |\n| Ending | By the eighth century, tea… | …was drunk by many people every day |"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | Collocation |\n| --- | --- | --- | --- | --- |\n| argue | verb | /ˈɑːɡjuː/ | berpendapat | argue **that** fees are unfair |\n| charge | verb, noun | /tʃɑːdʒ/ | memungut biaya | charge visitors a fee |\n| compass | noun | /ˈkʌmpəs/ | kompas | use a compass |\n| doubt | verb, noun | /daʊt/ | meragukan | doubt the results |\n| magnetic | adjective | /mæɡˈnetɪk/ | magnetis | a magnetic field |\n| migrate | verb | /maɪˈɡreɪt/ | bermigrasi | migrate **to** the south |\n| rely | verb | /rɪˈlaɪ/ | mengandalkan | rely **on** one method |"
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: Language of Opinion",
+   "blocks": [
+    "Yes / No / Not Given questions depend on the writer’s voice.",
+    "| Purpose | Language |\n| --- | --- |\n| The writer agrees | I believe…, it seems fair to…, clearly… |\n| The writer disagrees | I find this hard to believe…, this is a mistake |\n| Another person’s view | Some people argue…, it is often said that… |\n| Accepting one point | Of course…, I accept that…, but… |",
+    "*Some people argue* is not the writer’s opinion. Wait for the next sentence."
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice:",
+    "1. Do detail questions first and matching headings after one full reading, or the opposite. Test both orders in practice.\n2. Never leave Not Given questions empty. A guess has one chance in three.\n3. If you spend more than 90 seconds on one question, guess, mark it and move on.\n4. Check the letters. Writing *TRUE* when the task asks for *YES* is a risk you can avoid."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Better |\n| --- | --- |\n| Choosing False because the point is not mentioned | Not mentioned = Not Given |\n| Choosing True because the topic is the same | Every part of the statement must match |\n| Choosing a heading that matches one detail | Match the whole paragraph |\n| Taking *some people say* as the writer’s view | Look for *I, in my view, but* |\n| Matching endings only by grammar | Check the facts too |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    "### Reading passage 1: How Birds Find Their Way",
+    "> **A** Every autumn, millions of birds leave their summer homes and fly to warmer places. Some of these journeys are astonishing. The Arctic tern spends the northern summer in the far north and the rest of the year near Antarctica. No other bird is known to travel so far each year. Even more surprising is the fact that many young birds make their first journey without their parents. How do they know where to go?\n>\n> **B** The first clue came from the sun. In the early 1950s, the German scientist Gustav Kramer studied starlings in round cages. When the birds could see the sun, they turned in the direction in which they would normally migrate. When Kramer used mirrors to change the apparent position of the sun, the birds changed direction too. They also seemed to allow for the sun’s movement across the sky, as if they had a clock inside them.\n>\n> **C** But many small birds travel after dark. In the 1960s, the American Stephen Emlen placed birds called indigo buntings in a planetarium, a building where pictures of the night sky are shown on the ceiling. The birds used the stars around the Pole Star, which hardly seems to move, to find north. Emlen showed that they are not born with a knowledge of this pattern. Young birds have to watch the night sky and learn it.\n>\n> **D** What happens when clouds hide both the sun and the stars? At about the same time, Wolfgang Wiltschko was working with robins in Germany. His birds faced the right way even in a closed room with no view of the sky. When he changed the magnetic field around the cage, the robins changed direction. It seemed that they could sense the Earth’s magnetism, much as a compass does. Exactly how they do this is still being studied.\n>\n> **E** Smell may also play a part. In the 1970s, the Italian scientist Floriano Papi found that homing pigeons that could not smell had difficulty returning from places they had never visited. Some scientists doubted his results at first, and pigeons in other countries did not always behave in the same way.\n>\n> **F** Today, most researchers believe that birds do not depend on a single method. They combine several and choose the one that works best in the conditions around them. This flexibility has limits, however. Bright city lights confuse birds that fly at night, and many die when they hit tall buildings. Some cities now ask offices to switch off their lights during the migration season, a simple step that can save many lives.",
+    "**Vocabulary:** *astonishing* = menakjubkan · *clue* = petunjuk · *apparent* = yang tampak · *homing pigeon* = merpati pos",
+    {
+     "ex": "U12-Q1–5",
+     "label": "Questions 1–5",
+     "body": [
+      "**Questions 1–5 · Matching headings.** Choose the correct heading for paragraphs B–F.",
+      "- **i** Learning from the night sky\n- **ii** Why birds need warm weather\n- **iii** An invisible guide\n- **iv** Several methods, and a modern danger\n- **v** Following the sun\n- **vi** Evidence that not everyone accepted\n- **vii** Teaching pigeons to fly in groups",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "Paragraph B",
+       "options": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii"
+       ],
+       "accept": [
+        "v"
+       ],
+       "why": "“The first clue came from the sun”"
+      },
+      "2": {
+       "prompt": "Paragraph C",
+       "options": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii"
+       ],
+       "accept": [
+        "i"
+       ],
+       "why": "“watch the night sky and learn it”"
+      },
+      "3": {
+       "prompt": "Paragraph D",
+       "options": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii"
+       ],
+       "accept": [
+        "iii"
+       ],
+       "why": "“sense the Earth’s magnetism”"
+      },
+      "4": {
+       "prompt": "Paragraph E",
+       "options": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii"
+       ],
+       "accept": [
+        "vi"
+       ],
+       "why": "“Some scientists doubted his results”"
+      },
+      "5": {
+       "prompt": "Paragraph F",
+       "options": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii"
+       ],
+       "accept": [
+        "iv"
+       ],
+       "why": "“combine several”; “Bright city lights”"
+      }
+     }
+    },
+    {
+     "ex": "U12-Q6–9",
+     "label": "Questions 6–9",
+     "body": [
+      "**Questions 6–9 · Matching information.** Which paragraph, A–F, contains this information?",
+      {
+       "q": [
+        "6",
+        "7",
+        "8",
+        "9"
+       ]
+      }
+     ],
+     "questions": {
+      "6": {
+       "prompt": "an example of birds learning a skill",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“Young birds have to watch the night sky and learn it”"
+      },
+      "7": {
+       "prompt": "a way to reduce a danger caused by people",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "F"
+       ],
+       "why": "“switch off their lights”"
+      },
+      "8": {
+       "prompt": "a comparison between birds and an instrument",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "“much as a compass does”"
+      },
+      "9": {
+       "prompt": "a mention of the longest yearly journey",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "“No other bird is known to travel so far”"
+      }
+     }
+    },
+    {
+     "ex": "U12-Q10–13",
+     "label": "Questions 10–13",
+     "body": [
+      "**Questions 10–13 · Matching features.** Match each statement with the correct scientist, A–D.",
+      "- **A** Kramer\n- **B** Emlen\n- **C** Wiltschko\n- **D** Papi",
+      {
+       "q": [
+        "10",
+        "11",
+        "12",
+        "13"
+       ]
+      }
+     ],
+     "questions": {
+      "10": {
+       "prompt": "He studied birds that could not use one of their senses.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "“pigeons that could not smell”"
+      },
+      "11": {
+       "prompt": "He used mirrors in his experiment.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "“used mirrors”"
+      },
+      "12": {
+       "prompt": "He showed birds an artificial sky.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“pictures of the night sky are shown on the ceiling”"
+      },
+      "13": {
+       "prompt": "He worked with birds that could not see the sky at all.",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“a closed room with no view of the sky”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U12-Q14–18",
+     "label": "Questions 14–18",
+     "body": [
+      "**Questions 14–18 · True, False, Not Given.** Do these statements agree with the information in Reading passage 1?",
+      {
+       "q": [
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+       ]
+      }
+     ],
+     "questions": {
+      "14": {
+       "prompt": "Young birds always make their first journey with their parents.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "“many young birds make their first journey without their parents”"
+      },
+      "15": {
+       "prompt": "Kramer’s birds reacted when the sun seemed to be in a new position.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“the birds changed direction too”"
+      },
+      "16": {
+       "prompt": "Indigo buntings live longer than starlings.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "No sentence about length of life"
+      },
+      "17": {
+       "prompt": "Indigo buntings know the pattern of the stars from birth.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "False"
+       ],
+       "why": "“not born with a knowledge of this pattern”"
+      },
+      "18": {
+       "prompt": "Scientists do not yet fully understand how robins sense magnetism.",
+       "options": [
+        "True",
+        "False",
+        "Not Given"
+       ],
+       "accept": [
+        "True"
+       ],
+       "why": "“still being studied”"
+      }
+     }
+    },
+    {
+     "ex": "U12-Q19–20",
+     "label": "Questions 19–20",
+     "body": [
+      "**Questions 19–20 · Multiple choice.** Choose A, B, C or D.",
+      {
+       "q": [
+        "19",
+        "20"
+       ]
+      }
+     ],
+     "questions": {
+      "19": {
+       "prompt": "According to paragraph F, birds",
+       "choices": [
+        {
+         "key": "A",
+         "text": "use the same method all their lives."
+        },
+        {
+         "key": "B",
+         "text": "rely mainly on smell."
+        },
+        {
+         "key": "C",
+         "text": "choose a method that suits the conditions."
+        },
+        {
+         "key": "D",
+         "text": "avoid flying over cities."
+        }
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“choose the one that works best in the conditions”"
+      },
+      "20": {
+       "prompt": "What is the main purpose of the passage?",
+       "choices": [
+        {
+         "key": "A",
+         "text": "to explain how scientists discovered the ways birds find direction"
+        },
+        {
+         "key": "B",
+         "text": "to compare the speed of different birds"
+        },
+        {
+         "key": "C",
+         "text": "to argue that experiments on birds should stop"
+        },
+        {
+         "key": "D",
+         "text": "to describe the life of one scientist"
+        }
+       ],
+       "accept": [
+        "A"
+       ],
+       "why": "Paragraphs B–E each present one discovery"
+      }
+     }
+    },
+    {
+     "ex": "U12-Q21–23",
+     "label": "Questions 21–23",
+     "body": [
+      "**Questions 21–23 · Matching sentence endings.** Complete each sentence with the correct ending, A–E.",
+      {
+       "q": [
+        "21",
+        "22",
+        "23"
+       ]
+      },
+      "- **A** learn the way from their parents.\n- **B** had problems finding their way home.\n- **C** can use the Earth’s magnetic field.\n- **D** make some birds lose their way.\n- **E** help birds to travel at night."
+     ],
+     "questions": {
+      "21": {
+       "prompt": "When clouds cover the sky, robins",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "C"
+       ],
+       "why": "“sense the Earth’s magnetism”"
+      },
+      "22": {
+       "prompt": "Pigeons that could not smell",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "B"
+       ],
+       "why": "“had difficulty returning”"
+      },
+      "23": {
+       "prompt": "Bright lights in tall buildings",
+       "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "accept": [
+        "D"
+       ],
+       "why": "“confuse birds that fly at night”"
+      }
+     }
+    },
+    "### Reading passage 2: Should Museums Be Free?",
+    "> Some people argue that a ticket makes visitors value a museum more. I find this hard to believe. Nobody respects a library less because its books are free. The truth is that an entrance fee keeps out exactly those people who would gain most: families with little money, and young people who are not sure that museums are for them.\n>\n> Of course, museums cost money to run, and I accept that someone must pay. But large companies already support concerts and sports events. They could certainly do more for museums.\n>\n> Special exhibitions are a different matter. They are expensive to organise, and it seems fair to charge for them, as long as the main collection stays open to all.",
+    "**Vocabulary:** *value* = menghargai · *gain* = memperoleh manfaat · *exhibition* = pameran",
+    {
+     "ex": "U12-Q24–28",
+     "label": "Questions 24–28",
+     "body": [
+      "**Questions 24–28 · Yes, No, Not Given.** Do these statements agree with the writer’s views?",
+      {
+       "q": [
+        "24",
+        "25",
+        "26",
+        "27",
+        "28"
+       ]
+      }
+     ],
+     "questions": {
+      "24": {
+       "prompt": "People respect a museum more when they pay to enter.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "No"
+       ],
+       "why": "“I find this hard to believe”"
+      },
+      "25": {
+       "prompt": "Entrance fees stop some people who would benefit greatly.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "“keeps out exactly those people who would gain most”"
+      },
+      "26": {
+       "prompt": "Companies prefer sports events because these are cheaper.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "“companies already support concerts and sports events”"
+      },
+      "27": {
+       "prompt": "It is reasonable to charge for special exhibitions.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Yes"
+       ],
+       "why": "“it seems fair to charge for them”"
+      },
+      "28": {
+       "prompt": "Museums should stay open in the evening.",
+       "options": [
+        "Yes",
+        "No",
+        "Not Given"
+       ],
+       "accept": [
+        "Not Given"
+       ],
+       "why": "No sentence about opening hours"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Headings:** 1 v · 2 i · 3 iii · 4 vi · 5 iv\n- **Information:** 6 C · 7 F · 8 D · 9 A\n- **Features:** 10 D · 11 A · 12 B · 13 C\n- **True, False, Not Given:** 14 False · 15 True · 16 Not Given · 17 False · 18 True\n- **Multiple choice:** 19 C · 20 A\n- **Sentence endings:** 21 C · 22 B · 23 D\n- **Yes, No, Not Given:** 24 No · 25 Yes · 26 Not Given · 27 Yes · 28 Not Given"
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "| Question | Evidence from the passage | Explanation |\n| --- | --- | --- |\n| 1 | “The first clue came from the sun” | The whole paragraph is about the sun |\n| 2 | “watch the night sky and learn it” | Heading i includes both *learning* and *night sky* |\n| 3 | “sense the Earth’s magnetism” | Magnetism cannot be seen, so it is *invisible* |\n| 4 | “Some scientists doubted his results” | Heading vii repeats *pigeons*, but no one teaches them |\n| 5 | “combine several”; “Bright city lights” | The heading covers both halves of the paragraph |\n| 6 | “Young birds have to watch the night sky and learn it” | The skill is reading the star pattern |\n| 7 | “switch off their lights” | *A simple step* against a danger made by people |\n| 8 | “much as a compass does” | A compass is an instrument |\n| 9 | “No other bird is known to travel so far” | This means the longest journey |\n| 10 | “pigeons that could not smell” | Smell is one of the senses |\n| 11 | “used mirrors” | Fact in paragraph B |\n| 12 | “pictures of the night sky are shown on the ceiling” | *Artificial* = not real |\n| 13 | “a closed room with no view of the sky” | Direct paraphrase |\n| 14 | “many young birds make their first journey without their parents” | The text says the opposite of *always* |\n| 15 | “the birds changed direction too” | *Apparent position* = *seemed to be* |\n| 16 | No sentence about length of life | Both birds are named, but never compared |\n| 17 | “not born with a knowledge of this pattern” | Opposite meaning |\n| 18 | “still being studied” | The answer is not complete yet |\n| 19 | “choose the one that works best in the conditions” | *D* is wrong: lights confuse birds, but they do not avoid cities |\n| 20 | Paragraphs B–E each present one discovery | *B* and *C* are never discussed; *D* is too narrow |\n| 21 | “sense the Earth’s magnetism” | *Clouds hide… the sun and the stars* begins the same paragraph |\n| 22 | “had difficulty returning” | *Difficulty* = *problems* |\n| 23 | “confuse birds that fly at night” | Ending E uses *at night*, but gives the opposite meaning |\n| 24 | “I find this hard to believe” | The first sentence is other people’s view |\n| 25 | “keeps out exactly those people who would gain most” | *Gain* = *benefit* |\n| 26 | “companies already support concerts and sports events” | No reason about price is given |\n| 27 | “it seems fair to charge for them” | *Fair* = *reasonable* |\n| 28 | No sentence about opening hours | *Stays open to all* is about people, not time |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "False means the opposite; Not Given means no information. Headings match whole paragraphs, while matching information looks for one detail. For features, scan the names. For endings, use grammar first and facts second. In opinion texts, separate the writer’s voice from the voices of other people."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "- [ ] I can explain False and Not Given to a friend.\n- [ ] I can say which question types follow the order of the passage.\n- [ ] I can remove two wrong options before I choose.\n- [ ] I can point to the evidence for each answer.\n- [ ] I scored at least 20 out of 28.",
+    "| Question type | Score | Practise again? |\n| --- | --- | --- |\n| Matching headings | / 5 |  |\n| Matching information | / 4 |  |\n| Matching features | / 4 |  |\n| True, False, Not Given | / 5 |  |\n| Multiple choice | / 2 |  |\n| Sentence endings | / 3 |  |\n| Yes, No, Not Given | / 5 |  |",
+    "**Further reading on bird migration:** [Navigation and orientation](https://web.stanford.edu/group/stanfordbirds/text/uessays/uNavigation.html), Stanford University · [How birds navigate when they migrate](https://www.allaboutbirds.org/news/?p=18686), Cornell Lab · [The discovery of the use of magnetic navigational information](https://pmc.ncbi.nlm.nih.gov/articles/PMC8918449), Wiltschko and Wiltschko"
+   ]
+  }
+ ],
+ "tracks": {}
+}

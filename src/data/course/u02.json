@@ -1,0 +1,570 @@
+{
+ "id": "U02",
+ "title": "Building Sentences",
+ "lead": [],
+ "objectives": [
+  "name the eight main parts of speech and choose the right word form",
+  "find the subject and the predicate of a sentence",
+  "build correct sentences with five basic patterns",
+  "correct missing verbs, double subjects and wrong word order"
+ ],
+ "sections": [
+  {
+   "step": 1,
+   "title": "Learning Objectives",
+   "blocks": [
+    "After this unit, you can:",
+    "- name the eight main parts of speech and choose the right word form;\n- find the subject and the predicate of a sentence;\n- build correct sentences with five basic patterns;\n- correct missing verbs, double subjects and wrong word order."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Introduction",
+   "blocks": [
+    "Read these two answers to the question *What does your sister do?*",
+    "- ✗ My sister she a nurse in hospital big.\n- ✓ My sister is a nurse in a big hospital.",
+    "The listener can guess the first answer, but its grammar is broken in several places. This unit gives you the tools to write the second one every time. You need them for Writing and Speaking, and also for Reading, where long sentences hide simple patterns.",
+    "**Bahasa Indonesia:** Bahasa Indonesia boleh membuat kalimat tanpa kata kerja: *Kakak saya perawat*. Bahasa Inggris tidak boleh. Setiap kalimat harus punya subjek dan kata kerja."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Key Concepts",
+   "blocks": [
+    "| Term | Meaning | Bahasa Indonesia |\n| --- | --- | --- |\n| Part of speech | The job a word does in a sentence | Kelas kata |\n| Subject | Who or what the sentence is about | Subjek |\n| Predicate | The verb and everything that belongs to it | Predikat |\n| Object | The person or thing that receives the action | Objek |\n| Complement | A word or phrase that describes the subject or object | Pelengkap |\n| Adverbial | Information about how, where, when or why | Keterangan |"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Detailed Explanation",
+   "blocks": [
+    "### 4.1 Parts of speech",
+    "**Definition.** A part of speech is a group of words that do the same job in a sentence.",
+    "**Explanation.** One idea can appear in several forms. *Pollute*, *pollution* and *polluted* share a meaning, but each has a different position in a sentence. In gap-fill questions, knowing the position tells you which form to expect.",
+    "| Part of speech | Job | Examples |\n| --- | --- | --- |\n| Noun | Names a person, place, thing or idea | teacher, Jakarta, freedom |\n| Pronoun | Replaces a noun | she, it, they, this |\n| Verb | Shows an action or a state | study, become, is |\n| Adjective | Describes a noun | modern, important |\n| Adverb | Describes a verb, an adjective or a whole sentence | quickly, very, fortunately |\n| Preposition | Shows a relationship of place, time or direction | in, at, during |\n| Conjunction | Joins words or clauses | and, because, although |\n| Determiner | Introduces a noun | a, the, my, many |",
+    "**Pattern.**",
+    "- determiner + adjective + noun: *a modern hospital*\n- verb + adverb: *rose sharply*\n- *be* + adjective: *is important*\n- preposition + noun: *in education*",
+    "**Examples.** Common endings help you recognise a word form.",
+    "| Noun | Verb | Adjective | Adverb |\n| --- | --- | --- | --- |\n| education | educate | educational | educationally |\n| success | succeed | successful | successfully |\n| pollution | pollute | polluted | – |\n| difference | differ | different | differently |\n| economy | economise | economic | economically |",
+    "**Common mistakes.**",
+    "- ✗ She speaks English *fluent*. → ✓ She speaks English **fluently**. (An adverb describes the verb.)\n- ✗ Education is very *importance*. → ✓ Education is very **important**. (An adjective follows *be*.)\n- ✗ I live in a *house big*. → ✓ I live in a **big house**. (The adjective comes before the noun.)",
+    {
+     "ex": "U02-ExerciseA",
+     "label": "Exercise A",
+     "body": [
+      "**Exercise A.** Name the part of speech of each word in bold.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The **government** built a new hospital.",
+       "options": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "determiner"
+       ],
+       "accept": [
+        "noun"
+       ],
+       "why": "*The* comes before it, and it names an organisation: noun"
+      },
+      "2": {
+       "prompt": "Prices rose **quickly**.",
+       "options": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "determiner"
+       ],
+       "accept": [
+        "adverb"
+       ],
+       "why": "*Quickly* tells us how prices rose, so it is an adverb."
+      },
+      "3": {
+       "prompt": "She gave a **clear** answer.",
+       "options": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "determiner"
+       ],
+       "accept": [
+        "adjective"
+       ],
+       "why": "It describes the noun *answer*: adjective"
+      },
+      "4": {
+       "prompt": "We met **at** the station.",
+       "options": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "determiner"
+       ],
+       "accept": [
+        "preposition"
+       ],
+       "why": "It links *met* to a place: preposition"
+      },
+      "5": {
+       "prompt": "He was ill, **but** he came.",
+       "options": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "determiner"
+       ],
+       "accept": [
+        "conjunction"
+       ],
+       "why": "It joins two clauses with a contrast: conjunction"
+      },
+      "6": {
+       "prompt": "Many families **depend** on tourism.",
+       "options": [
+        "noun",
+        "pronoun",
+        "verb",
+        "adjective",
+        "adverb",
+        "preposition",
+        "conjunction",
+        "determiner"
+       ],
+       "accept": [
+        "verb"
+       ],
+       "why": "It comes after the subject and says what families do: verb"
+      }
+     }
+    },
+    "### 4.2 Subject and predicate",
+    "**Definition.** The subject tells us who or what the sentence is about. The predicate tells us what the subject does or is.",
+    "**Explanation.** The subject can be one word or a long phrase. To find it, first find the verb, then ask *Who or what?* before it. In a long subject, the most important noun is called the head noun.",
+    "**Pattern.** Subject + Predicate (verb + other information)",
+    "**Examples.**",
+    "| Subject | Predicate |\n| --- | --- |\n| Birds | fly. |\n| My sister | is a nurse. |\n| The number of tourists in Bali | increased last year. |\n| Learning a new language | takes time and patience. |",
+    "Some sentences begin with *there* or *it*:",
+    "- **There are** two libraries in this town. The real subject is *two libraries*.\n- **It is** hot today. *It* has no special meaning, but English needs a subject.",
+    "**Common mistakes.**",
+    "- Missing *be*: ✗ My father a farmer. → ✓ My father **is** a farmer.\n- Double subject: ✗ My brother *he* works in Batam. → ✓ My brother works in Batam.\n- Missing subject: ✗ *Is* very expensive to live there. → ✓ **It is** very expensive to live there.\n- *Have* for existence: ✗ In my village *have* a river. → ✓ **There is** a river in my village.",
+    "**Bahasa Indonesia:** Kata *ada* sering diterjemahkan menjadi *have*. Untuk menyatakan keberadaan, gunakan *there is* atau *there are*.",
+    {
+     "ex": "U02-ExerciseB",
+     "label": "Exercise B",
+     "body": [
+      "**Exercise B.** Write the complete subject and the main verb phrase.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The students in my class speak three languages.",
+       "accept": [
+        "The students in my class / speak"
+       ],
+       "self": true,
+       "why": "*In my class* belongs to the subject; the head noun is *students*"
+      },
+      "2": {
+       "prompt": "Reading newspapers improves your vocabulary.",
+       "accept": [
+        "Reading newspapers / improves"
+       ],
+       "self": true,
+       "why": "The whole phrase *Reading newspapers* is one activity. It is the subject, and it takes a singular verb."
+      },
+      "3": {
+       "prompt": "There are two hospitals near my house.",
+       "accept": [
+        "two hospitals / are"
+       ],
+       "self": true,
+       "why": "*There* fills the subject position, but the real subject is *two hospitals*. That is why the verb is *are*."
+      },
+      "4": {
+       "prompt": "My brother and his wife live in Medan.",
+       "accept": [
+        "My brother and his wife / live"
+       ],
+       "self": true,
+       "why": "Two people joined by *and* make a plural subject"
+      },
+      "5": {
+       "prompt": "The cost of living in big cities has increased.",
+       "accept": [
+        "The cost of living in big cities / has increased"
+       ],
+       "self": true,
+       "why": "The head noun is *cost*, not *cities*. The verb is therefore *has*, not *have*."
+      }
+     }
+    },
+    "### 4.3 Sentence structure",
+    "**Definition.** Sentence structure is the order of the parts in a sentence.",
+    "**Explanation.** The usual English order is Subject – Verb – Object. The verb decides which pattern you need. *Sleep* needs no object, *buy* needs one, and *give* can have two.",
+    "**Pattern and examples.**",
+    "| Pattern | Example |\n| --- | --- |\n| S + V | The population grew. |\n| S + V + C | The test is difficult. |\n| S + V + O | Many students use laptops. |\n| S + V + O + O | The teacher gave us homework. |\n| S + V + O + C | The noise made me angry. |",
+    "Add adverbials at the end or at the beginning. The common order at the end is manner – place – time:",
+    "*She worked hard (how) at the office (where) yesterday (when).*",
+    "For negatives and questions, use an auxiliary verb:",
+    "| Type | Pattern | Example |\n| --- | --- | --- |\n| Negative | S + do/does/did + not + base verb | He does not drive. |\n| Yes/no question | Do/Does/Did + S + base verb? | Do you like coffee? |\n| Wh- question | Wh- + do/does/did + S + base verb? | Where does she live? |\n| Question with *be* | Be + S + …? | Is the library open? |",
+    "**Common mistakes.**",
+    "- ✗ I *like very much* music. → ✓ I like music **very much**. (Do not separate the verb and its object.)\n- ✗ Where *you live*? → ✓ Where **do you live**?\n- ✗ She *doesn’t likes* fish. → ✓ She **doesn’t like** fish. (Use the base verb after *does*.)\n- ✗ I *am agree*. → ✓ I **agree**. (*Agree* is already a verb.)",
+    {
+     "ex": "U02-ExerciseC",
+     "label": "Exercise C",
+     "body": [
+      "**Exercise C.** Put the words in the correct order.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "early / library / closed / the",
+       "accept": [
+        "The library closed early."
+       ],
+       "self": true,
+       "why": "*Close* has no object here (S + V); *early* goes at the end"
+      },
+      "2": {
+       "prompt": "very / the / became / city / crowded",
+       "accept": [
+        "The city became very crowded."
+       ],
+       "self": true,
+       "why": "*Become* links the subject to a complement: S + V + C"
+      },
+      "3": {
+       "prompt": "gave / the / me / useful / teacher / advice",
+       "accept": [
+        "The teacher gave me useful advice."
+       ],
+       "self": true,
+       "why": "*Give* takes a person, then a thing: S + V + O + O"
+      },
+      "4": {
+       "prompt": "music / very much / my / likes / brother",
+       "accept": [
+        "My brother likes music very much."
+       ],
+       "self": true,
+       "why": "Keep *likes* and *music* together. *Very much* goes after the object."
+      },
+      "5": {
+       "prompt": "do / where / your / work / parents",
+       "accept": [
+        "Where do your parents work?"
+       ],
+       "self": true,
+       "why": "Wh- word + *do* + subject + base verb"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Examples",
+   "blocks": [
+    "This short text shows the patterns in an IELTS-style topic.",
+    "> Many young people move to big cities. The reason is simple. Cities offer better jobs. A good salary gives workers more choices. However, high rents make life difficult.",
+    "| Sentence | Pattern |\n| --- | --- |\n| Many young people move to big cities. | S + V + adverbial |\n| The reason is simple. | S + V + C |\n| Cities offer better jobs. | S + V + O |\n| A good salary gives workers more choices. | S + V + O + O |\n| High rents make life difficult. | S + V + O + C |",
+    "The text uses only basic patterns, but it is clear because every sentence has a complete subject and verb."
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Vocabulary",
+   "blocks": [
+    "| Word | Part of speech | IPA | Indonesian | Common collocation |\n| --- | --- | --- | --- | --- |\n| advice | noun, uncountable | /ədˈvaɪs/ | nasihat | give useful advice |\n| crowded | adjective | /ˈkraʊdɪd/ | padat, ramai | a crowded city |\n| depend | verb | /dɪˈpend/ | bergantung | depend **on** tourism |\n| improve | verb | /ɪmˈpruːv/ | meningkatkan | improve your skills |\n| offer | verb | /ˈɒfə/ | menawarkan | offer opportunities |\n| rent | noun | /rent/ | uang sewa | pay high rents |\n| succeed | verb | /səkˈsiːd/ | berhasil | succeed **in** finding work |",
+    "**Use it in IELTS:** *My town depends on tourism, so many people work in hotels.* This sentence answers a Speaking Part 1 question about your hometown."
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Grammar Focus: The Three-Step Sentence Check",
+   "blocks": [
+    "Use this check on every sentence you write.",
+    "1. **Verb:** Is there a main verb? Circle it.\n2. **Subject:** Ask *who or what?* before the verb. Is there one subject, not zero or two?\n3. **Order:** Does the object come directly after the verb?",
+    "Try it: ✗ *In Indonesia have many island beautiful.*",
+    "- Verb: *have* is wrong for existence → *there are*\n- Subject: *many islands* (plural)\n- Order: the adjective comes before the noun\n- Result: ✓ **There are many beautiful islands in Indonesia.**"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "IELTS Tips and Strategies",
+   "blocks": [
+    "Study advice:",
+    "1. **Listening and Reading completion:** decide the part of speech before you look for the answer. After *a* or *the*, expect a noun or an adjective + noun.\n2. **Reading:** in a long sentence, find the main verb first. Then find its subject.\n3. **Writing:** a short correct sentence is better than a long broken one.\n4. **Speaking:** answer with a full sentence and one extra detail: *I live in Bogor, and I really like the cool weather.*",
+    "**Bahasa Indonesia:** Sebelum mencari jawaban isian, tentukan dulu kelas katanya. Langkah kecil ini mengurangi pilihan yang salah."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Common Mistakes",
+   "blocks": [
+    "| Mistake | Correction | Why |\n| --- | --- | --- |\n| Because the traffic is bad. | People arrive late because the traffic is bad. | A *because* clause cannot stand alone in writing |\n| Many student study online. | Many students study online. | *Many* needs a plural noun |\n| This book very useful. | This book is very useful. | *Be* is missing |\n| I very like football. | I really like football. | *Very* does not describe verbs |\n| People in Java they are friendly. | People in Java are friendly. | Double subject |"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Guided Practice",
+   "blocks": [
+    {
+     "ex": "U02-TaskD",
+     "label": "Task D",
+     "body": [
+      "**Task D.** Complete each sentence with the correct form. The part of speech is given.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "The new road was a great \\_\\_\\_ . (succeed → noun)",
+       "accept": [
+        "success"
+       ],
+       "why": "After *a great*, you need a noun. *Successful* is an adjective, so it does not fit."
+      },
+      "2": {
+       "prompt": "The two cities are very \\_\\_\\_ . (differ → adjective)",
+       "accept": [
+        "different"
+       ],
+       "why": "After *are very*, you need an adjective"
+      },
+      "3": {
+       "prompt": "She finished the project \\_\\_\\_ . (success → adverb)",
+       "accept": [
+        "successfully"
+       ],
+       "why": "The gap describes the verb *finished*, so use an adverb"
+      },
+      "4": {
+       "prompt": "Factories often \\_\\_\\_ rivers. (pollution → verb)",
+       "accept": [
+        "pollute"
+       ],
+       "why": "The sentence has a subject and an object but no verb"
+      }
+     }
+    },
+    {
+     "ex": "U02-TaskE",
+     "label": "Task E",
+     "body": [
+      "**Task E.** Each sentence has one mistake. The hint tells you what to look for.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "My town very quiet. (missing verb)",
+       "accept": [
+        "My town is very quiet."
+       ],
+       "self": true,
+       "why": "*Quiet* is an adjective, so *be* is needed"
+      },
+      "2": {
+       "prompt": "In my school have a big library. (existence)",
+       "accept": [
+        "There is a big library in my school."
+       ],
+       "self": true,
+       "why": "Use *there is* for existence. *My school **has** a big library* is also correct, because *school* is the subject."
+      },
+      "3": {
+       "prompt": "My parents they work in a market. (subject)",
+       "accept": [
+        "My parents work in a market."
+       ],
+       "self": true,
+       "why": "*My parents* is already the subject; *they* repeats it"
+      },
+      "4": {
+       "prompt": "Why you want to study abroad? (question form)",
+       "accept": [
+        "Why do you want to study abroad?"
+       ],
+       "self": true,
+       "why": "A question needs *do* before the subject"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Independent Practice",
+   "blocks": [
+    {
+     "ex": "U02-TaskF",
+     "label": "Task F",
+     "body": [
+      "**Task F.** Correct the mistakes. Some sentences have more than one.",
+      {
+       "q": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     ],
+     "questions": {
+      "1": {
+       "prompt": "She sings beautiful.",
+       "accept": [
+        "She sings beautifully."
+       ],
+       "self": true,
+       "why": "*Beautifully* describes the verb *sings*"
+      },
+      "2": {
+       "prompt": "Is difficult to find a cheap apartment in Jakarta.",
+       "accept": [
+        "It is difficult to find a cheap apartment in Jakarta."
+       ],
+       "self": true,
+       "why": "English needs a subject: the empty *it*"
+      },
+      "3": {
+       "prompt": "He don’t like spicy food.",
+       "accept": [
+        "He doesn’t like spicy food."
+       ],
+       "self": true,
+       "why": "The subject is third person singular. *He* takes *does*, not *do*. *After doesn’t,* use the base verb like."
+      },
+      "4": {
+       "prompt": "I like very much my job.",
+       "accept": [
+        "I like my job very much."
+       ],
+       "self": true,
+       "why": "Do not put *very much* between the verb and its object"
+      },
+      "5": {
+       "prompt": "In the city centre have many building tall.",
+       "accept": [
+        "There are many tall buildings in the city centre."
+       ],
+       "self": true,
+       "why": "Use *there are* for existence; put *tall* before a plural noun"
+      },
+      "6": {
+       "prompt": "The government should building more school.",
+       "accept": [
+        "The government should build more schools."
+       ],
+       "self": true,
+       "why": "After *should*, use the base verb. *More* with a countable noun needs a plural."
+      }
+     }
+    },
+    {
+     "ex": "U02-TaskG",
+     "label": "Task G",
+     "body": [
+      "**Task G.** Write five sentences about your hometown, one for each pattern: S+V, S+V+C, S+V+O, S+V+O+O, S+V+O+C. Then say them aloud."
+     ],
+     "sample": "The town grew. · My hometown is peaceful. · Farmers grow coffee. · Tourism gives young people jobs. · The mountains make the air cool."
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Answer Key",
+   "blocks": [
+    "- **Exercise A:** 1 noun · 2 adverb · 3 adjective · 4 preposition · 5 conjunction · 6 verb\n- **Exercise B:** 1 The students in my class / speak · 2 Reading newspapers / improves · 3 two hospitals / are · 4 My brother and his wife / live · 5 The cost of living in big cities / has increased\n- **Exercise C:** 1 The library closed early. · 2 The city became very crowded. · 3 The teacher gave me useful advice. · 4 My brother likes music very much. · 5 Where do your parents work?\n- **Task D:** 1 success · 2 different · 3 successfully · 4 pollute\n- **Task E:** 1 My town **is** very quiet. · 2 **There is** a big library in my school. · 3 My parents work in a market. · 4 Why **do** you want to study abroad?\n- **Task F:** 1 She sings **beautifully**. · 2 **It is** difficult to find a cheap apartment in Jakarta. · 3 **He doesn’t like** spicy food. · 4 I like **my job very much**. · 5 **There are** many **tall buildings** in the city centre. · 6 The government should **build** more **schools**.\n- **Task G, sample:** The town grew. · My hometown is peaceful. · Farmers grow coffee. · Tourism gives young people jobs. · The mountains make the air cool."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Detailed Explanations",
+   "blocks": [
+    "- **A2:** *Quickly* tells us how prices rose, so it is an adverb.\n- **B2:** The whole phrase *Reading newspapers* is one activity. It is the subject, and it takes a singular verb.\n- **B3:** *There* fills the subject position, but the real subject is *two hospitals*. That is why the verb is *are*.\n- **B5:** The head noun is *cost*, not *cities*. The verb is therefore *has*, not *have*.\n- **C4:** Keep *likes* and *music* together. *Very much* goes after the object.\n- **D1:** After *a great*, you need a noun. *Successful* is an adjective, so it does not fit.\n- **E2:** Use *there is* for existence. *My school **has** a big library* is also correct, because *school* is the subject.\n- **F3:** The subject is third person singular. *He* takes *does*, not *do*. *After doesn’t,* use the base verb like.\n- **F6:** After *should*, use the base verb. *More* with a countable noun needs a plural.",
+    "### Other answers explained",
+    "| Question | Explanation |\n| --- | --- |\n| A1 | *The* comes before it, and it names an organisation: noun |\n| A3 | It describes the noun *answer*: adjective |\n| A4 | It links *met* to a place: preposition |\n| A5 | It joins two clauses with a contrast: conjunction |\n| A6 | It comes after the subject and says what families do: verb |\n| B1 | *In my class* belongs to the subject; the head noun is *students* |\n| B4 | Two people joined by *and* make a plural subject |\n| C1 | *Close* has no object here (S + V); *early* goes at the end |\n| C2 | *Become* links the subject to a complement: S + V + C |\n| C3 | *Give* takes a person, then a thing: S + V + O + O |\n| C5 | Wh- word + *do* + subject + base verb |\n| D2 | After *are very*, you need an adjective |\n| D3 | The gap describes the verb *finished*, so use an adverb |\n| D4 | The sentence has a subject and an object but no verb |\n| E1 | *Quiet* is an adjective, so *be* is needed |\n| E3 | *My parents* is already the subject; *they* repeats it |\n| E4 | A question needs *do* before the subject |\n| F1 | *Beautifully* describes the verb *sings* |\n| F2 | English needs a subject: the empty *it* |\n| F4 | Do not put *very much* between the verb and its object |\n| F5 | Use *there are* for existence; put *tall* before a plural noun |"
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Learning Summary",
+   "blocks": [
+    "Every English sentence needs a subject and a verb. Word form depends on position: adjectives describe nouns, and adverbs describe verbs. The normal order is Subject – Verb – Object, with place and time at the end. Use *there is* or *there are* for existence, and check each sentence in three steps: verb, subject, order."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Self-Assessment",
+   "blocks": [
+    "- [ ] I can name the part of speech of a word in a sentence.\n- [ ] I can find the subject and head noun in a long sentence.\n- [ ] I can write one sentence for each of the five patterns.\n- [ ] I use *there is* and *there are* correctly.\n- [ ] I scored at least 21 out of 30 in Exercises A–C and Tasks D–F.",
+    "If you scored under 21, study the topic with the most mistakes again before Unit 3."
+   ]
+  }
+ ],
+ "tracks": {}
+}

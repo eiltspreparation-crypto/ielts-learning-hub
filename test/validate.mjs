@@ -13,8 +13,10 @@ import { MOCK_EXAM_TYPES } from '../src/data/modules.js';
 import { mockReport } from '../src/utils/mock.js';
 import { writingBand } from '../src/utils/scoring.js';
 import { buildTurns, analyzeSpeaking, resolveSpeakingChecklist, estimateSpeakingBands, countFillers } from '../src/utils/speaking.js';
-import { vocabulary, vocabExercises, vocabSets } from '../src/data/vocabulary.js';
-import { grammarModules } from '../src/data/grammar.js';
+import { vocabulary, vocabSets } from '../src/data/vocabulary.js';
+import { courseUnits } from '../src/data/course/units.js';
+import { accepts, gradeExercise, nextUnit, trackPath, unitProgress } from '../src/utils/course.js';
+import { parseInline, parseMarkdown } from '../src/utils/markdown.js';
 import { assignVoices, voiceGender, voiceQuality, hasNaturalVoice } from '../src/utils/voices.js';
 import { mergeRanges, segmentText } from '../src/utils/highlight.js';
 import { parseFeedback, buildPrompt, feedbackSchema, toGeminiSchema, runGemini, resolveProvider } from '../src/utils/aiFeedback.js';
@@ -98,19 +100,42 @@ function validateTest(t, blockKey, opts) {
 
 listeningTests.forEach((t) => validateTest(t, 'sections'));
 readingTests.forEach((t) => validateTest(t, 'passages'));
-vocabExercises.forEach((ex) => { uniq(ex.id, 'vocabEx'); ex.groups.forEach((g) => validateGroup(g, ex.id)); });
-grammarModules.forEach((m) => {
-  uniq(m.id, 'grammar');
-  if (!LEVELS[m.level]) fail(`${m.id}: level tidak valid`);
-  if (!m.lesson?.length) fail(`${m.id}: lesson kosong`);
-  if (!m.objectives?.length) fail(`${m.id}: tujuan pembelajaran (objectives) kosong`);
-  m.exercises.forEach((g) => validateGroup(g, m.id));
-  // nomor soal per modul harus 1..n tanpa celah
-  const nums = m.exercises.flatMap((g) => g.questions.map((q) => q.number)).sort((a, b) => a - b);
-  if (nums.some((n, i) => n !== i + 1)) fail(`${m.id}: nomor soal harus urut 1–${nums.length}`);
-  // soal dengan beberapa isian: jumlah bagian kunci = blanks
-  for (const g of m.exercises) for (const q of g.questions) if (q.blanks) for (const a of q.answer) if (a.split(',').length !== q.blanks) fail(`${q.id}: kunci "${a}" tidak berisi ${q.blanks} bagian`);
-});
+
+// Materi Basic IELTS
+for (const [i, u] of courseUnits.entries()) {
+  uniq(u.id, 'materi');
+  if (!LEVELS[u.level]) fail(`${u.id}: level tidak valid`);
+  if (i && u.no < courseUnits[i - 1].no) fail(`${u.id}: urutan unit salah`);
+  const unit = JSON.parse(readFileSync(new URL(`../src/data/course/${u.id.toLowerCase()}.json`, import.meta.url)));
+  if (u.no && u.id !== 'U31B' && !unit.objectives.length) fail(`${u.id}: tujuan pembelajaran (objectives) kosong`);
+  let scored = 0;
+  // tanda * harus berpasangan supaya cetak tebal/miring tidak bocor ke teks berikutnya
+  const texts = (blocks) => blocks.flatMap((b) => [b.text, ...(b.head ?? []), ...(b.rows ?? []).flat(), ...texts(b.blocks ?? []), ...(b.items ?? []).flatMap((it) => [it.text, ...texts(it.blocks)])].filter(Boolean));
+  const markdown = unit.sections.flatMap((s) => s.blocks).flatMap((b) => [b, b.sample, ...(b.body ?? []), ...Object.values(b.questions ?? {}).flatMap((q) => [q.prompt, q.why, ...(q.choices ?? []).map((c) => c.text)])]).filter((t) => typeof t === 'string');
+  for (const t of markdown.flatMap((m) => texts(parseMarkdown(m)))) if ((t.replace(/\\\*| \* /g, '').match(/\*/g) ?? []).length % 2) fail(`${u.id}: tanda * tidak berpasangan: ${t.slice(0, 80)}`);
+  for (const s of unit.sections) {
+    if (!(s.step >= 1 && s.step <= 15) || !s.blocks.length) fail(`${u.id}: bagian "${s.title}" kosong atau tanpa langkah`);
+    for (const b of s.blocks.flatMap((x) => (x.ex ? [x, ...x.body] : [x]))) {
+      if (b.img && (!existsSync(new URL(`../public/${b.img}`, import.meta.url)) || !b.alt)) fail(`${u.id}: gambar ${b.img} atau teks alt tidak ada`);
+      if (b.audio && !unit.tracks[b.audio]?.lines.every((l) => l.speaker && l.text)) fail(`${u.id}: naskah track ${b.audio} tidak lengkap`);
+      if (b.audio && !existsSync(new URL(`../public/${trackPath(b.audio)}`, import.meta.url))) fail(`${u.id}: rekaman track ${b.audio} belum ada`);
+      if (!b.ex) continue;
+      uniq(b.ex, 'latihan materi');
+      if (!b.ex.startsWith(`${u.id}-`)) fail(`${b.ex}: ID latihan harus diawali ${u.id}-`);
+      const shown = b.body.flatMap((x) => x.q ?? []);
+      const numbers = Object.keys(b.questions ?? {});
+      if (shown.length !== numbers.length || shown.some((n) => !b.questions[n])) fail(`${b.ex}: nomor soal tidak cocok dengan isinya`);
+      for (const [n, q] of Object.entries(b.questions ?? {})) {
+        scored++;
+        if (!q.accept?.length || !q.why) fail(`${b.ex} no. ${n}: kunci atau pembahasan kosong`);
+        const picks = q.choices?.map((c) => c.key) ?? q.options;
+        if (picks && !q.accept.every((k) => picks.includes(k))) fail(`${b.ex} no. ${n}: kunci "${q.accept}" tidak ada di pilihan`);
+        if (!q.accept.every((k) => accepts(q, k))) fail(`${b.ex} no. ${n}: kunci "${q.accept}" ditolak pemeriksa jawaban`);
+      }
+    }
+  }
+  if (scored !== u.questions) fail(`${u.id}: units.js mencatat ${u.questions} soal, isinya ${scored}`);
+}
 
 // Writing
 const VISUAL_KINDS = ['line', 'bar', 'pie', 'table', 'process', 'map'];
@@ -173,7 +198,7 @@ for (const w of writingTopics) {
 for (const r of grammarRules) {
   uniq(r.id, 'grammar-rule');
   try { new RegExp(r.pattern, r.flags); } catch { fail(`${r.id}: regex rusak`); continue; }
-  if (r.moduleRef && !grammarModules.some((m) => m.id === r.moduleRef)) fail(`${r.id}: moduleRef ${r.moduleRef} tidak ada`);
+  if (r.moduleRef && !courseUnits.some((m) => m.id === r.moduleRef)) fail(`${r.id}: moduleRef ${r.moduleRef} tidak ada`);
   if (!checkGrammar(r.examples.bad, [r]).length) fail(`${r.id}: contoh salah tidak terdeteksi`);
   const good = checkGrammar(r.examples.good, grammarRules);
   if (good.length) fail(`${r.id}: contoh benar memicu ${good.map((h) => h.rule.id).join(', ')}`);
@@ -261,13 +286,31 @@ if (noAudio.length) fail(`${noAudio.length} audio suara AI belum ada; jalankan s
 for (const v of Object.keys(TTS_VOICES)) for (const f of readdirSync(new URL(`../public/audio/tts/${v}/`, import.meta.url))) if (!tts.has(`audio/tts/${v}/${f}`)) fail(`audio/tts/${v}/${f} tidak dipakai`);
 
 // Vocabulary
-const wordIds = new Set(vocabulary.map((v) => v.id));
+for (const v of vocabulary) uniq(v.id, 'kosakata');
 const setIds = new Set(vocabSets.map((s) => s.id));
-for (const v of vocabulary) if (v.set && !setIds.has(v.set)) fail(`${v.id}: set tidak ada`);
-for (const ex of vocabExercises) for (const g of ex.groups) for (const q of g.questions) if (q.wordRef && !wordIds.has(q.wordRef)) fail(`${q.id}: wordRef ${q.wordRef} tidak ada`);
+for (const v of vocabulary) if (!setIds.has(v.set) || !v.meaningId) fail(`${v.id}: set atau arti tidak ada`);
+for (const s of vocabSets) if (!courseUnits.some((u) => u.id === s.unit) || vocabulary.filter((v) => v.set === s.id).length !== s.count) fail(`${s.id}: unit atau jumlah kata salah`);
 
 if (errors.length) { console.error(`✗ ${errors.length} masalah:\n- ` + errors.join('\n- ')); process.exit(1); }
 console.log(`✓ Skema valid: ${ids.size} ID unik, ${questionCount} soal, tipe tercakup: ${[...typeSeen].sort().join(', ')}`);
+
+// ── Uji materi Basic IELTS ──
+{
+  const yes = (key, value) => accepts({ accept: [key] }, value);
+  assert.ok(yes('do not', "Don’t") && yes('42,000', '42000') && yes('10.15', '10:15') && yes('24', 'twenty-four') && yes('$18', '18') && yes('0771 433 926', '0771433926'));
+  assert.ok(!yes('16', '60') && !yes('cat', '') && !yes('2.5', '25'));
+  const g = gradeExercise({ 1: { accept: ['a'] }, 2: { accept: ['b c'], self: true }, 3: { accept: ['d'] } }, { 1: 'A', 2: 'x', 3: 'z' }, { 2: true, 3: true });
+  assert.deepEqual([g.score, g.total, g.results[2].self, g.results[3].correct], [2, 3, true, false]);
+  const unit = { id: 'U31', questions: 20 };
+  const p = unitProgress(unit, { 'X-U31-A': { bestScore: 5 }, 'X-U31B-A': { bestScore: 9 }, U31: { completed: true } });
+  assert.deepEqual(p, { score: 5, total: 20, completed: true, started: true });
+  assert.equal(nextUnit({ U00: { completed: true } }).id, 'U01');
+  assert.equal(trackPath('31.8'), 'audio/course/track-31-8.mp3');
+  const [table, list] = parseMarkdown('| a | b |\n| --- | --- |\n| 1 | 2 |\n\n3. satu\n4. dua');
+  assert.deepEqual([table.head, table.rows, list.start, list.items.length], [['a', 'b'], [['1', '2']], 3, 2]);
+  assert.deepEqual(parseInline('*a **b*** \\_').map((t) => [t.text, t.strong, t.em]), [['a ', false, true], ['b', true, true], [' _', false, false]]);
+  assert.equal(parseInline('\\_\\_')[0].text, '__');
+}
 
 // ── Uji mesin penilaian ──
 const LT1 = listeningTests[0];

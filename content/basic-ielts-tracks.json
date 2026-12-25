@@ -1,0 +1,2270 @@
+{
+ "6.1": {
+  "title": "Which word do you hear?",
+  "sec": 48,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "1. That ship is very old."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "2. They want to leave here."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "3. Can you pass me the pan?"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "4. I can't find my cup."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "5. It's a thin box."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "6. The fan is broken."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "7. What was the prize?"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "8. Put it in the back."
+   }
+  ]
+ },
+ "6.2": {
+  "title": "Connected speech",
+  "sec": 33,
+  "lines": [
+   {
+    "speaker": "Woman",
+    "text": "Can I have a cup of tea?"
+   },
+   {
+    "speaker": "Man",
+    "text": "I've been looking for an office."
+   },
+   {
+    "speaker": "Woman",
+    "text": "What are you going to do next week?"
+   },
+   {
+    "speaker": "Man",
+    "text": "He must have left it at home."
+   },
+   {
+    "speaker": "Woman",
+    "text": "Turn it off and put it away."
+   },
+   {
+    "speaker": "Man",
+    "text": "There are a lot of old buildings in the area."
+   }
+  ]
+ },
+ "6.3": {
+  "title": "Word stress",
+  "sec": 38,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "1. hotel"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "2. market"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "3. photography"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "4. information"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "5. banana"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "6. engineer"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "7. develop"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "8. economic"
+   }
+  ]
+ },
+ "6.4": {
+  "title": "One text, two accents",
+  "sec": 27,
+  "lines": [
+   {
+    "speaker": "British speaker",
+    "text": "On Saturday I drove my car to the new shopping centre near the harbour. I bought a bottle of water, a tomato salad and a ticket for the last ferry. It was twenty to four when I got back."
+   },
+   {
+    "speaker": "American speaker",
+    "text": "On Saturday I drove my car to the new shopping center near the harbor. I bought a bottle of water, a tomato salad and a ticket for the last ferry. It was twenty to four when I got back."
+   }
+  ]
+ },
+ "7.1": {
+  "title": "Numbers and prices",
+  "sec": 60,
+  "lines": [
+   {
+    "speaker": "Woman",
+    "text": "1. The train leaves from platform thirteen."
+   },
+   {
+    "speaker": "Man",
+    "text": "2. About fifty people came to the meeting."
+   },
+   {
+    "speaker": "Woman",
+    "text": "3. The ticket costs eighteen dollars."
+   },
+   {
+    "speaker": "Man",
+    "text": "4. My room number is two hundred and seven."
+   },
+   {
+    "speaker": "Man",
+    "text": "5. The total price is six pounds seventy-five."
+   },
+   {
+    "speaker": "Man",
+    "text": "6. Call me on 0771 433 926."
+   },
+   {
+    "speaker": "Woman",
+    "text": "7. The town has a population of forty-two thousand."
+   },
+   {
+    "speaker": "Woman",
+    "text": "8. The course takes two and a half hours."
+   }
+  ]
+ },
+ "7.2": {
+  "title": "Joining a swimming club",
+  "sec": 62,
+  "lines": [
+   {
+    "speaker": "Officer",
+    "text": "Good morning, Oakfield Sports Centre. How can I help you?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "Hello. I'd like to join the swimming club, please."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Of course. Can I take your full name?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "Yes, it's Daniel Whitlow."
+   },
+   {
+    "speaker": "Officer",
+    "text": "How do you spell your surname?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "It's W-H-I-T-L-O-W."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Thank you. And your address?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "16 Marlow Road. That's M-A-R-L-O-W."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Did you say sixty?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "No, sixteen. One six."
+   },
+   {
+    "speaker": "Officer",
+    "text": "And the postcode?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "OF4 7TB."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Thanks. And a phone number?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "It's 0790 5561 238."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Great. The club meets on Tuesdays and Thursdays. Which day would you like?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "Tuesday was my first choice, but I've just started an evening class. So Thursday, please."
+   },
+   {
+    "speaker": "Officer",
+    "text": "No problem. The fee is twenty-four pounds a month."
+   }
+  ]
+ },
+ "7.3": {
+  "title": "A message from the clinic",
+  "sec": 33,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Hello. This is a message for Mrs Adams from Riverside Dental Clinic."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Your appointment on Friday the twelfth of March has been changed, because the dentist is away that day. Your new appointment is on Monday the fifteenth of March, at quarter past ten in the morning."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Please arrive ten minutes early to complete a form."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "The clinic has also moved. We are now at 42 Station Street, next to the post office."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "If you can't come, please call us before five o'clock on Thursday. Thank you."
+   }
+  ]
+ },
+ "7.4": {
+  "title": "Three short talks",
+  "sec": 52,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Speaker one."
+   },
+   {
+    "speaker": "Speaker 1",
+    "text": "When I was a child, I was afraid of water. I always stayed on the beach while the others played in the sea. Then last summer a friend took me to a quiet pool and stood beside me until I felt safe. Now I swim three mornings a week, and I've even joined a club."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Speaker two."
+   },
+   {
+    "speaker": "Speaker 2",
+    "text": "I bought this lamp from your shop two weeks ago, and it looked perfect. But after three days the light started to go on and off by itself. I changed the bulb, but it made no difference. I'd like my money back, please."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Speaker three."
+   },
+   {
+    "speaker": "Speaker 3",
+    "text": "First, wash the rice until the water is clear. Then add one and a half cups of water for each cup of rice. Bring it to the boil, cover the pan, and turn the heat down. Don't open the lid for twelve minutes."
+   }
+  ]
+ },
+ "8.1": {
+  "title": "Bike hire",
+  "sec": 85,
+  "lines": [
+   {
+    "speaker": "Assistant",
+    "text": "Coastline Bike Hire, good afternoon."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Hi. I'd like to rent two bikes for this weekend."
+   },
+   {
+    "speaker": "Assistant",
+    "text": "Sure. Let me take some details. What name is it?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Karen Boyd. That's B-O-Y-D."
+   },
+   {
+    "speaker": "Assistant",
+    "text": "Thank you. And when would you like to start?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Saturday morning. Are you open at eight?"
+   },
+   {
+    "speaker": "Assistant",
+    "text": "We open at half past eight on Saturdays, I'm afraid. Eight o'clock is weekdays only."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Half past eight is fine."
+   },
+   {
+    "speaker": "Assistant",
+    "text": "And how many days do you need them for?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "I was thinking of one day, but let's make it two."
+   },
+   {
+    "speaker": "Assistant",
+    "text": "Two days. And where are you staying?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "At the Harbour Hotel."
+   },
+   {
+    "speaker": "Assistant",
+    "text": "Lovely. Now, we have three types of bike. The city bike is twelve pounds a day. It has a basket, so it's good for shopping. Then there's the mountain bike, at eighteen pounds a day. That one comes with a helmet."
+   },
+   {
+    "speaker": "Customer",
+    "text": "And the electric bike?"
+   },
+   {
+    "speaker": "Assistant",
+    "text": "That's twenty-five pounds a day, and it comes with a charger."
+   },
+   {
+    "speaker": "Customer",
+    "text": "We want to ride up to the lighthouse. Is it steep?"
+   },
+   {
+    "speaker": "Assistant",
+    "text": "Quite steep, yes. Most people take the electric bike for that route."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Hmm. It's expensive, but OK. We'll take two of those."
+   },
+   {
+    "speaker": "Assistant",
+    "text": "Good. When you come, please bring your passport. We can't accept a student card."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Fine. Do I pay now?"
+   },
+   {
+    "speaker": "Assistant",
+    "text": "No, you pay when you collect the bikes, but by card only. We don't take cash."
+   }
+  ]
+ },
+ "8.2": {
+  "title": "Welcome to Fernhill Park",
+  "sec": 80,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Good morning, everyone, and welcome to Fernhill Park. Please look at your map while I explain where things are."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "You're now at the main gate, at the bottom of the map. Straight ahead of you is the main path, which runs north to the lake. The café is the first building on your left, just after the gate."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "If you continue along the main path, you'll come to a crossroads. Turn right there, and at the very end of that path you'll find the playground."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "If you don't turn, but go straight on past the crossroads, the plant shop is immediately on your left. It's a small wooden building."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "And finally, the bird tower. For that, you need to walk around the lake. The tower is on the far side, in the top right-hand corner of your map."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now, a few practical points. The park normally closes at six, but this week the evenings are light, so we're staying open until eight. From next month, we'll close at five."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Dogs are welcome on all the paths, if you keep them on a lead. But please don't take them near the lake, because birds are nesting there."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "At eleven o'clock there's a guided walk. There's no charge, but the group is small, so please write your name on the list at the gate. You don't need special shoes. Just wear something warm."
+   }
+  ]
+ },
+ "8.3": {
+  "title": "A project on food waste",
+  "sec": 97,
+  "lines": [
+   {
+    "speaker": "Tutor",
+    "text": "So, Mina and Leo, your project is about food waste in the student canteen. Which methods have you thought about?"
+   },
+   {
+    "speaker": "Mina",
+    "text": "Well, we started with a questionnaire. But people don't always tell the truth about how much food they throw away."
+   },
+   {
+    "speaker": "Leo",
+    "text": "Yes. We couldn't really trust the answers."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "That's a fair point. What about interviews?"
+   },
+   {
+    "speaker": "Leo",
+    "text": "I liked that idea at first. The problem is time. Each interview takes about twenty minutes, and we've only got three weeks."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "I see. And observation?"
+   },
+   {
+    "speaker": "Mina",
+    "text": "You mean sitting in the canteen and watching? That's simple to arrange. The manager has already said yes."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "Good. And weighing the waste itself?"
+   },
+   {
+    "speaker": "Leo",
+    "text": "That would give us the strongest evidence. We'd have real figures, not opinions."
+   },
+   {
+    "speaker": "Mina",
+    "text": "I agree. That should be the main part of the project."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "Right. Let's plan the stages, then. What comes first?"
+   },
+   {
+    "speaker": "Mina",
+    "text": "We need to get permission from the kitchen staff, because we'll be working in their space."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "Yes, do that this week. And then?"
+   },
+   {
+    "speaker": "Leo",
+    "text": "Then we put out separate bins, one for each type of food."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "I'd add a step before that. Do a short trial, just for one day. You'll soon see any problems."
+   },
+   {
+    "speaker": "Mina",
+    "text": "Good idea. So permission, then a trial, and then the bins."
+   },
+   {
+    "speaker": "Leo",
+    "text": "After that, we weigh everything each evening. I suggested two weeks, but Mina thinks one week is enough."
+   },
+   {
+    "speaker": "Mina",
+    "text": "It has to be. We need time at the end."
+   },
+   {
+    "speaker": "Tutor",
+    "text": "I think Mina's right. And before you draw any conclusions, compare your figures with last year's report. The library has a copy."
+   },
+   {
+    "speaker": "Leo",
+    "text": "OK. And the last step is to prepare our presentation."
+   }
+  ]
+ },
+ "8.4": {
+  "title": "Bamboo as a building material",
+  "sec": 79,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Good morning. Today we're looking at bamboo as a building material. Many people think of bamboo as a kind of tree. In fact, it's a grass, and that helps to explain why it grows so fast. Some species can grow almost a metre in a single day."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Builders value bamboo for three reasons. First, it's strong but very light, because the stem is hollow. That makes it cheap to transport. Second, it can be cut after three to five years, while many trees need several decades. And third, it bends without breaking. This is one reason why well-built bamboo houses often survive earthquakes."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "However, there are problems. The first is insects. Fresh bamboo contains a lot of sugar, and insects come to eat it. For this reason, the stems have to be treated before they're used."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "The second problem is water. If bamboo stays wet, it rots. So traditional builders place the posts on stones, to keep them off the ground. They also give the house a wide roof, which keeps rain away from the walls."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "So, what about the future? Today, bamboo can be cut into long strips, and the strips are joined with glue to make flat boards. These boards are used for floors and furniture. The main difficulty now is not strength. It's rules. In many countries, the building laws don't mention bamboo at all, so it's hard for architects to get approval."
+   }
+  ]
+ },
+ "9.1": {
+  "title": "At the café",
+  "sec": 28,
+  "lines": [
+   {
+    "speaker": "Waiter",
+    "text": "Hello. What would you like?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "A chicken sandwich, please."
+   },
+   {
+    "speaker": "Waiter",
+    "text": "I'm sorry, we have no chicken today. We have cheese or egg."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Egg, please."
+   },
+   {
+    "speaker": "Waiter",
+    "text": "And to drink?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "A small orange juice."
+   },
+   {
+    "speaker": "Waiter",
+    "text": "Is that to eat here or take away?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Take away, please. My bus leaves in ten minutes."
+   },
+   {
+    "speaker": "Waiter",
+    "text": "That's five pounds forty."
+   }
+  ]
+ },
+ "9.2": {
+  "title": "The school trip",
+  "sec": 31,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Good morning, everyone. Here's some information about Wednesday's trip to the Science Museum."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "The bus leaves at quarter to nine, not nine o'clock, as the letter says. Please meet outside the school library."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Bring a packed lunch, because the museum café is closed for repairs. You'll also need a notebook. You don't need any money, because the school has paid for the tickets."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "In the morning, we'll visit the space hall, and after lunch you'll make a small robot. We'll be back by half past four."
+   }
+  ]
+ },
+ "9.3": {
+  "title": "A change of job",
+  "sec": 54,
+  "lines": [
+   {
+    "speaker": "Tom",
+    "text": "Hi, Priya. How's the job at the travel agency?"
+   },
+   {
+    "speaker": "Priya",
+    "text": "Actually, I left last month."
+   },
+   {
+    "speaker": "Tom",
+    "text": "Really? Was the pay bad?"
+   },
+   {
+    "speaker": "Priya",
+    "text": "No, the pay was fine, and I liked my colleagues. But I was working every Saturday and Sunday, so I never saw my family."
+   },
+   {
+    "speaker": "Tom",
+    "text": "That's hard. So what are you doing now?"
+   },
+   {
+    "speaker": "Priya",
+    "text": "I'm working for a small website that sells handmade furniture. I answer the customers' emails."
+   },
+   {
+    "speaker": "Tom",
+    "text": "From home?"
+   },
+   {
+    "speaker": "Priya",
+    "text": "Three days a week, yes. On the other two I go to the office. I thought I'd prefer being at home all the time, but I enjoy the office days more. I learn a lot from the others."
+   },
+   {
+    "speaker": "Tom",
+    "text": "And are you still thinking of going back to university?"
+   },
+   {
+    "speaker": "Priya",
+    "text": "I've applied, but for an online course. It's in marketing. I wanted to do design, but that course was full."
+   },
+   {
+    "speaker": "Tom",
+    "text": "When does it start?"
+   },
+   {
+    "speaker": "Priya",
+    "text": "In September. Before that, I'm going to work on my writing. My manager has offered to help me."
+   }
+  ]
+ },
+ "9.4": {
+  "title": "Evening classes",
+  "sec": 106,
+  "lines": [
+   {
+    "speaker": "Angela",
+    "text": "Good afternoon, Millbrook Community Centre. Angela speaking."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Oh, hello. I saw your poster about evening classes, and I'd like some information about the photography course."
+   },
+   {
+    "speaker": "Angela",
+    "text": "Certainly. That course is very popular. It runs on Wednesday evenings."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Oh. The poster said Monday."
+   },
+   {
+    "speaker": "Angela",
+    "text": "Yes, we had to move it, because the teacher isn't available on Mondays. It's definitely Wednesday now."
+   },
+   {
+    "speaker": "Caller",
+    "text": "That's fine for me. What time does it start?"
+   },
+   {
+    "speaker": "Angela",
+    "text": "At quarter to seven, and it finishes at quarter past eight."
+   },
+   {
+    "speaker": "Caller",
+    "text": "And how long is the course?"
+   },
+   {
+    "speaker": "Angela",
+    "text": "It used to be eight weeks, but people asked for more time, so this term it's ten."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Good. And how much does it cost?"
+   },
+   {
+    "speaker": "Angela",
+    "text": "The full price is ninety-five pounds. But if you live in Millbrook, it's seventy-two."
+   },
+   {
+    "speaker": "Caller",
+    "text": "I've just moved here, so I suppose I pay the lower price."
+   },
+   {
+    "speaker": "Angela",
+    "text": "That's right. We'll need to see proof of your address, though. A driving licence isn't enough, I'm afraid. It has to be a recent bill."
+   },
+   {
+    "speaker": "Caller",
+    "text": "OK. Do I need my own camera?"
+   },
+   {
+    "speaker": "Angela",
+    "text": "No, we lend you a camera. But you do have to buy your own memory card."
+   },
+   {
+    "speaker": "Caller",
+    "text": "And where is the class? In the main hall?"
+   },
+   {
+    "speaker": "Angela",
+    "text": "Normally, yes. But the hall is being painted this term, so you'll be in the library, on the first floor."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Right. Is there anywhere to leave my car?"
+   },
+   {
+    "speaker": "Angela",
+    "text": "You can't park here after six, but there's a car park behind the supermarket. It's free in the evening."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Great. I'd like to book a place, please."
+   },
+   {
+    "speaker": "Angela",
+    "text": "Of course. What's your name?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "Martin Kessler. That's K-E-S-S-L-E-R."
+   },
+   {
+    "speaker": "Angela",
+    "text": "Thank you. And one last question. How did you hear about us? You mentioned a poster."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Well, I saw the poster today, but it was my neighbour who first told me about you."
+   },
+   {
+    "speaker": "Angela",
+    "text": "That's nice. I'll put your name on the list, and we'll see you on Wednesday."
+   }
+  ]
+ },
+ "9.5": {
+  "title": "Trees and city heat",
+  "sec": 121,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Good afternoon. In this lecture, I want to look at why cities are hotter than the countryside around them, and at what trees can do about it."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Let's begin with the causes. Materials such as concrete and asphalt are dark and heavy, and during the day they absorb heat from the sun. Grass and soil do this too, but far less. After sunset, the city releases this heat slowly, so the difference between city and countryside is usually greatest at night. Traffic adds to the problem, and so do air conditioners. They cool the inside of a building, but they push warm air into the street."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "So how do trees help? The most obvious answer is shade. A pavement under a tree can be much cooler than one in full sun. The second effect is less visible. Trees take up water through their roots and release it through their leaves. This process uses energy, and so the air around the tree becomes cooler. There's another benefit, too. After heavy rain, trees slow the water down, and that reduces the risk of flooding."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "But planting trees in a city isn't simple, and many young trees die within a few years. Why is that? One reason is the soil. Under a pavement, it's pressed so hard that the roots can't get enough air. Another reason is money. Cities often pay for the planting, but they forget to pay for the care. A young tree needs regular watering, particularly during its first few summers."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Choosing the right species matters as well. In the past, many cities planted just one kind of tree along every street, because it looked tidy. Then, when a disease arrived, whole streets lost their trees. Today, planners prefer a mixture."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Finally, there's the question of location. Suppose you have money for only a few trees. Where should they go? Parks are an easy choice, because there's plenty of space, but parks are usually cool already. It makes more sense to plant near schools, hospitals and bus stops, where people have to spend time in the heat."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Next week, we'll look at another solution, green roofs."
+   }
+  ]
+ },
+ "22.1": {
+  "title": "Ten answers",
+  "sec": 130,
+  "lines": [
+   {
+    "speaker": "Examiner",
+    "text": "How would your friends describe you?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Probably as someone reliable, because I'm the one they call when something goes wrong. They'd also say I talk too much!"
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What do you like about your hometown?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "What I like most is the pace of life. You can cross the whole town in fifteen minutes, and shopkeepers actually remember your name."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What do you usually do together with your family?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Meals are the main thing. We're all busy during the week, so Sunday lunch at my grandmother's is when we catch up."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Why did you choose your subject?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "It goes back to when my grandfather was ill. The nurses who looked after him were so patient that I started to imagine doing that job myself."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What do you like about your job?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I'm a sales assistant in a phone shop, and the best part is solving problems. Customers often arrive worried and leave smiling."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What do you do in your free time?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I'm really into badminton. A few of us rent a court on Saturday mornings, and although we're not very good, we take it quite seriously."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Can you cook?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "A little. I can make a decent fried rice, but anything with more than five ingredients makes me nervous."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "How often do you use your phone?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Far too often! It's my alarm clock, my map and my wallet, so I hardly ever put it down."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What part of the day do you like best?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Early morning, definitely. After praying, I have about half an hour before anyone else wakes up, and that's when I get my best ideas."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Where did you go on your last trip?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "We went to Yogyakarta last June. We got to Borobudur just after it opened, so we had it almost to ourselves for an hour."
+   }
+  ]
+ },
+ "23.1": {
+  "title": "A person who taught you",
+  "sec": 80,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "The person I've chosen is my uncle Hasan, who runs a small motorcycle garage behind his house. When I was about fifteen, he taught me how to repair a flat tyre, which sounds simple, but it took me weeks to learn."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "I used to spend my Saturdays there. He never gave long explanations. He would do the job once, slowly, and then hand me the tools and go back to his coffee. The first time, I put everything back together and it was still flat, and I wanted to give up. He just laughed and said, \"Good, now you know one way that doesn't work.\""
+   },
+   {
+    "speaker": "Narrator",
+    "text": "It's been useful in an obvious way, because I ride to work every day and there are nails all over that road. Last month I helped a woman who was stuck in the rain with two children, and it only took fifteen minutes. But I think the more important lesson was about patience. When something goes wrong now, I try to look at it calmly instead of asking someone else to fix it."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "So I'm grateful to him, not only for the skill but for letting me make mistakes."
+   }
+  ]
+ },
+ "23.2": {
+  "title": "A quiet place",
+  "sec": 93,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "The place I'd like to describe is a small public library in the old part of my town. It's right beside the river, in a building that used to be a post office, and I think most people walk past it without noticing it."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "I try to go once a week, usually on Thursday afternoons when I finish work early. I always look for the same table, in the corner next to the window. The fan above it makes a soft clicking noise, and you can hear the boats from time to time, but apart from that it's completely silent. Sometimes I read, although to be honest I often just sit there and plan my week in a notebook."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "There are two reasons why I like it so much. The first is that there's almost no phone signal inside. I used to find that annoying, but now it's the best thing about the place, because nobody can reach me for an hour. The second is the librarian. She's worked there for more than twenty years, and she sometimes leaves a book on my table that she thinks I'll enjoy. She's usually right."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "My house is full of people, so I don't get much time alone. That hour in the library gives me space to think, and I always walk home in a better mood than when I arrived."
+   }
+  ]
+ },
+ "23.3": {
+  "title": "A journey that went wrong",
+  "sec": 101,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "I'm going to tell you about a trip to my cousin's wedding in Semarang two years ago. I'd taken a night bus because it was cheap, and I was supposed to arrive at six in the morning, with plenty of time to change my clothes."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "At about midnight, there was a loud bang and the bus stopped in the middle of nowhere. The driver said it would take thirty minutes. Two hours later, we were still sitting at the side of the road. At first everyone was complaining, but then an old man opened a bag of boiled peanuts and started passing them round. After that, the mood changed completely. People shared their food, and someone played songs on a guitar."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "By four o'clock it was clear that the bus wasn't going anywhere. So three of us stopped a vegetable truck and asked the driver for a lift. I spent the last part of the journey sitting between two sacks of cabbages. I got to the wedding ten minutes before it started, in a dirty shirt, and in all the family photos I'm standing at the back."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "At the time I was exhausted and quite stressed. Looking back, though, it's one of my favourite memories. My cousin still introduces me as the man who came with the cabbages. It also taught me not to plan everything so tightly, because sometimes the part that goes wrong is the part you remember."
+   }
+  ]
+ },
+ "23.4": {
+  "title": "A skill for the future",
+  "sec": 90,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Something I'd really like to learn is sign language. I've been thinking about it since last year, when a new family moved in next door. Their son, who's about eight, is deaf, and he's always waving at me over the fence."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "I'd probably begin with videos online, just to learn the alphabet and some everyday words. But I don't think that would be enough, because it's a real language and you need someone to answer you. There's a community group in my city that runs classes on Sunday mornings, so I'm hoping to join it once my exams are over."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "I expect it'll be quite hard. People imagine it's only about hands, but the face and the body carry meaning as well, and I'm rather shy, so making big expressions in front of strangers would feel strange at first. Remembering everything would be another challenge. On the other hand, I'd have a neighbour to practise with, and he'd certainly tell me when I got it wrong!"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "As for why, the main reason is simply that I'd like to have a proper conversation with him. At the moment we just smile, and it feels as if there's a wall between us. It could also be useful for my work, because I'm training to be a pharmacist, and explaining medicine clearly really matters. But even if I never used it at work, I think it would be worth the effort."
+   }
+  ]
+ },
+ "23.5": {
+  "title": "Good news",
+  "sec": 85,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "The best news I've had recently was about my younger sister, who got a full scholarship to study marine biology."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "I was at the market when she called me. It was so noisy that I couldn't understand her at first. I thought something bad had happened, because she was crying. She had to repeat it three times, and when I finally understood, I shouted so loudly that the fish seller gave me a discount to celebrate with us."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "The first person I told was my mother. She was in the kitchen, and she just sat down and didn't say anything for a minute. Then she started phoning every relative we have. By the evening, there were about twenty people in our house."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "It was wonderful news for two reasons. My sister had already failed once, the year before, and she'd been thinking of giving up. She studied every night after work, so she really deserved it. The other reason is money. My parents couldn't have paid for four years at university, and they'd been worrying about how to tell her. So it changed things for the whole family, not only for her. I still smile whenever I walk past that fish stall."
+   }
+  ]
+ },
+ "24.1": {
+  "title": "Six answers",
+  "sec": 112,
+  "lines": [
+   {
+    "speaker": "Examiner",
+    "text": "Why do people remember some teachers all their lives?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I think we remember how teachers made us feel rather than what they taught. If someone believed in you when you were failing, that stays with you, even after you've forgotten every formula."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "How has the way children play changed compared with the past?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "It's become much more indoor. My generation played in the street until dark, whereas children now tend to play online, often with people they've never met. They're probably safer from traffic, but they move far less."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Why do so many young people move to big cities?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Work is the main reason, but I don't think it's the only one. Cities also offer universities, concerts and a bit of freedom, and when your friends have already left, staying behind feels like failing."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What are the advantages and disadvantages of shopping online?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "It's convenient, especially for people who live far from a shop, and you can compare prices in seconds. The downside is that you can't touch anything, so clothes in particular often end up being returned."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Do you think people will work fewer hours in the future?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "It's possible, but I'm not completely convinced. Machines have been saving us time for a hundred years, and yet most people still seem to be busy. I suspect we'll just fill the extra hours with new kinds of work."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Should schools teach practical skills such as cooking?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Definitely. A lot of students leave home at eighteen without being able to boil an egg, and then they live on instant noodles. An hour a week wouldn't take much away from maths or science."
+   }
+  ]
+ },
+ "25.1": {
+  "title": "A complete interview",
+  "sec": 287,
+  "lines": [
+   {
+    "speaker": "Examiner",
+    "text": "Do you work or are you a student?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I'm a student. I'm in my final year of civil engineering."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What do you enjoy most about it?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "The site visits, definitely. It's exciting to see a real bridge after months of drawings."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Let's talk about your neighbourhood. How long have you lived there?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "For about eight years. We moved there when I started secondary school."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "What do you like doing there?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I often go running by the canal in the evening, when it's cooler."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Is it a good place for children?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Mostly, yes. There's a playground and a good primary school, although the main road is rather dangerous."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Let's talk about music. When do you usually listen to music?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "On my way to campus, usually. It makes the bus ride feel shorter."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Has your taste in music changed?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Quite a lot. I used to listen to loud rock, but these days I prefer something calmer."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Would you like to learn a musical instrument?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I'd love to play the piano, but my flat's too small, so perhaps a keyboard with headphones."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. I'd like you to describe a time when you helped someone."
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I'd like to talk about an elderly neighbour of mine, Mr Darto, who I helped during the floods last year."
+   },
+   {
+    "speaker": "Candidate",
+    "text": "He lives alone two houses away, and he can't walk very well. One night it had been raining for hours, and at about two in the morning I noticed that the water in the street was rising. Most people were busy moving their own furniture. Then I remembered him."
+   },
+   {
+    "speaker": "Candidate",
+    "text": "When I knocked on his door, he was sitting on his bed with his feet in the water, holding a box of photographs. He wasn't shouting for help. He just said he hadn't wanted to disturb anyone. My brother and I put him on a plastic chair and carried him to our house, which is on slightly higher ground, and my mother made him some tea. Then we went back for his medicine and his cat, and the cat was much harder to carry than he was!"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "He stayed with us for three days. As for how I felt, I was glad, of course, but also a little ashamed. I'd passed his house every day for years and only ever said good morning. Since then, I've called in every weekend, usually with some food from my mother. I went there to help him, but I think I've gained a friend as well."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Do you often help this person?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Yes, most weekends. He doesn't really need help now. We mainly play chess."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "We've been talking about helping someone. Now I'd like to ask you some more general questions."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Why do some people enjoy helping others?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I think it gives people a sense of purpose. When you help someone, you see the result immediately, which doesn't happen in many jobs. Some people may also do it because they were helped themselves when they needed it."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Are people in cities less helpful than people in villages?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "It may look that way, but I'm not sure it's true. In a village, everyone knows you, so you're expected to help. In a city, people are often willing, but they don't know who needs what. During the floods in my area, strangers helped each other all night."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Should schools ask students to do volunteer work?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "I'd support it, provided that students can choose what they do. If it's forced, they'll only do it for the certificate. But an hour a week in a library or a care home could teach them things that a textbook can't."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Is it better to give money or time to a charity?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "It depends on the charity. After an earthquake, money is probably more useful, because experts can buy exactly what's needed. For something like teaching children to read, though, time is worth far more."
+   },
+   {
+    "speaker": "Examiner",
+    "text": "Do you think technology will make people more helpful or less helpful?"
+   },
+   {
+    "speaker": "Candidate",
+    "text": "Both, I suspect. It's already easier to raise money online or to find volunteers quickly. The risk is that people press a button and feel that they've done enough. So it'll depend on whether it leads to real action."
+   }
+  ]
+ },
+ "29.1": {
+  "title": "Three short conversations",
+  "sec": 60,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Conversation one."
+   },
+   {
+    "speaker": "Man",
+    "text": "Excuse me. Where can I buy a stamp?"
+   },
+   {
+    "speaker": "Woman",
+    "text": "At the post office. It's opposite the bank."
+   },
+   {
+    "speaker": "Man",
+    "text": "Is it open now?"
+   },
+   {
+    "speaker": "Woman",
+    "text": "Yes, but it closes at half past four."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Conversation two."
+   },
+   {
+    "speaker": "Woman",
+    "text": "Hi, Ben. Are we still meeting on Tuesday?"
+   },
+   {
+    "speaker": "Man",
+    "text": "I'm sorry, I can't. I have a dentist appointment. Is Wednesday OK?"
+   },
+   {
+    "speaker": "Woman",
+    "text": "Yes, that's fine. Shall we go to the cinema?"
+   },
+   {
+    "speaker": "Man",
+    "text": "I'd prefer a walk in the park. The weather is going to be nice."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Conversation three."
+   },
+   {
+    "speaker": "Man",
+    "text": "How much are these gloves?"
+   },
+   {
+    "speaker": "Woman",
+    "text": "They're fifteen pounds, but today they're half price. So that's seven pounds fifty."
+   },
+   {
+    "speaker": "Man",
+    "text": "Great. Do you have them in brown?"
+   },
+   {
+    "speaker": "Woman",
+    "text": "No, only black or grey."
+   },
+   {
+    "speaker": "Man",
+    "text": "I'll take the grey ones, please."
+   }
+  ]
+ },
+ "30.1": {
+  "title": "A lost bag",
+  "sec": 95,
+  "lines": [
+   {
+    "speaker": "Officer",
+    "text": "Lost property, Northgate Station. Can I help you?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "I hope so. I left a bag on a train this morning."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Oh dear. Let me fill in a form. Which train was it?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "The one that arrived here at nine fifteen. It was supposed to get in at eight fifty, but it was late."
+   },
+   {
+    "speaker": "Officer",
+    "text": "And where did you get on?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "At Selby. That's S-E-L-B-Y."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Can you describe the bag?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "It's a small backpack. It's dark green, with a yellow zip."
+   },
+   {
+    "speaker": "Officer",
+    "text": "And what was in it?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "Well, luckily my laptop was in my other bag. But there was an umbrella, a library book and my glasses. The glasses are the thing I really need."
+   },
+   {
+    "speaker": "Officer",
+    "text": "I understand. Do you remember where you were sitting?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "In the second carriage, I think. No, sorry, the third. The second one was full, so I walked through."
+   },
+   {
+    "speaker": "Officer",
+    "text": "By the window?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "Yes, and I put the bag under the seat. That's why I forgot it. I normally use the shelf."
+   },
+   {
+    "speaker": "Officer",
+    "text": "OK. Your name, please?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "Adam Pierce. P-I-E-R-C-E."
+   },
+   {
+    "speaker": "Officer",
+    "text": "And a phone number?"
+   },
+   {
+    "speaker": "Passenger",
+    "text": "You can call me on 0745 228 610."
+   },
+   {
+    "speaker": "Officer",
+    "text": "Thank you. Now, if we find it, we'll keep it for twenty-eight days. After that, it goes to a charity."
+   },
+   {
+    "speaker": "Passenger",
+    "text": "And is there anything to pay?"
+   },
+   {
+    "speaker": "Officer",
+    "text": "There's a fee of four pounds when you collect it. Please bring some identification as well."
+   },
+   {
+    "speaker": "Passenger",
+    "text": "No problem. When will I hear from you?"
+   },
+   {
+    "speaker": "Officer",
+    "text": "The trains are cleaned every evening, so we normally know by the next morning. I'll call you tomorrow before noon."
+   }
+  ]
+ },
+ "30.2": {
+  "title": "Why we yawn",
+  "sec": 94,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Today I'd like to talk about something that everyone in this room has probably done already this morning: yawning. It's one of the most common human actions, and yet scientists still don't agree on why we do it."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "For a long time, people believed that we yawn to get more oxygen. It sounds sensible. But when researchers gave people air with extra oxygen, they yawned just as often as before. So that idea is no longer popular."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "A more recent suggestion is that yawning cools the brain. When you open your mouth wide, you breathe in cool air, and blood flow to the head increases. Some experiments support this. In one, people who held a cold pack against the forehead yawned much less than those who held a warm one."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Then there's the social side. As you know, yawning is catching. If you see somebody yawn, or even read about it, you may do the same. Babies yawn before they're born, but they don't seem to catch yawns from other people. That ability appears later, usually at around four years of age."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Why should yawning spread through a group? One idea is that it once helped groups to stay alert together. If one animal is tired, a yawn may be a signal to the others that they need to watch more carefully."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "So, what can we say with confidence? Only that yawning often happens when we move from one state to another, for example from sleep to waking. Boredom is a cause, too, but I hope that isn't the reason I can see three of you yawning at the back."
+   }
+  ]
+ },
+ "31.1": {
+  "title": "Mock test, Part 1",
+  "sec": 316,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part one. You will hear a man phoning a company about moving house. First, you have some time to look at questions one to five."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions one to five."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Good morning, Swift Removals. How can I help you?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Hello. I'm moving house next month, and I'd like to know how much you charge."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Of course. I'll need a few details, and then I can give you a price. Can I start with your name?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Yes, it's Peter Halden."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Is that H-O-L-D-E-N?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "No, it's with an A. H-A-L-D-E-N."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Thank you, Mr Halden. And when are you planning to move?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Well, my contract ends on the thirtieth of June, so I was hoping for the sixteenth. It's a Saturday."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Let me have a look. I'm sorry, the sixteenth is fully booked. June is our busiest month. I could offer you the following Saturday, the twenty-third."
+   },
+   {
+    "speaker": "Customer",
+    "text": "The twenty-third. Yes, that still gives me a week to clean the place. Let's do that."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Lovely. And what's the address you're moving from?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "It's 48 Orchard Lane."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Forty-eight. Is that a house?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "No, it's a flat. We're on the third floor, I'm afraid."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Is there a lift?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "There is, but it's tiny. I don't think you'd get any furniture in it. You'd have to use the stairs."
+   },
+   {
+    "speaker": "Agent",
+    "text": "That's all right, we're used to that. I'll just make a note. And where are you moving to?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "To Linford. The address is 7 Chapel Street."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Could you spell that for me?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Chapel? It's C-H-A-P-E-L."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Great. I know that road. It's a bit narrow, but we've been there before."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions six to ten."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions six to ten."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Now, let's talk about what you're taking with you. Do you have any large items?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Yes, there's a sofa and a big wardrobe. We had a dining table too, but we've just sold it. Oh, and there's my daughter's piano."
+   },
+   {
+    "speaker": "Agent",
+    "text": "A piano. That's important, because we'll need to send an extra person for that. Anything else that's heavy?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "No, the rest is just boxes. Books and clothes, mostly."
+   },
+   {
+    "speaker": "Agent",
+    "text": "OK. We have three sizes of van. For a one-bedroom flat, people usually take the small one. How many bedrooms do you have?"
+   },
+   {
+    "speaker": "Customer",
+    "text": "Two."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Then I'd recommend the medium van. The large one would be a waste of money, unless you've got a garage full of things."
+   },
+   {
+    "speaker": "Customer",
+    "text": "No, we haven't. Medium sounds right."
+   },
+   {
+    "speaker": "Agent",
+    "text": "And would you like us to do the packing for you? It's an extra service."
+   },
+   {
+    "speaker": "Customer",
+    "text": "How much is that?"
+   },
+   {
+    "speaker": "Agent",
+    "text": "A hundred and twenty pounds."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Hmm. No, thanks, we'll do it ourselves. But can we get boxes from you?"
+   },
+   {
+    "speaker": "Agent",
+    "text": "Yes, they're free if you book with us. Most families need about forty for a whole house, but for your flat I'd say twenty-five would be enough."
+   },
+   {
+    "speaker": "Customer",
+    "text": "All right, I'll take twenty-five, please."
+   },
+   {
+    "speaker": "Agent",
+    "text": "We'll bring them to you two weeks before the move. Now, let me work out the price. The van and two people would be two hundred and ninety. With the extra person for the piano, that comes to three hundred and forty pounds."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Three hundred and forty. Does that include insurance?"
+   },
+   {
+    "speaker": "Agent",
+    "text": "It does, yes. There's just one thing that we ask you to arrange yourself. Our van has to stop outside your building for about three hours, so could you organise the parking? You can usually get a permit from the city council."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Parking. Yes, I'll contact them today."
+   },
+   {
+    "speaker": "Agent",
+    "text": "Perfect. I'll send you an email with all the details."
+   },
+   {
+    "speaker": "Customer",
+    "text": "Thanks very much for your help."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part one. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.2": {
+  "title": "Mock test, Part 2",
+  "sec": 353,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part two. You will hear the manager of a wildlife rescue centre talking to new volunteers. First, you have some time to look at questions eleven to fifteen."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions eleven to fifteen."
+   },
+   {
+    "speaker": "Manager",
+    "text": "Good evening, everybody, and thank you for coming. My name's Ruth Calloway, and I manage the Thornbury Wildlife Rescue Centre. I'll tell you a little about who we are, and then I'll explain the jobs that we need help with."
+   },
+   {
+    "speaker": "Manager",
+    "text": "The centre is older than most people think. It was started by a retired vet, who looked after injured birds in her garden. When she died, a group of local farmers bought this land and gave it to the town, and that's how we came to be here. These days we get a small grant from the council, but most of our money comes from people like you, through donations. We don't charge visitors, although people often ask us why not."
+   },
+   {
+    "speaker": "Manager",
+    "text": "Now, which animals do we see? You might expect foxes or owls, and we do get those. But last year, more than half of our patients were hedgehogs. The main reason isn't traffic, as you may have read. It's garden tools. People cut long grass without checking it first."
+   },
+   {
+    "speaker": "Manager",
+    "text": "I should say something about contact with the animals. I know that many of you love animals, and you'd like to hold them. I'm afraid that isn't part of the work. These are wild creatures, and our aim is to send them back to the wild. The more they get used to people, the smaller their chances are. So please don't talk to them or give them names."
+   },
+   {
+    "speaker": "Manager",
+    "text": "What do we expect from you? You don't need any experience, because we'll train you. We don't mind how old you are, as long as you're over sixteen. What we do ask is that you come at the same time each week. If someone doesn't turn up, an animal may not be fed."
+   },
+   {
+    "speaker": "Manager",
+    "text": "The training takes place on two Sundays. The first is here at the centre. For the second, you'll go to an animal hospital in the city. Please wear old clothes for the first one. We'll give you gloves and boots, but you should bring your own lunch, as there's no shop nearby."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Before you hear the rest of the talk, you have some time to look at questions sixteen to twenty."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions sixteen to twenty."
+   },
+   {
+    "speaker": "Manager",
+    "text": "Right. Let me describe the areas where we need volunteers, and what you'd be doing in each one."
+   },
+   {
+    "speaker": "Manager",
+    "text": "First, reception. This is where members of the public arrive with an animal in a box. The nurse deals with the animal. Your job is to talk to the person who brought it, and write down exactly where and when it was found. That's vital, because we need to return the animal to the same place."
+   },
+   {
+    "speaker": "Manager",
+    "text": "Then there's the kitchen. We have a cook, believe it or not, and he prepares all the meals. What he needs is someone to weigh the food for each animal. If a small bird gets too much, it can be as dangerous as too little."
+   },
+   {
+    "speaker": "Manager",
+    "text": "The bird house is next. At the moment, the birds are being fed by our staff, but we'd like volunteers to watch them, from behind a screen, and make notes about how well they're flying. That helps us to decide when they're ready to leave."
+   },
+   {
+    "speaker": "Manager",
+    "text": "Outside, we have the garden. It used to be just grass, but we're planting bushes there, so that hedgehogs have somewhere to hide. If you like being outdoors, please help us with that. You'll need to be fairly fit, because there's a lot of digging."
+   },
+   {
+    "speaker": "Manager",
+    "text": "And finally, the office. We already have someone who answers the phone. But we've got a website that hasn't been changed since last spring. If you enjoy taking photographs and writing short news stories, we'd love you to bring it up to date."
+   },
+   {
+    "speaker": "Manager",
+    "text": "OK, are there any questions so far?"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part two. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.3": {
+  "title": "Mock test, Part 3",
+  "sec": 351,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part three. You will hear two students, Hana and Josh, talking to their tutor about a project on the design of playgrounds. First, you have some time to look at questions twenty-one to twenty-five."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions twenty-one to twenty-five."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "Come in, both of you. So, how's the playground project going?"
+   },
+   {
+    "speaker": "Hana",
+    "text": "Quite well, I think. We've visited four playgrounds and done most of the reading."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "Good. What made you choose this topic? Josh, you were interested in sports centres at first, weren't you?"
+   },
+   {
+    "speaker": "Josh",
+    "text": "Yes, but there's already so much written about them. Then my sister asked me to take her kids to the park, and I noticed that they spent the whole time playing with some old branches. They completely ignored the expensive equipment. I thought, somebody should look into that."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "That's a great way to start. And what have you found in the literature?"
+   },
+   {
+    "speaker": "Hana",
+    "text": "Well, we expected most of the articles to be about accidents. There are a few of those. But what surprised us was how rarely anyone asks the children. The researchers interview parents and teachers, and that's all."
+   },
+   {
+    "speaker": "Josh",
+    "text": "Right. So we want to do that in our project."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "That would be original. You'll need permission from the parents, of course. How are you going to collect the children's opinions? A questionnaire won't work with five-year-olds."
+   },
+   {
+    "speaker": "Hana",
+    "text": "No. We thought about asking them to draw their perfect playground. But a drawing's hard to interpret."
+   },
+   {
+    "speaker": "Josh",
+    "text": "So we're going to give them a camera each and let them photograph the places they like. Then we'll ask them about the pictures."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "I like that. It's simple, and it gives them control. Now, I read your first draft. The introduction is clear, and I enjoyed the section on history. But I have to say, the part about safety worried me."
+   },
+   {
+    "speaker": "Hana",
+    "text": "Is it too long?"
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "It's not the length. You say several times that modern playgrounds are too safe. That may be true, but you don't give any evidence. You just repeat the claim."
+   },
+   {
+    "speaker": "Josh",
+    "text": "That's fair. We've got some figures. We just forgot to put them in."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "Then do that first. And what about the deadline? Are you worried?"
+   },
+   {
+    "speaker": "Hana",
+    "text": "A little. The writing will be fine, but the school we want to work with is closed next week for the holidays."
+   },
+   {
+    "speaker": "Josh",
+    "text": "So we can't start until the twelfth. If we want to finish on time, we'll have to visit a smaller number of children. We said thirty, but fifteen is more realistic."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "I think that's sensible. Fifteen good interviews are better than thirty quick ones."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Before you hear the rest of the discussion, you have some time to look at questions twenty-six to thirty."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions twenty-six to thirty."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "Let's talk about the four playgrounds, and the features you noticed. What about the swings?"
+   },
+   {
+    "speaker": "Hana",
+    "text": "Every playground had them, and there was always a queue. Children of all ages seem to like them. The trouble is the space. You need a big empty area around them, so there's no room for much else."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "And climbing frames?"
+   },
+   {
+    "speaker": "Josh",
+    "text": "Those were interesting. The metal ones were empty most of the time. We were there in July, and they were simply too hot to touch."
+   },
+   {
+    "speaker": "Hana",
+    "text": "One boy tried it, and he jumped straight off again."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "That's a useful detail. What about sand?"
+   },
+   {
+    "speaker": "Hana",
+    "text": "The children loved it. But only one of the four playgrounds had a sandpit. The city takes them away, because somebody has to clean them every day, and that costs a lot."
+   },
+   {
+    "speaker": "Josh",
+    "text": "Then there were the tunnels. I thought they'd be boring, but we saw children using them in ten different ways. It was a shop, then a submarine, then a prison."
+   },
+   {
+    "speaker": "Hana",
+    "text": "Yes, they had to use their imagination, because a tunnel isn't really anything."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "Good point. And did any of them have water?"
+   },
+   {
+    "speaker": "Josh",
+    "text": "Yes, the new one by the river has a little stream with a pump. And what I noticed there was that children who didn't know each other started to work together. One was pumping, and the others were building a wall."
+   },
+   {
+    "speaker": "Hana",
+    "text": "You don't see that on a swing."
+   },
+   {
+    "speaker": "Dr Lowe",
+    "text": "No, you don't. Well, it sounds as if you've got plenty of material. Send me the next draft by the end of the month."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part three. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.4": {
+  "title": "Mock test, Part 4",
+  "sec": 327,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part four. You will hear part of a lecture about the history of salt. First, you have some time to look at questions thirty-one to forty."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions thirty-one to forty."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Good afternoon. In this series we've been looking at ordinary materials that changed history. Last week it was glass. Today I want to talk about something that you probably have on your kitchen table, and that you've probably never thought about: salt."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Why was salt so important in the past? It wasn't mainly a question of taste. Before there were refrigerators, salt was the best way to stop food from going bad. It draws the water out of meat and fish, and without water, bacteria can't grow. This meant that food could be kept through the winter. It also meant that people could travel further. Sailors, for example, could stay at sea for months, because they carried barrels of salted fish."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "So how did people get it? There were two main methods. In warm countries near the coast, they let sea water into shallow pools, and then waited for the sun to do the work. This was cheap, but it depended on the weather. A wet summer could destroy a whole year's production. In colder places, people boiled salty water over a fire. That was more reliable, but it needed enormous amounts of wood, and some regions lost whole forests as a result."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "In other places, salt was dug out of the ground. One of the most famous mines is at Wieliczka, in the south of Poland."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "It was worked for around seven hundred years. Horses were taken underground to turn the machines that lifted the salt, and some of them spent years down there. The miners also carved statues out of the rock, and they even made a large chapel, where the lamps are made of salt crystals. Today, it's visited by over a million tourists a year."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Now, anything that everybody needs is attractive to governments, because it can be taxed. The best-known example is France. For centuries, the French kings collected a tax on salt, and what made people so angry was that it wasn't equal. In some regions the price was many times higher than in others. Not surprisingly, this led to smuggling. People carried salt secretly from the cheap regions to the expensive ones, and some of them even trained dogs to do it. The tax was one of the complaints that led to the revolution."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Another example comes from India. In the nineteen thirties, the British government controlled the production of salt, and Indians weren't allowed to make their own. In nineteen thirty, Mahatma Gandhi walked nearly four hundred kilometres to the coast, and there he picked up a small piece of natural salt from the beach. It was a simple act, but it broke the law, and it was reported in newspapers around the world."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Let me turn to health. In the early twentieth century, doctors in Switzerland were worried about a disease that makes the neck swell. It's caused by a lack of iodine, and it was very common in the mountains, far from the sea. In the nineteen twenties, they began to add small amounts of iodine to salt. It was a clever idea, because everyone eats salt, whether they're rich or poor. Within a few years, the disease had almost disappeared among children."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "And what about today? You may be surprised to hear that only a small part of the salt we produce is eaten. A large amount goes to the chemical industry, where it's used in making things like plastic, paper and soap. And in cold countries, huge quantities are spread on roads, because salt melts ice. This saves lives, but it has a cost. The salt washes into rivers, and it harms the fish. So engineers are now looking for alternatives, and some cities have even tried using the juice left over from making sugar."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Next week, we'll move on to another everyday material, and that's rubber."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part four. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.5": {
+  "title": "Mock test 2, Part 1",
+  "sec": 279,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part one. You will hear a woman phoning about renting a holiday cottage. First, you have some time to look at questions one to five."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions one to five."
+   },
+   {
+    "speaker": "Owner",
+    "text": "Bramble Farm Holidays, good morning."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Good morning. I saw your website, and I'd like to rent one of your cottages this summer. I was interested in Oak Cottage."
+   },
+   {
+    "speaker": "Owner",
+    "text": "Ah, Oak Cottage is very popular. When were you thinking of?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "The middle of August."
+   },
+   {
+    "speaker": "Owner",
+    "text": "Then I'm afraid it's taken. But Willow Cottage is free, and it's very similar. It's a little further from the road, so it's quieter."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Willow. That sounds nice. Does it have a garden?"
+   },
+   {
+    "speaker": "Owner",
+    "text": "Yes, a small one, with a table and chairs. How many of you will there be?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "Well, there are four in our family, but my mother's just decided to come too. So five altogether."
+   },
+   {
+    "speaker": "Owner",
+    "text": "That's no problem. It sleeps six. And which day would you like to arrive?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "My husband finishes work on the thirteenth, so we'd like to come the day after that."
+   },
+   {
+    "speaker": "Owner",
+    "text": "The fourteenth of August. And how long would you like to stay?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "We wanted a whole week, but we have to be back for a birthday party. So let's say six nights."
+   },
+   {
+    "speaker": "Owner",
+    "text": "Six nights. Let me see. The price is eighty pounds a night, so that's four hundred and eighty pounds for the stay."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Four hundred and eighty. That's fine."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions six to ten."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions six to ten."
+   },
+   {
+    "speaker": "Owner",
+    "text": "To keep the cottage for you, I'd need a deposit. We usually ask for a hundred and twenty pounds, but for less than a week it's ninety."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Ninety pounds. I can pay that by card now."
+   },
+   {
+    "speaker": "Owner",
+    "text": "Lovely. What name shall I put?"
+   },
+   {
+    "speaker": "Caller",
+    "text": "It's Helen Brandt. That's B-R-A-N-D-T."
+   },
+   {
+    "speaker": "Owner",
+    "text": "With a D and a T. Got it."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Oh, and I forgot to ask. We have a small dog. Is that all right?"
+   },
+   {
+    "speaker": "Owner",
+    "text": "Dogs are welcome, as long as they stay in the kitchen. There's a stone floor there, so it's easy to clean. We don't allow them in the bedrooms or the living room."
+   },
+   {
+    "speaker": "Caller",
+    "text": "That's fair. She sleeps in our kitchen at home. Is there anything we should bring?"
+   },
+   {
+    "speaker": "Owner",
+    "text": "The beds are made up for you, so you don't need any sheets. But please bring your own towels. We stopped providing those last year."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Towels. OK. And is there a shop nearby?"
+   },
+   {
+    "speaker": "Owner",
+    "text": "There's one in the village, about ten minutes on foot. It's small, but it has fresh bread every morning. For anything else, you'd have to go to the supermarket in town."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Good. And will somebody be there when we arrive? We might be quite late."
+   },
+   {
+    "speaker": "Owner",
+    "text": "You don't need to worry about that. We leave the key in a little metal box next to the gate. It used to be under a flowerpot by the front door, but people kept losing it! I'll send you the number that opens the box."
+   },
+   {
+    "speaker": "Caller",
+    "text": "Perfect. Thank you very much."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part one. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.6": {
+  "title": "Mock test 2, Part 2",
+  "sec": 324,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part two. You will hear a man on local radio talking about a food festival. First, you have some time to look at questions eleven to fifteen."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions eleven to fifteen."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "Hello, everyone. I'm Colin Marsh, and I'm here to tell you about the Harlow Bay Food Festival, which begins this Friday."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "A lot of visitors think that the festival was invented by the council to bring in tourists. In fact, it's much older than that. It started more than sixty years ago as a party for the fishermen, when they came home at the end of the season. Everybody brought a dish, and they ate together on the beach. The schools joined in later."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "So, what's different this year? We thought about moving it to July, when the weather's better, but most people wanted to keep it in September. And entry is free, as it always has been. What has changed is the length. We've always had two days, but this time there'll be three, because we simply had too many things to fit in."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "Now, how to get here. Please don't try to drive into the centre, because the main car park will be full of tents. The railway line is being repaired this weekend, so there won't be any trains. You can cycle, of course, if you live close by. But for most of you, the best idea is to leave the car at the sports ground, just outside town, and take one of our buses. They run every ten minutes."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "We're also trying to be a bit greener. Last year we filled two hundred bags with rubbish, and most of that was paper cups. So this time we're asking everyone to bring a cup from home. You don't need a plate or a fork. All the food stalls will be using ones that can be washed."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "And finally, where does the money go? Every stall gives us ten per cent of what it earns. In the past, that's helped the hospital, and two years ago it paid for a new lifeboat. This year, it's going to the primary school, which needs a new roof for its library."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Before you hear the rest of the talk, you have some time to look at questions sixteen to twenty."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions sixteen to twenty."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "Let me tell you about some of the events."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "On Friday evening, there's the opening dinner. Three local chefs are cooking together, and it's always wonderful. There are only eighty seats, though, and we can't sell any at the door. So if you'd like to come, please get your ticket from our website before Thursday."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "On Saturday morning, we have the bread workshop. You'll find it in the church hall, as usual. I'm sorry to disappoint the grown-ups, but this one's only for people under twelve. Parents can have a coffee next door while they wait."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "Then there's the fish market. If you've been before, you'll remember it beside the old harbour wall. Well, the wall isn't safe at the moment, so don't look for it there. This year, you'll find it in the square in front of the library."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "From midday on Saturday, the street kitchen will be open. Fifteen stalls, with food from fifteen different countries. And while you're eating, you can listen to four bands from the area. They'll be playing until ten at night."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "And on Sunday afternoon, it's the cake competition. For the last twenty years, the winner has been chosen by our good friend Mrs Oakley."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "She's decided that she's eaten enough cake, so this time the decision will be made by a baker from the television. I'm not allowed to tell you her name, but I think you'll recognise her."
+   },
+   {
+    "speaker": "Organiser",
+    "text": "So, please come along, and bring your appetite!"
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part two. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.7": {
+  "title": "Mock test 2, Part 3",
+  "sec": 323,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part three. You will hear two psychology students, Ella and Marcus, talking to their tutor about an experiment. First, you have some time to look at questions twenty-one to twenty-five."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions twenty-one to twenty-five."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "Hello, both of you. So, you're comparing notes that are written by hand with notes that are typed on a laptop. How did you come up with that?"
+   },
+   {
+    "speaker": "Ella",
+    "text": "Well, there have been several articles about it, of course. But the truth is, we had an argument."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "We did. I type everything, and Ella says that I never remember a word of it. So we decided to find out who was right."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "That's an honest answer. And you've already done a first trial, I believe."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "Yes, with twenty students. We played them a short talk. Half of them typed their notes, and half used a pen."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "And what did you find?"
+   },
+   {
+    "speaker": "Ella",
+    "text": "The people with laptops wrote much more. Nearly twice as many words. But when we tested them, there was hardly any difference between the two groups."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "Most of them got nine or ten out of ten."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "Ah. And what does that tell you?"
+   },
+   {
+    "speaker": "Marcus",
+    "text": "At first we thought that the groups were too small. But that isn't the real problem. The questions weren't difficult enough. If everybody gets full marks, you can't see any difference."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "Exactly. I'm glad you noticed that. Was there anything that you didn't expect?"
+   },
+   {
+    "speaker": "Ella",
+    "text": "Yes. We asked people what they usually do with their notes after a lecture. I thought they'd say that they read them again before the exam. But more than half never look at them at all."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "I wasn't surprised. I'm one of them."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "That's an interesting result in itself. It means that writing the notes may be more important than having them. In fact, I have a suggestion. At the moment, you've got two groups, pen and laptop. Why not add a third one, that only listens and doesn't take any notes?"
+   },
+   {
+    "speaker": "Ella",
+    "text": "Oh, I like that. Then we'd know whether taking notes helps at all."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "It means finding more people, but I think it's worth it."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Before you hear the rest of the discussion, you have some time to look at questions twenty-six to thirty."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions twenty-six to thirty."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "So, let's plan the second experiment. Who are you going to use?"
+   },
+   {
+    "speaker": "Ella",
+    "text": "Last time they were all our friends from psychology, and some of them guessed what we were testing. So this time we'd like to ask first-year history students."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "Good. They won't have any special knowledge. And what will they listen to?"
+   },
+   {
+    "speaker": "Marcus",
+    "text": "We had a talk about memory before, which wasn't very clever, if you think about it. We've found a recording about bees. It's twelve minutes long, and it's full of facts that most people don't know."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "That sounds suitable. And when will you give them the test? Straight afterwards?"
+   },
+   {
+    "speaker": "Ella",
+    "text": "We did that last time. But in real life, nobody has an exam five minutes after a lecture. So we'll wait for a week."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "Yes, that's far more realistic. But will they come back? People forget, or they lose interest."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "We thought about that. We can't pay them, but the student shop has agreed to give us some vouchers. Everyone who comes to the second meeting will get one."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "Very sensible. And how will you present your results? You don't have to write a full report this time."
+   },
+   {
+    "speaker": "Ella",
+    "text": "We could give a talk, but Marcus hates speaking in public."
+   },
+   {
+    "speaker": "Marcus",
+    "text": "I really do. So we'd prefer to make a poster, if that's allowed."
+   },
+   {
+    "speaker": "Dr Khan",
+    "text": "It is. Just make sure that there isn't too much text on it. Come and see me again when you've got your results."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part three. You now have thirty seconds to check your answers."
+   }
+  ]
+ },
+ "31.8": {
+  "title": "Mock test 2, Part 4",
+  "sec": 349,
+  "lines": [
+   {
+    "speaker": "Narrator",
+    "text": "Part four. You will hear part of a lecture about the history of lighthouses. First, you have some time to look at questions thirty-one to forty."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "Now listen, and answer questions thirty-one to forty."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Good morning, everyone. Today we're going to look at a kind of building that has saved more lives than any hospital, although nobody ever lived in one for pleasure. I mean the lighthouse."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "The most famous lighthouse of the ancient world stood in Egypt, at Alexandria. It was built in the third century before Christ, and it was probably around a hundred metres tall. The coast there is very flat, with nothing to help a sailor find his way, so the purpose of the tower was to guide ships safely into the harbour. It stood for well over a thousand years. In the end, it wasn't war that destroyed it, but a series of earthquakes. Some of its stones can still be seen under the water."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "For many centuries after that, lighthouses hardly changed. They were simply towers with a fire on top. Some burned wood, and others used coal. Coal gave a better light, but it had to be carried up the stairs all night long, and in heavy rain the fire often went out."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "The great challenge was to build a lighthouse not on the coast, but on a rock in the open sea. In England, there was a dangerous group of rocks called the Eddystone. In sixteen ninety-eight, a man called Henry Winstanley built a tower there. It was made of wood, and it was decorated like a small palace. Winstanley was so proud of it that he said he'd like to be inside it during the worst weather there ever was. Five years later, he got his wish. In November seventeen oh three, a terrible storm hit the country. Winstanley was in the tower that night. By the morning, there was nothing left of it."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "About fifty years later, an engineer called John Smeaton was asked to build a new one. He wanted a shape that could stand up to the wind, and he found it in nature. He noticed that an old oak tree is wide at the bottom, and becomes narrower as it goes up. So he gave his tower the same shape. He also used granite, which is a very hard stone. And he had each block cut in a special way, so that it locked into the ones next to it, like the pieces of a puzzle. The tower was finished in seventeen fifty-nine, and it stood for more than a century. In fact, it was the rock below it that began to break up, not the building."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "The next great step was in the light itself. In the eighteen twenties, a French scientist, Augustin Fresnel, invented a new kind of lens."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Before that, a powerful lens had to be extremely thick, and so it was far too heavy. Fresnel's lens was made of many separate rings. It needed much less glass, but it could send a beam of light more than thirty kilometres out to sea."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "And what about the people who looked after the light? We often imagine that the keeper's life was dangerous. Sometimes it was. But if you read their letters and diaries, that isn't what they complain about. What they mention again and again is loneliness. On a rock lighthouse, three men might spend two months together, without seeing anybody else."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "During the twentieth century, electricity and computers gradually took over their work. In Britain, the last keepers left in nineteen ninety-eight. Ships now find their way by satellite, and some people ask whether we still need lighthouses at all. Many sailors say yes, because a satellite system can fail. As for the buildings, they're finding a new life. A few are museums, and a surprising number have been turned into hotels. So if you'd like to know how a keeper felt, you can pay to find out."
+   },
+   {
+    "speaker": "Lecturer",
+    "text": "Next time, we'll move from the sea to the mountains."
+   },
+   {
+    "speaker": "Narrator",
+    "text": "That is the end of part four. You now have thirty seconds to check your answers."
+   }
+  ]
+ }
+}

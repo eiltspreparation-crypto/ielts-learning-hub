@@ -104,7 +104,7 @@ export function AnalysisPanel({ analysis, text }) {
                   <p className="text-slate-600 dark:text-slate-300">{s.before}<mark className="rounded bg-rose-100 px-0.5 text-rose-800 dark:bg-rose-500/25 dark:text-rose-100">{s.hit}</mark>{s.after}</p>
                   <p className="mt-1 font-medium">{h.rule.message}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">Saran: {h.rule.suggestion} · Contoh benar: <em>{h.rule.examples.good}</em>
-                    {h.rule.moduleRef && <> · <Link to={`/grammar/${h.rule.moduleRef}`} className="text-brand-700 underline dark:text-brand-200">Pelajari modul {h.rule.moduleRef}</Link></>}
+                    {h.rule.moduleRef && <> · <Link to={`/materi/${h.rule.moduleRef}`} className="text-brand-700 underline dark:text-brand-200">Pelajari Unit {Number(h.rule.moduleRef.slice(1))}</Link></>}
                   </p>
                 </li>
               )
